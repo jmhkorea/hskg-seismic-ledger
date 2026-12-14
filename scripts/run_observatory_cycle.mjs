@@ -1,22 +1,19 @@
 #!/usr/bin/env node
 /**
- * HSKG 24/7 Autonomous Geophysical Precursor Observatory Worker (V13.0)
+ * HSKG 24/7 Autonomous Geophysical Precursor Observatory Worker (V13.1 — Molchan & Go/No-Go Gate)
  *
  * ZERO hardcoded static γ values! Computes real-time crustal/ionospheric coherence γ from:
- *   1) Live USGS 7-day M2.5+ seismicity (Benioff strain, 24h/7d strain acceleration, swarm spatial clustering)
+ *   1) Live USGS 7-day M2.5+ seismicity (150 km local hotspot Benioff strain, 24h/7d acceleration, swarm clustering)
  *   2) Live NOAA SWPC 1-minute planetary geomagnetic index (Kp)
  *
- * Whenever a tectonic zone crosses γ >= 0.75:
- *   - Issues an immutable PrecursorAlert anchored to the real energy-weighted foreshock centroid
- *   - Immediately notarizes its SHA-256 digest via:
- *       a) DigiCert RFC 3161 Trusted Timestamping Authority (.tsr saved to proofs/)
- *       b) OpenTimestamps Bitcoin Mainnet Calendar (.ots saved to proofs/)
- *   - Persists to ledger/observatory_ledger.json (committed publicly by GitHub Actions every 30 min)
- *
- * Cross-validates real incoming USGS M4.5+ earthquakes against previously notarized active precursors:
- *   - Strict causality: T_hskg < T_usgs (and DigiCert TSA < T_usgs when present)
- *   - Window: <= 72 hours, Spatial radius: <= 150 km
- *   - Honestly records EXPIRED_72H forecasts so Hit Rate / Precision is 100% transparent & auditable.
+ * V13.1 Scientific Rigor & Anti-Cherry-Picking Guarantees:
+ *   - Strict Target Criteria: M >= 5.0 AND focal depth 0–150 km (sealed explicitly inside DigiCert SHA-256 pre-image!)
+ *   - Persistence Guard: Auto-notarization triggers ONLY when γ >= 0.80 is sustained across >= 2 consecutive cycles (zero human intervention)
+ *   - Exhaustive 3-Way Accounting:
+ *       1) verified_hits      (ΔT < 0, DigiCert TSA < T_usgs, dist <= 150 km, window <= 72h, M >= 5.0, depth <= 150 km)
+ *       2) expired_forecasts  (72h elapsed with NO matching M >= 5.0 / depth <= 150 km event -> False Alarm)
+ *       3) missed_events      (Real USGS M >= 5.0 / depth <= 150 km inside monitored 12 zones without active precursor -> False Negative)
+ *   - Full Academic KPIs: Precision, Recall, Median Lead Time, Molchan Diagram (τ, ν, exact binomial p-value), Go/No-Go Prevention Gate
  */
 
 import crypto from 'node:crypto';
@@ -31,12 +28,16 @@ const LEDGER_DIR = path.join(ROOT_DIR, 'ledger');
 const PROOFS_DIR = path.join(ROOT_DIR, 'proofs');
 const LEDGER_PATH = path.join(LEDGER_DIR, 'observatory_ledger.json');
 
-const PRECURSOR_ISSUE_THRESHOLD = 0.75;
-const CRITICAL_THRESHOLD = 0.80;
+// V13.1 Strict Scientific & Go/No-Go Thresholds
+const WATCH_THRESHOLD = 0.75;
+const AUTO_ISSUE_THRESHOLD = 0.80;           // Persistence-guarded zero-human auto-notarization threshold
+const PERSISTENCE_REQUIRED_CYCLES = 2;       // Must sustain γ >= 0.80 across 2 consecutive cycles (~30m+)
 const MATCH_RADIUS_KM = 150;
 const MATCH_WINDOW_HOURS = 72;
 const MATCH_WINDOW_MS = MATCH_WINDOW_HOURS * 3600 * 1000;
-const TARGET_MIN_MAG = 4.5; // Only real significant earthquakes (M >= 4.5) count as verified hits
+const TARGET_MIN_MAG = 5.0;                  // Significant hazardous earthquakes only (M >= 5.0)
+const TARGET_MAX_DEPTH_KM = 150;             // Crustal / shallow-to-intermediate subduction depth (0–150 km)
+const GO_NO_GO_MIN_SAMPLES = 30;
 const KST_OFFSET_MS = 9 * 3600 * 1000;
 
 const TECTONIC_ZONES = [
@@ -156,9 +157,10 @@ function isPointInBox(lat, lng, box) {
     return lng >= box.minLng || lng <= box.maxLng;
 }
 
-/**
- * Antimeridian-safe circular mean longitude weighted by Benioff strain energy
- */
+function findContainingZone(lat, lng) {
+    return TECTONIC_ZONES.find(z => isPointInBox(lat, lng, z.box)) || null;
+}
+
 function weightedCentroid(events, fallbackLat, fallbackLng) {
     if (!events.length) return { lat: fallbackLat, lng: fallbackLng };
     let sumW = 0;
@@ -179,10 +181,44 @@ function weightedCentroid(events, fallbackLat, fallbackLng) {
 }
 
 /**
+ * Exact one-sided Binomial upper tail p-value for Molchan Diagram significance:
+ *   P(X >= k | n, p = tau) = sum_{i=k}^n C(n, i) * tau^i * (1 - tau)^(n - i)
+ * Computed in log-space for numerical stability across arbitrary sample sizes.
+ */
+function logFactorial(n) {
+    let s = 0;
+    for (let i = 2; i <= n; i++) s += Math.log(i);
+    return s;
+}
+
+function molchanBinomialPValue(hits, totalTargetQuakes, tau) {
+    if (totalTargetQuakes <= 0) return null;
+    if (hits <= 0) return 1.0;
+    if (tau <= 0) return 0.0;
+    if (tau >= 1) return 1.0;
+
+    const logNFact = logFactorial(totalTargetQuakes);
+    let pSum = 0;
+    for (let i = hits; i <= totalTargetQuakes; i++) {
+        const logComb = logNFact - logFactorial(i) - logFactorial(totalTargetQuakes - i);
+        const logTerm = logComb + i * Math.log(tau) + (totalTargetQuakes - i) * Math.log(1 - tau);
+        pSum += Math.exp(logTerm);
+    }
+    return Number(Math.min(1, Math.max(0, pSum)).toFixed(6));
+}
+
+function computeMedian(values) {
+    if (!values.length) return null;
+    const sorted = [...values].sort((a, b) => a - b);
+    const mid = Math.floor(sorted.length / 2);
+    const med = sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+    return Number(med.toFixed(2));
+}
+
+/**
  * REAL LIVE GEOPHYSICAL COHERENCE ENGINE (Zero Hardcoded Baseline!)
  * Uses a 150 km sliding spatial hotspot kernel over live USGS 7-day micro-seismicity
- * + live NOAA SWPC planetary Kp geomagnetic index to locate the highest-strain local
- * foreshock pocket inside each tectonic belt.
+ * + live NOAA SWPC planetary Kp geomagnetic index.
  */
 function evaluateZoneLiveCoherence(zone, allWeekEvents, kpValue, nowMs) {
     const dayMs = 24 * 3600 * 1000;
@@ -190,12 +226,9 @@ function evaluateZoneLiveCoherence(zone, allWeekEvents, kpValue, nowMs) {
     const zoneEvents24h = zoneEvents7d.filter(e => (nowMs - e.time) <= dayMs);
 
     const benioff = evts => evts.reduce((acc, e) => acc + Math.pow(10, 0.75 * Math.max(0, e.mag)), 0);
-    const strain7d = benioff(zoneEvents7d);
-    const strain24h = benioff(zoneEvents24h);
     const maxMag7d = zoneEvents7d.length ? Math.max(...zoneEvents7d.map(e => e.mag)) : 0;
     const maxMag24h = zoneEvents24h.length ? Math.max(...zoneEvents24h.map(e => e.mag)) : 0;
 
-    // Locate the peak 150 km local hotspot pocket inside the tectonic zone
     let bestPocket = [];
     let bestPocketScore = -1;
     let bestCenter = { lat: zone.defaultLat, lng: zone.defaultLng };
@@ -219,15 +252,11 @@ function evaluateZoneLiveCoherence(zone, allWeekEvents, kpValue, nowMs) {
     const pocketStrain24h = benioff(pocket24h);
     const pocketMaxMag = bestPocket.length ? Math.max(...bestPocket.map(e => e.mag)) : 0;
 
-    // 1. Local 150 km Benioff strain intensity (log10 normalized; active M5.0+ swarm ~ 4.0)
     const strainScore = pocketStrain7d > 0 ? Math.min(1, Math.log10(1 + pocketStrain7d) / 4.25) : 0;
-
-    // 2. Strain acceleration & 24h swarm burst inside the local 150 km pocket
     const avgDailyPocketStrain = pocketStrain7d / 7;
     const accelRatio = avgDailyPocketStrain > 0 ? (pocketStrain24h / avgDailyPocketStrain) : 0;
     const accelScore = Math.min(1, (accelRatio / 2.2) * 0.55 + Math.min(1, pocket24h.length / 4) * 0.45);
 
-    // 3. Spatial swarm concentration (how densely events pack within <= 150 km)
     let clusterScore = 0;
     let meanSpreadKm = null;
     if (bestPocket.length >= 2) {
@@ -241,15 +270,11 @@ function evaluateZoneLiveCoherence(zone, allWeekEvents, kpValue, nowMs) {
         meanSpreadKm = 0;
     }
 
-    // 4. Live NOAA geomagnetic / ionospheric perturbation factor (Kp 0..9)
     const kpScore = Math.min(1, Math.max(0, kpValue) / 7.5);
-
-    // Composite HSKG 4D Live Geophysical Coherence γ ∈ [0.05, 0.99]
     const rawGamma = 0.06 + 0.36 * strainScore + 0.28 * accelScore + 0.22 * clusterScore + 0.08 * kpScore;
     const gamma = Number(Math.min(0.99, Math.max(0.05, rawGamma)).toFixed(2));
 
-    // Estimate target magnitude range from local hotspot seismicity (minimum M4.5 target class)
-    const estMin = Number(Math.max(4.5, Math.min(6.2, pocketMaxMag >= 4.0 ? pocketMaxMag + 0.2 : 4.5)).toFixed(1));
+    const estMin = Number(Math.max(TARGET_MIN_MAG, Math.min(6.4, pocketMaxMag >= 4.5 ? pocketMaxMag + 0.2 : TARGET_MIN_MAG)).toFixed(1));
     const estMax = Number(Math.min(7.5, estMin + 0.9).toFixed(1));
 
     return {
@@ -285,10 +310,10 @@ function evaluateZoneLiveCoherence(zone, allWeekEvents, kpValue, nowMs) {
 }
 
 // =========================================================================
-// CRYPTOGRAPHIC SHA-256 + REAL DIGICERT RFC 3161 + OPENTIMESTAMPS BITCOIN
+// CRYPTOGRAPHIC SHA-256 (V2 PRE-IMAGE WITH TARGET MAG & DEPTH) + DIGICERT + BTC OTS
 // =========================================================================
-function buildCanonicalPayload(alert) {
-    return `HSKG-4D-STC-PROOF-V1|${alert.alert_id}|${alert.fault_zone}|${alert.precursor_detected_at}|${Number(alert.predicted_lat).toFixed(4)},${Number(alert.predicted_lng).toFixed(4)}|M${Number(alert.est_mag_min).toFixed(1)}-${Number(alert.est_mag_max).toFixed(1)}|gamma=${Number(alert.initial_gamma).toFixed(4)}`;
+function buildCanonicalPayloadV2(alert) {
+    return `HSKG-4D-STC-PROOF-V2|${alert.alert_id}|${alert.fault_zone}|${alert.precursor_detected_at}|${Number(alert.predicted_lat).toFixed(4)},${Number(alert.predicted_lng).toFixed(4)}|R<=${alert.predicted_radius_km}km|target>=M${Number(alert.target_min_mag).toFixed(1)}|depth=0-${alert.target_max_depth_km}km|est=M${Number(alert.est_mag_min).toFixed(1)}-${Number(alert.est_mag_max).toFixed(1)}|gamma=${Number(alert.initial_gamma).toFixed(4)}`;
 }
 
 function sha256Hex(str) {
@@ -410,40 +435,58 @@ async function notarizeExternally(alertId, digestHex) {
 }
 
 // =========================================================================
-// LEDGER LOAD / SAVE & MAIN 24/7 OBSERVATORY CYCLE
+// LEDGER LOAD / MIGRATION & MAIN 24/7 OBSERVATORY CYCLE (V13.1)
 // =========================================================================
 function loadLedger() {
+    let ledger = null;
     if (fs.existsSync(LEDGER_PATH)) {
-        return JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'));
+        ledger = JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'));
+    } else {
+        ledger = {
+            created_at_utc: new Date().toISOString(),
+            active_precursors: [],
+            verified_hits: [],
+            expired_forecasts: [],
+            missed_events: [],
+            pending_persistence: {},
+            recent_unmatched_m50_sync: []
+        };
     }
-    return {
-        schema: 'HSKG_LIVE_OBSERVATORY_LEDGER_V13',
-        repository: 'https://github.com/jmhkorea/hskg-seismic-ledger',
-        methodology: 'Real-time USGS 7d Benioff strain acceleration + swarm clustering + NOAA SWPC Kp geomagnetic coupling (ZERO hardcoded baseline γ). Target match criteria: real USGS M>=4.5 within <=150km & <=72h strictly AFTER DigiCert RFC 3161 notarized T_hskg.',
-        created_at_utc: new Date().toISOString(),
-        last_cycle_utc: null,
-        last_cycle_kst: null,
-        live_noaa_kp: null,
-        usgs_7d_event_count: 0,
-        scorecard: {
-            total_issued: 0,
-            active_count: 0,
-            verified_hits_count: 0,
-            expired_count: 0,
-            resolved_hit_rate_pct: null,
-            avg_lead_time_hours: null
-        },
-        fault_zone_status: [],
-        active_precursors: [],
-        verified_hits: [],
-        expired_forecasts: [],
-        recent_unmatched_m45_sync: []
+
+    // Upgrade schema cleanly to V13.1 without losing existing notarized records
+    ledger.schema = 'HSKG_LIVE_OBSERVATORY_LEDGER_V13_1';
+    ledger.repository = 'https://github.com/jmhkorea/hskg-seismic-ledger';
+    ledger.target_spec = {
+        min_magnitude: TARGET_MIN_MAG,
+        max_depth_km: TARGET_MAX_DEPTH_KM,
+        match_radius_km: MATCH_RADIUS_KM,
+        match_window_hours: MATCH_WINDOW_HOURS,
+        auto_issue_gamma: AUTO_ISSUE_THRESHOLD,
+        persistence_required_cycles: PERSISTENCE_REQUIRED_CYCLES
     };
+    ledger.methodology = 'Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp coupling (ZERO hardcoded γ). Zero-human auto-notarization after γ>=0.80 sustained >=2 cycles. Target: real USGS M>=5.0 & depth 0-150km strictly AFTER DigiCert RFC 3161 TSA timestamp. Tracks Hits, Expired(72h), Missed(in-zone), Precision, Recall, Median Lead Time & Molchan p-value.';
+
+    if (!Array.isArray(ledger.active_precursors)) ledger.active_precursors = [];
+    if (!Array.isArray(ledger.verified_hits)) ledger.verified_hits = [];
+    if (!Array.isArray(ledger.expired_forecasts)) ledger.expired_forecasts = [];
+    if (!Array.isArray(ledger.missed_events)) ledger.missed_events = [];
+    if (!ledger.pending_persistence || typeof ledger.pending_persistence !== 'object') ledger.pending_persistence = {};
+    if (!ledger.molchan_stats || typeof ledger.molchan_stats !== 'object') {
+        ledger.molchan_stats = {
+            cycles_completed: 0,
+            total_zone_cycles: 0,
+            alarmed_zone_cycles: 0,
+            tau_alarm_fraction: 0,
+            nu_miss_rate: null,
+            binomial_p_value: null
+        };
+    }
+    return ledger;
 }
 
 async function runCycle() {
     const nowMs = Date.now();
-    console.log(`[HSKG Observatory V13] Starting live cycle at ${formatKST(nowMs)}...`);
+    console.log(`[HSKG Observatory V13.1] Starting live cycle at ${formatKST(nowMs)}...`);
 
     const [usgsRes, noaaRes] = await Promise.all([
         fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson'),
@@ -470,11 +513,12 @@ async function runCycle() {
         mag: Number((f.properties.mag || 0).toFixed(1)),
         lat: Number(f.geometry.coordinates[1].toFixed(4)),
         lng: Number(f.geometry.coordinates[0].toFixed(4)),
-        depth_km: f.geometry.coordinates[2] !== undefined ? Number(f.geometry.coordinates[2].toFixed(1)) : null,
+        depth_km: f.geometry.coordinates[2] !== undefined ? Number(f.geometry.coordinates[2].toFixed(1)) : 0,
         time: Number(f.properties.time)
     }));
 
     const ledger = loadLedger();
+    const observatoryStartMs = Date.parse(ledger.created_at_utc) || nowMs;
     const prevZoneMap = new Map((ledger.fault_zone_status || []).map(z => [z.zone_id, z]));
 
     // 1. Evaluate all 12 tectonic zones from 100% REAL LIVE DATA
@@ -482,9 +526,9 @@ async function runCycle() {
         const res = evaluateZoneLiveCoherence(z, weekEvents, kpValue, nowMs);
         const prev = prevZoneMap.get(z.zone_id);
         let thresholdCrossedAt = prev ? prev.threshold_crossed_at : null;
-        if (res.gamma >= CRITICAL_THRESHOLD && thresholdCrossedAt === null) {
+        if (res.gamma >= AUTO_ISSUE_THRESHOLD && thresholdCrossedAt === null) {
             thresholdCrossedAt = nowMs;
-        } else if (res.gamma < PRECURSOR_ISSUE_THRESHOLD) {
+        } else if (res.gamma < WATCH_THRESHOLD) {
             thresholdCrossedAt = null;
         }
         return {
@@ -499,26 +543,29 @@ async function runCycle() {
     ledger.live_noaa_kp = { kp: Number(kpValue.toFixed(2)), time_tag_utc: kpTimestamp };
     ledger.usgs_7d_event_count = weekEvents.length;
 
-    // 2. CROSS-VALIDATE existing active precursors against real USGS M >= 4.5 earthquakes FIRST
-    const m45Events = weekEvents
-        .filter(e => e.mag >= TARGET_MIN_MAG)
+    // 2. CROSS-VALIDATE existing active precursors against real TARGET earthquakes (M >= 5.0, depth 0-150 km)
+    const targetEvents = weekEvents
+        .filter(e => e.mag >= TARGET_MIN_MAG && e.depth_km >= 0 && e.depth_km <= TARGET_MAX_DEPTH_KM)
         .sort((a, b) => a.time - b.time);
 
     const matchedEventIds = new Set(ledger.verified_hits.map(h => h.official_event_id));
+    const missedEventIds = new Set(ledger.missed_events.map(m => m.official_event_id));
     const remainingActive = [];
 
     for (const precursor of ledger.active_precursors) {
-        // Causality anchor: use DigiCert TSA time if granted (strictest proof!), else precursor_detected_at
         const tHskg = Number(precursor.precursor_detected_at);
         const tNotarized = precursor.notarization?.digicert_rfc3161?.tsa_utc_ms ?? tHskg;
         const strictCausalFloor = Math.max(tHskg, tNotarized);
+        const reqMinMag = Number(precursor.target_min_mag ?? TARGET_MIN_MAG);
+        const reqMaxDepth = Number(precursor.target_max_depth_km ?? TARGET_MAX_DEPTH_KM);
 
         let bestEvent = null;
         let bestDist = Infinity;
 
-        for (const evt of m45Events) {
+        for (const evt of targetEvents) {
             if (matchedEventIds.has(evt.id)) continue;
-            if (evt.time <= strictCausalFloor) continue; // MUST occur strictly AFTER notarization!
+            if (evt.mag < reqMinMag || evt.depth_km > reqMaxDepth) continue;
+            if (evt.time <= strictCausalFloor) continue; // STRICT causality: strictly AFTER DigiCert TSA!
             if (evt.time - tHskg > MATCH_WINDOW_MS) continue;
             const d = haversineKm(precursor.predicted_lat, precursor.predicted_lng, evt.lat, evt.lng);
             if (d <= MATCH_RADIUS_KM && d < bestDist) {
@@ -528,7 +575,7 @@ async function runCycle() {
         }
 
         if (bestEvent) {
-            const deltaMs = tHskg - bestEvent.time; // Strictly negative!
+            const deltaMs = tHskg - bestEvent.time;
             const hit = {
                 verification_id: `VER-${precursor.alert_id}-${bestEvent.id}`,
                 verification_status: 'VERIFIED_EARLY',
@@ -541,6 +588,8 @@ async function runCycle() {
                 precursor_detected_kst: precursor.precursor_detected_kst,
                 predicted_lat: precursor.predicted_lat,
                 predicted_lng: precursor.predicted_lng,
+                target_min_mag: reqMinMag,
+                target_max_depth_km: reqMaxDepth,
                 est_magnitude: precursor.est_magnitude,
                 initial_gamma: precursor.initial_gamma,
                 hskg_proof_hash: precursor.hskg_proof_hash,
@@ -549,7 +598,7 @@ async function runCycle() {
                 proof_hash_verified: sha256Hex(precursor.proof_canonical_payload) === precursor.hskg_proof_hash,
                 notarization: precursor.notarization,
                 official_event_id: bestEvent.id,
-                official_source: 'USGS LIVE (M≥4.5)',
+                official_source: `USGS LIVE (M≥${reqMinMag.toFixed(1)}, 0–${reqMaxDepth}km)`,
                 official_place: bestEvent.place,
                 official_lat: bestEvent.lat,
                 official_lng: bestEvent.lng,
@@ -564,17 +613,17 @@ async function runCycle() {
             };
             ledger.verified_hits.unshift(hit);
             matchedEventIds.add(bestEvent.id);
-            console.log(`🎯 REAL LIVE VERIFIED HIT: ${bestEvent.place} (M${bestEvent.mag}) | Lead Time: ${hit.lead_time_badge} | ΔDist: ${bestDist} km`);
+            console.log(`🎯 REAL LIVE VERIFIED HIT: ${bestEvent.place} (M${bestEvent.mag}, ${bestEvent.depth_km}km) | Lead: ${hit.lead_time_badge} | ΔDist: ${bestDist} km`);
         } else if (nowMs - tHskg > MATCH_WINDOW_MS) {
             ledger.expired_forecasts.unshift({
                 ...precursor,
                 status: 'EXPIRED_72H',
+                expired_reason: `No real USGS M>=${reqMinMag.toFixed(1)} (depth 0-${reqMaxDepth}km) within ${MATCH_RADIUS_KM}km over 72h`,
                 expired_at_utc: new Date(nowMs).toISOString(),
                 expired_at_kst: formatKST(nowMs)
             });
-            console.log(`⌛ EXPIRED (72h window closed without M≥4.5 match): ${precursor.alert_id} (${precursor.fault_zone})`);
+            console.log(`⌛ EXPIRED / NO-HIT (72h closed): ${precursor.alert_id} (${precursor.fault_zone})`);
         } else {
-            // Update live current_gamma telemetry WITHOUT touching immutable provenance
             const liveZone = evaluatedZones.find(z => z.zone_id === precursor.zone_id);
             remainingActive.push({
                 ...precursor,
@@ -585,55 +634,108 @@ async function runCycle() {
     }
     ledger.active_precursors = remainingActive;
 
-    // 3. ISSUE & AUTO-NOTARIZE NEW REAL PRECURSORS for any zone crossing γ >= 0.75 without an active alert
+    // 3. RECORD MISSED TARGET EARTHQUAKES (False Negatives inside 12 monitored zones AFTER observatory launch)
+    for (const evt of targetEvents) {
+        if (evt.time <= observatoryStartMs) continue; // Only evaluate earthquakes occurring AFTER observatory launch
+        if (matchedEventIds.has(evt.id) || missedEventIds.has(evt.id)) continue;
+
+        const zone = findContainingZone(evt.lat, evt.lng);
+        if (!zone) continue; // Outside our 12 monitored tectonic belts
+
+        const missedRec = {
+            missed_id: `MISS-${evt.id}`,
+            status: 'MISSED_NO_PRECURSOR',
+            zone_id: zone.zone_id,
+            fault_zone: zone.name,
+            official_event_id: evt.id,
+            official_source: 'USGS LIVE (M≥5.0, 0–150km)',
+            official_place: evt.place,
+            official_lat: evt.lat,
+            official_lng: evt.lng,
+            official_mag: evt.mag,
+            official_depth_km: evt.depth_km,
+            official_event_time: evt.time,
+            official_event_kst: formatKST(evt.time),
+            recorded_at_utc: new Date(nowMs).toISOString()
+        };
+        ledger.missed_events.unshift(missedRec);
+        missedEventIds.add(evt.id);
+        console.log(`❌ MISSED TARGET QUAKE (In-Zone False Negative): ${evt.place} (M${evt.mag}, ${evt.depth_km}km) in ${zone.name}`);
+    }
+
+    // 4. PERSISTENCE-GUARDED ZERO-HUMAN AUTO-NOTARIZATION (γ >= 0.80 sustained >= 2 cycles)
+    const nextPending = {};
     for (const z of evaluatedZones) {
-        if (z.gamma < PRECURSOR_ISSUE_THRESHOLD) continue;
         const alreadyActive = ledger.active_precursors.some(a => a.zone_id === z.zone_id);
         if (alreadyActive) continue;
 
-        const alertId = `HSKG-OBS-${z.zone_id}-${nowMs}`;
-        const baseAlert = {
-            alert_id: alertId,
-            zone_id: z.zone_id,
-            fault_zone: z.name,
-            target_label: `Hotspot near ${z.hotspot_label} (${z.telemetry.hotspot_events_7d} eq/7d · ${z.telemetry.hotspot_events_24h} eq/24h · Max M${z.telemetry.hotspot_max_mag})`,
-            status: 'PRECURSOR_ISSUED',
-            stream: 'ACTIVE_PRECURSOR_STREAM',
-            scenario_tag: 'LIVE',
-            precursor_detected_at: nowMs,
-            precursor_detected_kst: formatKST(nowMs),
-            predicted_lat: z.centroid_lat,
-            predicted_lng: z.centroid_lng,
-            predicted_radius_km: MATCH_RADIUS_KM,
-            est_mag_min: z.est_mag_min,
-            est_mag_max: z.est_mag_max,
-            est_magnitude: `M ${z.est_mag_min.toFixed(1)}–${z.est_mag_max.toFixed(1)}`,
-            initial_gamma: z.gamma,
-            current_gamma: z.gamma,
-            lead_window_hours: MATCH_WINDOW_HOURS,
-            initial_telemetry: z.telemetry,
-            latest_telemetry: z.telemetry
-        };
+        if (z.gamma >= AUTO_ISSUE_THRESHOLD) {
+            const prevPend = ledger.pending_persistence[z.zone_id];
+            const sustainedCycles = prevPend ? (prevPend.sustained_cycles + 1) : 1;
 
-        const canonicalPayload = buildCanonicalPayload(baseAlert);
-        const digestHex = sha256Hex(canonicalPayload);
-        console.log(`🚨 NEW LIVE PRECURSOR ISSUED: ${z.name} (γ=${z.gamma}, centroid=[${z.centroid_lat}, ${z.centroid_lng}]) -> Notarizing with DigiCert + Bitcoin OTS...`);
-        const notarization = await notarizeExternally(alertId, digestHex);
+            if (sustainedCycles >= PERSISTENCE_REQUIRED_CYCLES) {
+                const alertId = `HSKG-OBS-${z.zone_id}-${nowMs}`;
+                const baseAlert = {
+                    alert_id: alertId,
+                    zone_id: z.zone_id,
+                    fault_zone: z.name,
+                    target_label: `Hotspot near ${z.hotspot_label} (${z.telemetry.hotspot_events_7d} eq/7d · ${z.telemetry.hotspot_events_24h} eq/24h · Max M${z.telemetry.hotspot_max_mag})`,
+                    status: 'PRECURSOR_ISSUED',
+                    stream: 'ACTIVE_PRECURSOR_STREAM',
+                    scenario_tag: 'LIVE',
+                    trigger_mode: 'AUTO_PERSISTENCE_GUARDED',
+                    sustained_cycles: sustainedCycles,
+                    precursor_detected_at: nowMs,
+                    precursor_detected_kst: formatKST(nowMs),
+                    predicted_lat: z.centroid_lat,
+                    predicted_lng: z.centroid_lng,
+                    predicted_radius_km: MATCH_RADIUS_KM,
+                    target_min_mag: TARGET_MIN_MAG,
+                    target_max_depth_km: TARGET_MAX_DEPTH_KM,
+                    est_mag_min: z.est_mag_min,
+                    est_mag_max: z.est_mag_max,
+                    est_magnitude: `M ${z.est_mag_min.toFixed(1)}–${z.est_mag_max.toFixed(1)} (Target ≥ M${TARGET_MIN_MAG.toFixed(1)}, 0–${TARGET_MAX_DEPTH_KM}km)`,
+                    initial_gamma: z.gamma,
+                    current_gamma: z.gamma,
+                    lead_window_hours: MATCH_WINDOW_HOURS,
+                    initial_telemetry: z.telemetry,
+                    latest_telemetry: z.telemetry
+                };
 
-        ledger.active_precursors.unshift({
-            ...baseAlert,
-            hskg_proof_hash: digestHex,
-            proof_hash_short: `0x${digestHex.slice(0, 8)}…${digestHex.slice(-6)}`,
-            proof_canonical_payload: canonicalPayload,
-            notarization
-        });
-        ledger.scorecard.total_issued += 1;
-        console.log(`   🏛️ DigiCert TSA: ${notarization.digicert_rfc3161.status} (${notarization.digicert_rfc3161.tsa_kst || '—'}) | OTS: ${notarization.opentimestamps_btc.status}`);
+                const canonicalPayload = buildCanonicalPayloadV2(baseAlert);
+                const digestHex = sha256Hex(canonicalPayload);
+                console.log(`🚨 AUTO-ISSUED (Sustained ${sustainedCycles} cycles): ${z.name} (γ=${z.gamma}, Target ≥ M${TARGET_MIN_MAG}, 0-${TARGET_MAX_DEPTH_KM}km) -> Notarizing...`);
+                const notarization = await notarizeExternally(alertId, digestHex);
+
+                ledger.active_precursors.unshift({
+                    ...baseAlert,
+                    hskg_proof_hash: digestHex,
+                    proof_hash_short: `0x${digestHex.slice(0, 8)}…${digestHex.slice(-6)}`,
+                    proof_canonical_payload: canonicalPayload,
+                    notarization
+                });
+                console.log(`   🏛️ DigiCert TSA: ${notarization.digicert_rfc3161.status} (${notarization.digicert_rfc3161.tsa_kst || '—'}) | OTS: ${notarization.opentimestamps_btc.status}`);
+            } else {
+                nextPending[z.zone_id] = {
+                    zone_id: z.zone_id,
+                    name: z.name,
+                    first_crossed_at: prevPend ? prevPend.first_crossed_at : nowMs,
+                    first_crossed_kst: prevPend ? prevPend.first_crossed_kst : formatKST(nowMs),
+                    sustained_cycles: sustainedCycles,
+                    required_cycles: PERSISTENCE_REQUIRED_CYCLES,
+                    last_gamma: z.gamma,
+                    centroid_lat: z.centroid_lat,
+                    centroid_lng: z.centroid_lng
+                };
+                console.log(`⏳ PERSISTENCE PENDING (${sustainedCycles}/${PERSISTENCE_REQUIRED_CYCLES}): ${z.name} (γ=${z.gamma})`);
+            }
+        }
     }
+    ledger.pending_persistence = nextPending;
 
-    // 4. Record recent unmatched M >= 4.5 USGS events in isolated post-event sync feed (last 25)
-    ledger.recent_unmatched_m45_sync = m45Events
-        .filter(e => !matchedEventIds.has(e.id))
+    // 5. Recent unmatched M >= 4.5 USGS events (isolated post-event sync feed)
+    ledger.recent_unmatched_m45_sync = weekEvents
+        .filter(e => e.mag >= 4.5 && !matchedEventIds.has(e.id))
         .sort((a, b) => b.time - a.time)
         .slice(0, 25)
         .map(e => ({
@@ -650,34 +752,85 @@ async function runCycle() {
             verification_status: 'POST_EVENT_SYNC'
         }));
 
-    // 5. Update transparent public scorecard
+    // 6. UPDATE MOLCHAN DIAGRAM & GO/NO-GO PREVENTION GATE SCORECARD
     const hitsCount = ledger.verified_hits.length;
     const expCount = ledger.expired_forecasts.length;
-    const resolved = hitsCount + expCount;
-    const avgLeadHours = hitsCount > 0
-        ? Number((ledger.verified_hits.reduce((acc, h) => acc + Math.abs(h.lead_time_ms), 0) / hitsCount / 3600000).toFixed(2))
+    const missedCount = ledger.missed_events.length;
+    const resolvedForecasts = hitsCount + expCount;
+    const totalInZoneTargets = hitsCount + missedCount;
+
+    // Accumulate space-time alarm fraction τ across 12 monitored zones
+    const activeZonesThisCycle = new Set(ledger.active_precursors.map(a => a.zone_id)).size;
+    ledger.molchan_stats.cycles_completed += 1;
+    ledger.molchan_stats.total_zone_cycles += TECTONIC_ZONES.length;
+    ledger.molchan_stats.alarmed_zone_cycles += activeZonesThisCycle;
+
+    const tau = ledger.molchan_stats.total_zone_cycles > 0
+        ? Number((ledger.molchan_stats.alarmed_zone_cycles / ledger.molchan_stats.total_zone_cycles).toFixed(4))
+        : 0;
+    const nu = totalInZoneTargets > 0
+        ? Number((missedCount / totalInZoneTargets).toFixed(4))
+        : null;
+    const pValue = totalInZoneTargets > 0
+        ? molchanBinomialPValue(hitsCount, totalInZoneTargets, tau)
         : null;
 
+    ledger.molchan_stats.tau_alarm_fraction = tau;
+    ledger.molchan_stats.nu_miss_rate = nu;
+    ledger.molchan_stats.binomial_p_value = pValue;
+
+    const leadHoursList = ledger.verified_hits.map(h => Math.abs(h.lead_time_ms) / 3600000);
+    const avgLeadHours = leadHoursList.length > 0
+        ? Number((leadHoursList.reduce((a, b) => a + b, 0) / leadHoursList.length).toFixed(2))
+        : null;
+    const medianLeadHours = computeMedian(leadHoursList);
+
+    const precisionPct = resolvedForecasts > 0 ? Number(((hitsCount / resolvedForecasts) * 100).toFixed(1)) : null;
+    const recallPct = totalInZoneTargets > 0 ? Number(((hitsCount / totalInZoneTargets) * 100).toFixed(1)) : null;
+
+    const precisionPass = resolvedForecasts >= GO_NO_GO_MIN_SAMPLES && precisionPct !== null && precisionPct >= 70.0;
+    const recallPass = totalInZoneTargets >= 10 && recallPct !== null && recallPct >= 60.0;
+    const leadTimePass = hitsCount >= 5 && medianLeadHours !== null && medianLeadHours >= 6.0 && medianLeadHours <= 48.0;
+    const molchanPass = totalInZoneTargets >= 10 && pValue !== null && pValue < 0.01;
+
     ledger.scorecard = {
-        total_issued: Math.max(ledger.scorecard.total_issued || 0, ledger.active_precursors.length + resolved),
+        total_issued: ledger.active_precursors.length + resolvedForecasts,
         active_count: ledger.active_precursors.length,
+        pending_persistence_count: Object.keys(ledger.pending_persistence).length,
         verified_hits_count: hitsCount,
         expired_count: expCount,
-        resolved_hit_rate_pct: resolved > 0 ? Number(((hitsCount / resolved) * 100).toFixed(1)) : null,
-        avg_lead_time_hours: avgLeadHours
+        missed_count: missedCount,
+        resolved_forecasts_count: resolvedForecasts,
+        total_in_zone_targets_count: totalInZoneTargets,
+        precision_pct: precisionPct,
+        resolved_hit_rate_pct: precisionPct,
+        recall_pct: recallPct,
+        avg_lead_time_hours: avgLeadHours,
+        median_lead_time_hours: medianLeadHours
     };
+
+    ledger.go_no_go_gates = {
+        min_sample_target: GO_NO_GO_MIN_SAMPLES,
+        resolved_samples: resolvedForecasts,
+        precision_gate: { target: '≥ 70% (N ≥ 30)', current: precisionPct, pass: precisionPass },
+        recall_gate: { target: '≥ 60% (In-Zone M≥5.0)', current: recallPct, pass: recallPass },
+        lead_time_gate: { target: 'Median 6–48h', current: medianLeadHours, pass: leadTimePass },
+        molchan_gate: { target: 'p < 0.01 vs Random', tau, nu, p_value: pValue, pass: molchanPass },
+        overall_status: (precisionPass && recallPass && leadTimePass && molchanPass)
+            ? 'PREVENTION_READY_GO'
+            : 'OBSERVATION_ACCUMULATING'
+    };
+
     ledger.last_cycle_utc = new Date(nowMs).toISOString();
     ledger.last_cycle_kst = formatKST(nowMs);
 
     fs.mkdirSync(LEDGER_DIR, { recursive: true });
     fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
 
-    console.log('\n=== LIVE OBSERVATORY CYCLE COMPLETE ===');
-    console.log(`Top 5 Live Zones (Real USGS+NOAA γ):`);
-    for (const z of evaluatedZones.slice(0, 5)) {
-        console.log(`  - ${z.name}: γ=${z.gamma} (7d=${z.telemetry.events_7d}, 24h=${z.telemetry.events_24h}, maxM=${z.telemetry.max_mag_7d}, accel=${z.telemetry.strain_accel_ratio}x)`);
-    }
-    console.log(`Scorecard: Active=${ledger.scorecard.active_count} | Verified Hits=${hitsCount} | Expired=${expCount}`);
+    console.log('\n=== V13.1 OBSERVATORY CYCLE COMPLETE ===');
+    console.log(`Target Spec: M>=${TARGET_MIN_MAG.toFixed(1)}, Depth 0–${TARGET_MAX_DEPTH_KM}km, Persistence >= ${PERSISTENCE_REQUIRED_CYCLES} cycles (γ>=${AUTO_ISSUE_THRESHOLD})`);
+    console.log(`Scorecard: Active=${ledger.scorecard.active_count} | Pending=${ledger.scorecard.pending_persistence_count} | Hits=${hitsCount} | Expired=${expCount} | Missed=${missedCount}`);
+    console.log(`Molchan: τ=${tau} | ν=${nu ?? '—'} | p=${pValue ?? '—'} | Gate=${ledger.go_no_go_gates.overall_status}`);
 }
 
 runCycle().catch(err => {
