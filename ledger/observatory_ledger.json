@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp coupling across 16 global & Eurasian/Korean tectonic zones (ZERO hardcoded γ). Zero-human auto-notarization after γ>=0.80 sustained >=2 cycles. Targets sealed in DigiCert SHA-256 pre-image: Global M>=5.0 (0-150km), Korea M>=3.0 (0-50km), with shallow crustal hazard flag (<=35km). Tracks Hits, Expired(72h), Missed(in-zone), Precision, Recall, Median Lead Time & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-14T16:38:18.434Z",
-  "last_cycle_kst": "2026-12-15 01:38:18 KST",
+  "last_cycle_utc": "2026-12-14T17:11:42.953Z",
+  "last_cycle_kst": "2026-12-15 02:11:42 KST",
   "live_noaa_kp": {
     "kp": 0.67,
-    "time_tag_utc": "2026-12-14T16:35:00"
+    "time_tag_utc": "2026-12-14T17:07:00"
   },
   "usgs_7d_event_count": 403,
   "scorecard": {
@@ -175,45 +175,6 @@
           "strain": 1,
           "accel": 0.759,
           "cluster": 0.48,
-          "kp": 0.089
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "FZ-JP-TOHOKU",
-      "name": "Japan - Tohoku & Japan Trench Arc",
-      "hotspot_label": "19 km WNW of Ōtsuchi, Japan",
-      "gamma": 0.72,
-      "centroid_lat": 39.3197,
-      "centroid_lng": 141.9921,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5,
-      "est_mag_max": 5.9,
-      "telemetry": {
-        "events_7d": 7,
-        "events_24h": 1,
-        "hotspot_events_7d": 5,
-        "hotspot_events_24h": 1,
-        "max_mag_7d": 5,
-        "max_mag_24h": 4.7,
-        "hotspot_max_mag": 4.8,
-        "min_depth_km": 10,
-        "is_shallow_crustal": true,
-        "benioff_strain_24h": 3349.7,
-        "benioff_strain_7d": 11568.3,
-        "strain_accel_ratio": 2.03,
-        "mean_cluster_spread_km": 93.2,
-        "noaa_kp_index": 0.67,
-        "components": {
-          "strain": 0.956,
-          "accel": 0.619,
-          "cluster": 0.629,
           "kp": 0.089
         }
       },
@@ -409,6 +370,45 @@
           "strain": 0.781,
           "accel": 0.239,
           "cluster": 0.722,
+          "kp": 0.089
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "FZ-JP-TOHOKU",
+      "name": "Japan - Tohoku & Japan Trench Arc",
+      "hotspot_label": "19 km WNW of Ōtsuchi, Japan",
+      "gamma": 0.55,
+      "centroid_lat": 39.3197,
+      "centroid_lng": 141.9921,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5,
+      "est_mag_max": 5.9,
+      "telemetry": {
+        "events_7d": 7,
+        "events_24h": 0,
+        "hotspot_events_7d": 5,
+        "hotspot_events_24h": 0,
+        "max_mag_7d": 5,
+        "max_mag_24h": 0,
+        "hotspot_max_mag": 4.8,
+        "min_depth_km": 10,
+        "is_shallow_crustal": true,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 11568.3,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": 93.2,
+        "noaa_kp_index": 0.67,
+        "components": {
+          "strain": 0.956,
+          "accel": 0,
+          "cluster": 0.629,
           "kp": 0.089
         }
       },
@@ -1001,6 +1001,20 @@
   "expired_forecasts": [],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u64m",
+      "official_source": "USGS LIVE",
+      "official_place": "Mariana Islands region",
+      "official_lat": 19.6776,
+      "official_lng": 146.1037,
+      "official_mag": 4.6,
+      "official_depth_km": 62.4,
+      "is_shallow_crustal": false,
+      "official_event_time": 1797265251525,
+      "official_event_kst": "2026-12-15 01:20:51 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u64g",
       "official_source": "USGS LIVE",
       "official_place": "103 km SE of Vilyuchinsk, Russia",
@@ -1335,20 +1349,6 @@
       "official_event_kst": "2026-12-13 17:39:06 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u5z8",
-      "official_source": "USGS LIVE",
-      "official_place": "64 km SW of Merizo Village, Guam",
-      "official_lat": 12.8571,
-      "official_lng": 144.2507,
-      "official_mag": 4.6,
-      "official_depth_km": 7,
-      "is_shallow_crustal": true,
-      "official_event_time": 1797148368654,
-      "official_event_kst": "2026-12-13 16:52:48 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -1385,10 +1385,10 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 24,
-    "total_zone_cycles": 372,
-    "alarmed_zone_cycles": 96,
-    "tau_alarm_fraction": 0.2581,
+    "cycles_completed": 25,
+    "total_zone_cycles": 388,
+    "alarmed_zone_cycles": 100,
+    "tau_alarm_fraction": 0.2577,
     "nu_miss_rate": 1,
     "binomial_p_value": 1
   },
@@ -1412,7 +1412,7 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2581,
+      "tau": 0.2577,
       "nu": 1,
       "p_value": 1,
       "pass": false
