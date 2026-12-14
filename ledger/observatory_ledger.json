@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp coupling (ZERO hardcoded γ). Zero-human auto-notarization after γ>=0.80 sustained >=2 cycles. Target: real USGS M>=5.0 & depth 0-150km strictly AFTER DigiCert RFC 3161 TSA timestamp. Tracks Hits, Expired(72h), Missed(in-zone), Precision, Recall, Median Lead Time & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-14T05:26:15.750Z",
-  "last_cycle_kst": "2026-12-14 14:26:15 KST",
+  "last_cycle_utc": "2026-12-14T05:42:53.802Z",
+  "last_cycle_kst": "2026-12-14 14:42:53 KST",
   "live_noaa_kp": {
-    "kp": 2.33,
-    "time_tag_utc": "2026-12-14T05:21:00"
+    "kp": 1.67,
+    "time_tag_utc": "2026-12-14T05:38:00"
   },
   "usgs_7d_event_count": 418,
   "scorecard": {
@@ -47,12 +47,12 @@
         "benioff_strain_7d": 19971.6,
         "strain_accel_ratio": 3.48,
         "mean_cluster_spread_km": 77.5,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 1,
           "accel": 1,
           "cluster": 0.584,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "threshold_crossed_at": 1797223961205,
@@ -80,12 +80,12 @@
         "benioff_strain_7d": 4813.6,
         "strain_accel_ratio": 4.1,
         "mean_cluster_spread_km": 19.7,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 0.866,
           "accel": 1,
           "cluster": 0.574,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "threshold_crossed_at": 1797223961205,
@@ -113,12 +113,12 @@
         "benioff_strain_7d": 35332.3,
         "strain_accel_ratio": 0.49,
         "mean_cluster_spread_km": 95.7,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 1,
           "accel": 0.573,
           "cluster": 0.713,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "threshold_crossed_at": null,
@@ -146,12 +146,12 @@
         "benioff_strain_7d": 18990.3,
         "strain_accel_ratio": 2.46,
         "mean_cluster_spread_km": 84.5,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 1,
           "accel": 0.728,
           "cluster": 0.472,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "threshold_crossed_at": null,
@@ -162,7 +162,7 @@
       "zone_id": "FZ-JP-TOHOKU",
       "name": "Japan - Tohoku & Japan Trench Arc",
       "hotspot_label": "19 km WNW of Ōtsuchi, Japan",
-      "gamma": 0.74,
+      "gamma": 0.73,
       "centroid_lat": 39.3197,
       "centroid_lng": 141.9921,
       "est_mag_min": 5,
@@ -179,12 +179,12 @@
         "benioff_strain_7d": 11568.3,
         "strain_accel_ratio": 2.03,
         "mean_cluster_spread_km": 93.2,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 0.956,
           "accel": 0.619,
           "cluster": 0.629,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "threshold_crossed_at": null,
@@ -195,7 +195,7 @@
       "zone_id": "FZ-PH-TRENCH",
       "name": "Philippines - Philippine Trench & Mindanao Arc",
       "hotspot_label": "21 km ENE of Bagacay, Philippines",
-      "gamma": 0.7,
+      "gamma": 0.69,
       "centroid_lat": 13.0392,
       "centroid_lng": 124.3263,
       "est_mag_min": 5,
@@ -212,45 +212,12 @@
         "benioff_strain_7d": 2818.4,
         "strain_accel_ratio": 7,
         "mean_cluster_spread_km": 0,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 0.812,
           "accel": 1,
           "cluster": 0.2,
-          "kp": 0.311
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "FZ-ID-SUNDA",
-      "name": "Indonesia - Sunda Arc & Banda Sea Subduction",
-      "hotspot_label": "253 km NNE of Lospalos, Timor Leste",
-      "gamma": 0.69,
-      "centroid_lat": -7.0975,
-      "centroid_lng": 127.8677,
-      "est_mag_min": 5.1,
-      "est_mag_max": 6,
-      "telemetry": {
-        "events_7d": 19,
-        "events_24h": 3,
-        "hotspot_events_7d": 3,
-        "hotspot_events_24h": 1,
-        "max_mag_7d": 5.4,
-        "max_mag_24h": 4.5,
-        "hotspot_max_mag": 4.9,
-        "benioff_strain_24h": 2371.4,
-        "benioff_strain_7d": 9474.3,
-        "strain_accel_ratio": 1.75,
-        "mean_cluster_spread_km": 73.9,
-        "noaa_kp_index": 2.33,
-        "components": {
-          "strain": 0.936,
-          "accel": 0.551,
-          "cluster": 0.503,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "threshold_crossed_at": null,
@@ -278,12 +245,45 @@
         "benioff_strain_7d": 2371.4,
         "strain_accel_ratio": 7,
         "mean_cluster_spread_km": 0,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 0.794,
           "accel": 1,
           "cluster": 0.2,
-          "kp": 0.311
+          "kp": 0.223
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "FZ-ID-SUNDA",
+      "name": "Indonesia - Sunda Arc & Banda Sea Subduction",
+      "hotspot_label": "253 km NNE of Lospalos, Timor Leste",
+      "gamma": 0.68,
+      "centroid_lat": -7.0975,
+      "centroid_lng": 127.8677,
+      "est_mag_min": 5.1,
+      "est_mag_max": 6,
+      "telemetry": {
+        "events_7d": 19,
+        "events_24h": 3,
+        "hotspot_events_7d": 3,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 5.4,
+        "max_mag_24h": 4.5,
+        "hotspot_max_mag": 4.9,
+        "benioff_strain_24h": 2371.4,
+        "benioff_strain_7d": 9474.3,
+        "strain_accel_ratio": 1.75,
+        "mean_cluster_spread_km": 73.9,
+        "noaa_kp_index": 1.67,
+        "components": {
+          "strain": 0.936,
+          "accel": 0.551,
+          "cluster": 0.503,
+          "kp": 0.223
         }
       },
       "threshold_crossed_at": null,
@@ -294,7 +294,7 @@
       "zone_id": "FZ-US-SAF",
       "name": "California & Baja - San Andreas Fault System",
       "hotspot_label": "11 km SSW of Lucerne Valley, CA",
-      "gamma": 0.59,
+      "gamma": 0.58,
       "centroid_lat": 34.2485,
       "centroid_lng": -117.4737,
       "est_mag_min": 5,
@@ -311,12 +311,12 @@
         "benioff_strain_7d": 2075.4,
         "strain_accel_ratio": 0.5,
         "mean_cluster_spread_km": 92.8,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 0.781,
           "accel": 0.239,
           "cluster": 0.722,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "threshold_crossed_at": null,
@@ -327,7 +327,7 @@
       "zone_id": "FZ-TR-EAF",
       "name": "Turkey & East Mediterranean Fault Zone",
       "hotspot_label": "12 km SE of Kíssamos, Greece",
-      "gamma": 0.52,
+      "gamma": 0.51,
       "centroid_lat": 35.2441,
       "centroid_lng": 23.702,
       "est_mag_min": 5,
@@ -344,12 +344,12 @@
         "benioff_strain_7d": 4366.6,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": 20,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 0.857,
           "accel": 0,
           "cluster": 0.573,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "threshold_crossed_at": null,
@@ -377,12 +377,12 @@
         "benioff_strain_7d": 0,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": null,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 0,
           "accel": 0,
           "cluster": 0,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "threshold_crossed_at": null,
@@ -410,12 +410,12 @@
         "benioff_strain_7d": 0,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": null,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 0,
           "accel": 0,
           "cluster": 0,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "threshold_crossed_at": null,
@@ -475,12 +475,12 @@
         "benioff_strain_7d": 18990.3,
         "strain_accel_ratio": 2.46,
         "mean_cluster_spread_km": 84.5,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 1,
           "accel": 0.728,
           "cluster": 0.472,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "hskg_proof_hash": "93867b9ddf246a2c67e50de60bec79b2e4fc14d42073dffbf6cdc67a058aa5ad",
@@ -559,12 +559,12 @@
         "benioff_strain_7d": 35332.3,
         "strain_accel_ratio": 0.49,
         "mean_cluster_spread_km": 95.7,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 1,
           "accel": 0.573,
           "cluster": 0.713,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "hskg_proof_hash": "447d687e524094a1ef826d3e6c5b6fab1d43ade4500ef93a3ff0b2e44bb9d5ab",
@@ -643,12 +643,12 @@
         "benioff_strain_7d": 4813.6,
         "strain_accel_ratio": 4.1,
         "mean_cluster_spread_km": 19.7,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 0.866,
           "accel": 1,
           "cluster": 0.574,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "hskg_proof_hash": "abfe694f156743618117c22e0320d2c97b832b21c6502dede434d1fcdbb20a3c",
@@ -727,12 +727,12 @@
         "benioff_strain_7d": 19971.6,
         "strain_accel_ratio": 3.48,
         "mean_cluster_spread_km": 77.5,
-        "noaa_kp_index": 2.33,
+        "noaa_kp_index": 1.67,
         "components": {
           "strain": 1,
           "accel": 1,
           "cluster": 0.584,
-          "kp": 0.311
+          "kp": 0.223
         }
       },
       "hskg_proof_hash": "34fd65e69d1ae5e73a5ec9700bcc34c4611c889da729a737796e382d97d6b6b1",
@@ -1118,9 +1118,9 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 1,
-    "total_zone_cycles": 12,
-    "alarmed_zone_cycles": 4,
+    "cycles_completed": 2,
+    "total_zone_cycles": 24,
+    "alarmed_zone_cycles": 8,
     "tau_alarm_fraction": 0.3333,
     "nu_miss_rate": 1,
     "binomial_p_value": 1
