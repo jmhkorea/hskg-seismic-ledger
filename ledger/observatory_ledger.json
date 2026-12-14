@@ -3,8 +3,8 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d Benioff strain acceleration + swarm clustering + NOAA SWPC Kp geomagnetic coupling (ZERO hardcoded baseline γ). Target match criteria: real USGS M>=4.5 within <=150km & <=72h strictly AFTER DigiCert RFC 3161 notarized T_hskg.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-14T04:52:41.205Z",
-  "last_cycle_kst": "2026-12-14 13:52:41 KST",
+  "last_cycle_utc": "2026-12-14T04:53:42.213Z",
+  "last_cycle_kst": "2026-12-14 13:53:42 KST",
   "live_noaa_kp": {
     "kp": 2.67,
     "time_tag_utc": "2026-12-14T04:49:00"
