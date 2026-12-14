@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp coupling across 16 global & Eurasian/Korean tectonic zones (ZERO hardcoded γ). Zero-human auto-notarization after γ>=0.80 sustained >=2 cycles. Targets sealed in DigiCert SHA-256 pre-image: Global M>=5.0 (0-150km), Korea M>=3.0 (0-50km), with shallow crustal hazard flag (<=35km). Tracks Hits, Expired(72h), Missed(in-zone), Precision, Recall, Median Lead Time & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-14T12:45:43.578Z",
-  "last_cycle_kst": "2026-12-14 21:45:43 KST",
+  "last_cycle_utc": "2026-12-14T13:13:52.645Z",
+  "last_cycle_kst": "2026-12-14 22:13:52 KST",
   "live_noaa_kp": {
     "kp": 0.33,
-    "time_tag_utc": "2026-12-14T12:42:00"
+    "time_tag_utc": "2026-12-14T13:10:00"
   },
-  "usgs_7d_event_count": 409,
+  "usgs_7d_event_count": 408,
   "scorecard": {
     "total_issued": 4,
     "active_count": 4,
@@ -118,11 +118,11 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 17,
+        "events_7d": 16,
         "events_24h": 2,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 1,
-        "max_mag_7d": 5,
+        "max_mag_7d": 4.6,
         "max_mag_24h": 4.6,
         "hotspot_max_mag": 4.6,
         "min_depth_km": 10,
@@ -300,45 +300,6 @@
       "since_full_kst": null
     },
     {
-      "zone_id": "FZ-ID-SUNDA",
-      "name": "Indonesia - Sunda Arc & Banda Sea Subduction",
-      "hotspot_label": "253 km NNE of Lospalos, Timor Leste",
-      "gamma": 0.66,
-      "centroid_lat": -7.1695,
-      "centroid_lng": 127.8419,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5.2,
-      "est_mag_max": 6.1,
-      "telemetry": {
-        "events_7d": 19,
-        "events_24h": 3,
-        "hotspot_events_7d": 3,
-        "hotspot_events_24h": 1,
-        "max_mag_7d": 5.4,
-        "max_mag_24h": 4.6,
-        "hotspot_max_mag": 5,
-        "min_depth_km": 140.7,
-        "is_shallow_crustal": false,
-        "benioff_strain_24h": 2371.4,
-        "benioff_strain_7d": 10366.2,
-        "strain_accel_ratio": 1.6,
-        "mean_cluster_spread_km": 74.9,
-        "noaa_kp_index": 0.33,
-        "components": {
-          "strain": 0.945,
-          "accel": 0.513,
-          "cluster": 0.5,
-          "kp": 0.044
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
       "zone_id": "FZ-US-ALASKA",
       "name": "Alaska - Aleutian Subduction Trench",
       "hotspot_label": "Rat Islands, Aleutian Islands, Alaska",
@@ -353,7 +314,7 @@
       "est_mag_max": 6.2,
       "telemetry": {
         "events_7d": 193,
-        "events_24h": 12,
+        "events_24h": 11,
         "hotspot_events_7d": 62,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.4,
@@ -370,6 +331,45 @@
           "strain": 1,
           "accel": 0.286,
           "cluster": 0.714,
+          "kp": 0.044
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "FZ-ID-SUNDA",
+      "name": "Indonesia - Sunda Arc & Banda Sea Subduction",
+      "hotspot_label": "199 km NW of Tobelo, Indonesia",
+      "gamma": 0.58,
+      "centroid_lat": 2.7715,
+      "centroid_lng": 126.6444,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5.6,
+      "est_mag_max": 6.5,
+      "telemetry": {
+        "events_7d": 19,
+        "events_24h": 2,
+        "hotspot_events_7d": 3,
+        "hotspot_events_24h": 0,
+        "max_mag_7d": 5.4,
+        "max_mag_24h": 4.6,
+        "hotspot_max_mag": 5.4,
+        "min_depth_km": 35,
+        "is_shallow_crustal": true,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 19662,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": 11,
+        "noaa_kp_index": 0.33,
+        "components": {
+          "strain": 1,
+          "accel": 0,
+          "cluster": 0.692,
           "kp": 0.044
         }
       },
@@ -779,7 +779,7 @@
       },
       "latest_telemetry": {
         "events_7d": 193,
-        "events_24h": 12,
+        "events_24h": 11,
         "hotspot_events_7d": 62,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.4,
@@ -864,11 +864,11 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 17,
+        "events_7d": 16,
         "events_24h": 2,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 1,
-        "max_mag_7d": 5,
+        "max_mag_7d": 4.6,
         "max_mag_24h": 4.6,
         "hotspot_max_mag": 4.6,
         "min_depth_km": 10,
@@ -1385,10 +1385,10 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 16,
-    "total_zone_cycles": 244,
-    "alarmed_zone_cycles": 64,
-    "tau_alarm_fraction": 0.2623,
+    "cycles_completed": 17,
+    "total_zone_cycles": 260,
+    "alarmed_zone_cycles": 68,
+    "tau_alarm_fraction": 0.2615,
     "nu_miss_rate": 1,
     "binomial_p_value": 1
   },
@@ -1412,7 +1412,7 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2623,
+      "tau": 0.2615,
       "nu": 1,
       "p_value": 1,
       "pass": false
