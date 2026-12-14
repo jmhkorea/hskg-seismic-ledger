@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp coupling across 16 global & Eurasian/Korean tectonic zones (ZERO hardcoded γ). Zero-human auto-notarization after γ>=0.80 sustained >=2 cycles. Targets sealed in DigiCert SHA-256 pre-image: Global M>=5.0 (0-150km), Korea M>=3.0 (0-50km), with shallow crustal hazard flag (<=35km). Tracks Hits, Expired(72h), Missed(in-zone), Precision, Recall, Median Lead Time & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-14T07:04:03.256Z",
-  "last_cycle_kst": "2026-12-14 16:04:03 KST",
+  "last_cycle_utc": "2026-12-14T07:47:17.238Z",
+  "last_cycle_kst": "2026-12-14 16:47:17 KST",
   "live_noaa_kp": {
     "kp": 1,
-    "time_tag_utc": "2026-12-14T06:58:00"
+    "time_tag_utc": "2026-12-14T07:42:00"
   },
-  "usgs_7d_event_count": 418,
+  "usgs_7d_event_count": 416,
   "scorecard": {
     "total_issued": 4,
     "active_count": 4,
@@ -235,8 +235,8 @@
       "est_mag_min": 5.3,
       "est_mag_max": 6.2,
       "telemetry": {
-        "events_7d": 200,
-        "events_24h": 16,
+        "events_7d": 198,
+        "events_24h": 14,
         "hotspot_events_7d": 64,
         "hotspot_events_24h": 3,
         "max_mag_7d": 5.4,
@@ -352,7 +352,7 @@
       "est_mag_min": 5.1,
       "est_mag_max": 6,
       "telemetry": {
-        "events_7d": 19,
+        "events_7d": 18,
         "events_24h": 2,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
@@ -778,8 +778,8 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 200,
-        "events_24h": 16,
+        "events_7d": 198,
+        "events_24h": 14,
         "hotspot_events_7d": 64,
         "hotspot_events_24h": 3,
         "max_mag_7d": 5.4,
@@ -1000,6 +1000,20 @@
   "verified_hits": [],
   "expired_forecasts": [],
   "recent_unmatched_m45_sync": [
+    {
+      "official_event_id": "us7000u63f",
+      "official_source": "USGS LIVE",
+      "official_place": "236 km E of Inhambane, Mozambique",
+      "official_lat": -23.9656,
+      "official_lng": 37.7045,
+      "official_mag": 4.9,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "official_event_time": 1797230489746,
+      "official_event_kst": "2026-12-14 15:41:29 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
     {
       "official_event_id": "us7000u639",
       "official_source": "USGS LIVE",
@@ -1335,20 +1349,6 @@
       "official_event_kst": "2026-12-13 06:22:29 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u5wj",
-      "official_source": "USGS LIVE",
-      "official_place": "41 km WSW of Panguna, Papua New Guinea",
-      "official_lat": -6.4178,
-      "official_lng": 155.1248,
-      "official_mag": 4.9,
-      "official_depth_km": 124.7,
-      "is_shallow_crustal": false,
-      "official_event_time": 1797107874448,
-      "official_event_kst": "2026-12-13 05:37:54 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -1385,10 +1385,10 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 5,
-    "total_zone_cycles": 68,
-    "alarmed_zone_cycles": 20,
-    "tau_alarm_fraction": 0.2941,
+    "cycles_completed": 6,
+    "total_zone_cycles": 84,
+    "alarmed_zone_cycles": 24,
+    "tau_alarm_fraction": 0.2857,
     "nu_miss_rate": 1,
     "binomial_p_value": 1
   },
@@ -1412,7 +1412,7 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2941,
+      "tau": 0.2857,
       "nu": 1,
       "p_value": 1,
       "pass": false
