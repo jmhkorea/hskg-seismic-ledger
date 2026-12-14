@@ -1,0 +1,37 @@
+name: HSKG 24/7 Autonomous Seismic Observatory & DigiCert Notarizer
+
+on:
+  schedule:
+    # Runs automatically every 30 minutes, 24/7, UTC
+    - cron: '*/30 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  observatory-cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Public Ledger Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run Live USGS + NOAA Precursor Cycle & Auto-Notarize (DigiCert RFC 3161 + BTC OTS)
+        run: node scripts/run_observatory_cycle.mjs
+
+      - name: Commit & Push Immutable Ledger and Cryptographic Proofs
+        run: |
+          git config user.name "hskg-observatory-bot"
+          git config user.email "observatory@hskg.ai"
+          git add ledger/ proofs/
+          if git diff --staged --quiet; then
+            echo "No ledger changes to commit."
+          else
+            git commit -m "chore(observatory): live 30m cycle & DigiCert RFC 3161 proofs ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+            git push
+          fi
