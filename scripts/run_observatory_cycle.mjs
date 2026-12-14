@@ -1,18 +1,23 @@
 #!/usr/bin/env node
 /**
- * HSKG 24/7 Autonomous Geophysical Precursor Observatory Worker (V13.1 — Molchan & Go/No-Go Gate)
+ * HSKG 24/7 Autonomous Geophysical Precursor Observatory Worker (V13.2 — 16 Zones · Asia/Korea M≥3.0 · Shallow Hazard)
  *
  * ZERO hardcoded static γ values! Computes real-time crustal/ionospheric coherence γ from:
- *   1) Live USGS 7-day M2.5+ seismicity (150 km local hotspot Benioff strain, 24h/7d acceleration, swarm clustering)
+ *   1) Live USGS 7-day M2.5+ seismicity (150 km local hotspot Benioff strain, 24h/7d acceleration, swarm clustering, focal depth)
  *   2) Live NOAA SWPC 1-minute planetary geomagnetic index (Kp)
  *
- * V13.1 Scientific Rigor & Anti-Cherry-Picking Guarantees:
- *   - Strict Target Criteria: M >= 5.0 AND focal depth 0–150 km (sealed explicitly inside DigiCert SHA-256 pre-image!)
+ * V13.2 Scientific Rigor, Regional Calibration & Anti-Cherry-Picking Guarantees:
+ *   - 16 Monitored Tectonic Zones:
+ *       * 12 Ring-of-Fire & Mediterranean subduction/transform belts (Target: M >= 5.0, depth 0–150 km)
+ *       * 3 Eurasian Continental Collision/Intraplate belts (China Gansu–Sichuan–Yunnan, Himalaya–Tibet, Iran Zagros; Target: M >= 5.0, depth 0–150 km)
+ *       * 1 Korean Peninsula Intraplate Zone (FZ-KR-PENINSULA; Custom Target: M >= 3.0, crustal depth 0–50 km, strainRefLog = 3.10)
+ *   - Shallow Crustal Hazard Telemetry: Flags hotspots with focal depth <= 35 km (is_shallow_crustal)
+ *   - Target Criteria Sealed Inside DigiCert SHA-256 Pre-Image (V2): Per-zone target>=M and depth range cryptographically fixed
  *   - Persistence Guard: Auto-notarization triggers ONLY when γ >= 0.80 is sustained across >= 2 consecutive cycles (zero human intervention)
  *   - Exhaustive 3-Way Accounting:
- *       1) verified_hits      (ΔT < 0, DigiCert TSA < T_usgs, dist <= 150 km, window <= 72h, M >= 5.0, depth <= 150 km)
- *       2) expired_forecasts  (72h elapsed with NO matching M >= 5.0 / depth <= 150 km event -> False Alarm)
- *       3) missed_events      (Real USGS M >= 5.0 / depth <= 150 km inside monitored 12 zones without active precursor -> False Negative)
+ *       1) verified_hits      (ΔT < 0, DigiCert TSA < T_usgs, dist <= 150 km, window <= 72h, meets zone target M & depth)
+ *       2) expired_forecasts  (72h elapsed with NO matching target event -> False Alarm)
+ *       3) missed_events      (Real USGS target quake inside monitored 16 zones after zone activation without active precursor -> False Negative)
  *   - Full Academic KPIs: Precision, Recall, Median Lead Time, Molchan Diagram (τ, ν, exact binomial p-value), Go/No-Go Prevention Gate
  */
 
@@ -28,19 +33,65 @@ const LEDGER_DIR = path.join(ROOT_DIR, 'ledger');
 const PROOFS_DIR = path.join(ROOT_DIR, 'proofs');
 const LEDGER_PATH = path.join(LEDGER_DIR, 'observatory_ledger.json');
 
-// V13.1 Strict Scientific & Go/No-Go Thresholds
+// V13.2 Strict Scientific, Regional & Go/No-Go Thresholds
 const WATCH_THRESHOLD = 0.75;
 const AUTO_ISSUE_THRESHOLD = 0.80;           // Persistence-guarded zero-human auto-notarization threshold
 const PERSISTENCE_REQUIRED_CYCLES = 2;       // Must sustain γ >= 0.80 across 2 consecutive cycles (~30m+)
 const MATCH_RADIUS_KM = 150;
 const MATCH_WINDOW_HOURS = 72;
 const MATCH_WINDOW_MS = MATCH_WINDOW_HOURS * 3600 * 1000;
-const TARGET_MIN_MAG = 5.0;                  // Significant hazardous earthquakes only (M >= 5.0)
-const TARGET_MAX_DEPTH_KM = 150;             // Crustal / shallow-to-intermediate subduction depth (0–150 km)
+const TARGET_MIN_MAG = 5.0;                  // Global default: significant hazardous earthquakes (M >= 5.0)
+const TARGET_MAX_DEPTH_KM = 150;             // Global default: crustal / shallow-to-intermediate depth (0–150 km)
+const KOREA_TARGET_MIN_MAG = 3.0;            // Korea intraplate target: felt crustal quakes (M >= 3.0)
+const KOREA_TARGET_MAX_DEPTH_KM = 50;        // Korea intraplate crustal depth (0–50 km)
+const SHALLOW_DEPTH_KM = 35;                 // High-damage shallow crustal hazard threshold (<= 35 km)
+const DEFAULT_STRAIN_REF_LOG = 4.25;         // Default log10 Benioff strain saturation reference for subduction arcs
 const GO_NO_GO_MIN_SAMPLES = 30;
 const KST_OFFSET_MS = 9 * 3600 * 1000;
 
 const TECTONIC_ZONES = [
+    {
+        zone_id: 'FZ-KR-PENINSULA',
+        name: 'Korea - Korean Peninsula & East/South Sea Faults',
+        defaultLat: 36.20, defaultLng: 128.00,
+        box: { minLat: 33.0, maxLat: 39.0, minLng: 124.0, maxLng: 131.5 },
+        // Exclude northern Kyushu (Fukuoka/Kumamoto/Oita) so Kyushu remains strictly in FZ-JP-NANKAI (M>=5.0)
+        excludeBox: { minLat: 33.0, maxLat: 34.2, minLng: 129.5, maxLng: 131.5 },
+        targetMinMag: KOREA_TARGET_MIN_MAG,
+        targetMaxDepthKm: KOREA_TARGET_MAX_DEPTH_KM,
+        isIntraplate: true,
+        strainRefLog: 3.10
+    },
+    {
+        zone_id: 'FZ-CN-GANSU-SICHUAN',
+        name: 'China - Gansu, Sichuan & Yunnan Intracontinental Belt',
+        defaultLat: 33.50, defaultLng: 103.50,
+        box: { minLat: 22.0, maxLat: 40.5, minLng: 96.0, maxLng: 108.5 },
+        targetMinMag: TARGET_MIN_MAG,
+        targetMaxDepthKm: TARGET_MAX_DEPTH_KM,
+        isIntraplate: true,
+        strainRefLog: 3.85
+    },
+    {
+        zone_id: 'FZ-AS-HIMALAYA',
+        name: 'Himalaya, Tibet & Hindu Kush Collision Belt',
+        defaultLat: 30.50, defaultLng: 82.00,
+        box: { minLat: 25.0, maxLat: 39.0, minLng: 67.0, maxLng: 96.0 },
+        targetMinMag: TARGET_MIN_MAG,
+        targetMaxDepthKm: TARGET_MAX_DEPTH_KM,
+        isIntraplate: false,
+        strainRefLog: 4.10
+    },
+    {
+        zone_id: 'FZ-IR-ZAGROS',
+        name: 'Iran - Zagros & Alborz Continental Thrust Belt',
+        defaultLat: 32.50, defaultLng: 52.50,
+        box: { minLat: 25.0, maxLat: 40.0, minLng: 45.0, maxLng: 62.0 },
+        targetMinMag: TARGET_MIN_MAG,
+        targetMaxDepthKm: TARGET_MAX_DEPTH_KM,
+        isIntraplate: true,
+        strainRefLog: 3.85
+    },
     {
         zone_id: 'FZ-JP-TOHOKU',
         name: 'Japan - Tohoku & Japan Trench Arc',
@@ -157,8 +208,14 @@ function isPointInBox(lat, lng, box) {
     return lng >= box.minLng || lng <= box.maxLng;
 }
 
+function isPointInZone(lat, lng, zone) {
+    if (!isPointInBox(lat, lng, zone.box)) return false;
+    if (zone.excludeBox && isPointInBox(lat, lng, zone.excludeBox)) return false;
+    return true;
+}
+
 function findContainingZone(lat, lng) {
-    return TECTONIC_ZONES.find(z => isPointInBox(lat, lng, z.box)) || null;
+    return TECTONIC_ZONES.find(z => isPointInZone(lat, lng, z)) || null;
 }
 
 function weightedCentroid(events, fallbackLat, fallbackLng) {
@@ -222,7 +279,10 @@ function computeMedian(values) {
  */
 function evaluateZoneLiveCoherence(zone, allWeekEvents, kpValue, nowMs) {
     const dayMs = 24 * 3600 * 1000;
-    const zoneEvents7d = allWeekEvents.filter(e => isPointInBox(e.lat, e.lng, zone.box));
+    const targetMinMag = zone.targetMinMag ?? TARGET_MIN_MAG;
+    const targetMaxDepthKm = zone.targetMaxDepthKm ?? TARGET_MAX_DEPTH_KM;
+    const strainRefLog = zone.strainRefLog ?? DEFAULT_STRAIN_REF_LOG;
+    const zoneEvents7d = allWeekEvents.filter(e => isPointInZone(e.lat, e.lng, zone));
     const zoneEvents24h = zoneEvents7d.filter(e => (nowMs - e.time) <= dayMs);
 
     const benioff = evts => evts.reduce((acc, e) => acc + Math.pow(10, 0.75 * Math.max(0, e.mag)), 0);
@@ -252,7 +312,11 @@ function evaluateZoneLiveCoherence(zone, allWeekEvents, kpValue, nowMs) {
     const pocketStrain24h = benioff(pocket24h);
     const pocketMaxMag = bestPocket.length ? Math.max(...bestPocket.map(e => e.mag)) : 0;
 
-    const strainScore = pocketStrain7d > 0 ? Math.min(1, Math.log10(1 + pocketStrain7d) / 4.25) : 0;
+    const pocketDepths = bestPocket.map(e => e.depth_km).filter(d => Number.isFinite(d) && d >= 0);
+    const minDepthKm = pocketDepths.length ? Number(Math.min(...pocketDepths).toFixed(1)) : null;
+    const isShallowCrustal = minDepthKm !== null && minDepthKm <= SHALLOW_DEPTH_KM;
+
+    const strainScore = pocketStrain7d > 0 ? Math.min(1, Math.log10(1 + pocketStrain7d) / strainRefLog) : 0;
     const avgDailyPocketStrain = pocketStrain7d / 7;
     const accelRatio = avgDailyPocketStrain > 0 ? (pocketStrain24h / avgDailyPocketStrain) : 0;
     const accelScore = Math.min(1, (accelRatio / 2.2) * 0.55 + Math.min(1, pocket24h.length / 4) * 0.45);
@@ -274,8 +338,8 @@ function evaluateZoneLiveCoherence(zone, allWeekEvents, kpValue, nowMs) {
     const rawGamma = 0.06 + 0.36 * strainScore + 0.28 * accelScore + 0.22 * clusterScore + 0.08 * kpScore;
     const gamma = Number(Math.min(0.99, Math.max(0.05, rawGamma)).toFixed(2));
 
-    const estMin = Number(Math.max(TARGET_MIN_MAG, Math.min(6.4, pocketMaxMag >= 4.5 ? pocketMaxMag + 0.2 : TARGET_MIN_MAG)).toFixed(1));
-    const estMax = Number(Math.min(7.5, estMin + 0.9).toFixed(1));
+    const estMin = Number(Math.max(targetMinMag, Math.min(6.4, pocketMaxMag >= (targetMinMag - 0.5) ? pocketMaxMag + 0.2 : targetMinMag)).toFixed(1));
+    const estMax = Number(Math.min(7.5, estMin + (targetMinMag <= 3.5 ? 1.2 : 0.9)).toFixed(1));
 
     return {
         zone_id: zone.zone_id,
@@ -284,6 +348,10 @@ function evaluateZoneLiveCoherence(zone, allWeekEvents, kpValue, nowMs) {
         gamma,
         centroid_lat: bestCenter.lat,
         centroid_lng: bestCenter.lng,
+        target_min_mag: targetMinMag,
+        target_max_depth_km: targetMaxDepthKm,
+        is_intraplate: Boolean(zone.isIntraplate),
+        strain_ref_log: strainRefLog,
         est_mag_min: estMin,
         est_mag_max: estMax,
         telemetry: {
@@ -294,6 +362,8 @@ function evaluateZoneLiveCoherence(zone, allWeekEvents, kpValue, nowMs) {
             max_mag_7d: Number(maxMag7d.toFixed(1)),
             max_mag_24h: Number(maxMag24h.toFixed(1)),
             hotspot_max_mag: Number(pocketMaxMag.toFixed(1)),
+            min_depth_km: minDepthKm,
+            is_shallow_crustal: isShallowCrustal,
             benioff_strain_24h: Number(pocketStrain24h.toFixed(1)),
             benioff_strain_7d: Number(pocketStrain7d.toFixed(1)),
             strain_accel_ratio: Number(accelRatio.toFixed(2)),
@@ -435,42 +505,59 @@ async function notarizeExternally(alertId, digestHex) {
 }
 
 // =========================================================================
-// LEDGER LOAD / MIGRATION & MAIN 24/7 OBSERVATORY CYCLE (V13.1)
+// LEDGER LOAD / MIGRATION & MAIN 24/7 OBSERVATORY CYCLE (V13.2)
 // =========================================================================
-function loadLedger() {
+function loadLedger(nowMs) {
     let ledger = null;
     if (fs.existsSync(LEDGER_PATH)) {
         ledger = JSON.parse(fs.readFileSync(LEDGER_PATH, 'utf8'));
     } else {
         ledger = {
-            created_at_utc: new Date().toISOString(),
+            created_at_utc: new Date(nowMs).toISOString(),
             active_precursors: [],
             verified_hits: [],
             expired_forecasts: [],
             missed_events: [],
             pending_persistence: {},
-            recent_unmatched_m50_sync: []
+            recent_unmatched_m45_sync: []
         };
     }
 
-    // Upgrade schema cleanly to V13.1 without losing existing notarized records
-    ledger.schema = 'HSKG_LIVE_OBSERVATORY_LEDGER_V13_1';
+    // Upgrade schema cleanly to V13.2 without losing existing notarized records
+    ledger.schema = 'HSKG_LIVE_OBSERVATORY_LEDGER_V13_2';
     ledger.repository = 'https://github.com/jmhkorea/hskg-seismic-ledger';
     ledger.target_spec = {
+        monitored_zones_count: TECTONIC_ZONES.length,
         min_magnitude: TARGET_MIN_MAG,
         max_depth_km: TARGET_MAX_DEPTH_KM,
+        global_min_mag: TARGET_MIN_MAG,
+        global_max_depth_km: TARGET_MAX_DEPTH_KM,
+        korea_min_mag: KOREA_TARGET_MIN_MAG,
+        korea_max_depth_km: KOREA_TARGET_MAX_DEPTH_KM,
+        shallow_hazard_depth_km: SHALLOW_DEPTH_KM,
         match_radius_km: MATCH_RADIUS_KM,
         match_window_hours: MATCH_WINDOW_HOURS,
         auto_issue_gamma: AUTO_ISSUE_THRESHOLD,
         persistence_required_cycles: PERSISTENCE_REQUIRED_CYCLES
     };
-    ledger.methodology = 'Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp coupling (ZERO hardcoded γ). Zero-human auto-notarization after γ>=0.80 sustained >=2 cycles. Target: real USGS M>=5.0 & depth 0-150km strictly AFTER DigiCert RFC 3161 TSA timestamp. Tracks Hits, Expired(72h), Missed(in-zone), Precision, Recall, Median Lead Time & Molchan p-value.';
+    ledger.methodology = 'Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp coupling across 16 global & Eurasian/Korean tectonic zones (ZERO hardcoded γ). Zero-human auto-notarization after γ>=0.80 sustained >=2 cycles. Targets sealed in DigiCert SHA-256 pre-image: Global M>=5.0 (0-150km), Korea M>=3.0 (0-50km), with shallow crustal hazard flag (<=35km). Tracks Hits, Expired(72h), Missed(in-zone), Precision, Recall, Median Lead Time & Molchan p-value.';
 
     if (!Array.isArray(ledger.active_precursors)) ledger.active_precursors = [];
     if (!Array.isArray(ledger.verified_hits)) ledger.verified_hits = [];
     if (!Array.isArray(ledger.expired_forecasts)) ledger.expired_forecasts = [];
     if (!Array.isArray(ledger.missed_events)) ledger.missed_events = [];
     if (!ledger.pending_persistence || typeof ledger.pending_persistence !== 'object') ledger.pending_persistence = {};
+    if (!ledger.zone_monitoring_started_at || typeof ledger.zone_monitoring_started_at !== 'object') {
+        ledger.zone_monitoring_started_at = {};
+    }
+    const observatoryStartMs = Date.parse(ledger.created_at_utc) || nowMs;
+    const prevZoneIds = new Set((ledger.fault_zone_status || []).map(z => z.zone_id));
+    for (const z of TECTONIC_ZONES) {
+        if (!ledger.zone_monitoring_started_at[z.zone_id]) {
+            // Existing V13.0/V13.1 zones started at observatory creation; newly added V13.2 zones start at activation time nowMs
+            ledger.zone_monitoring_started_at[z.zone_id] = prevZoneIds.has(z.zone_id) ? observatoryStartMs : nowMs;
+        }
+    }
     if (!ledger.molchan_stats || typeof ledger.molchan_stats !== 'object') {
         ledger.molchan_stats = {
             cycles_completed: 0,
@@ -486,7 +573,7 @@ function loadLedger() {
 
 async function runCycle() {
     const nowMs = Date.now();
-    console.log(`[HSKG Observatory V13.1] Starting live cycle at ${formatKST(nowMs)}...`);
+    console.log(`[HSKG Observatory V13.2] Starting live cycle (${TECTONIC_ZONES.length} zones) at ${formatKST(nowMs)}...`);
 
     const [usgsRes, noaaRes] = await Promise.all([
         fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson'),
@@ -517,11 +604,10 @@ async function runCycle() {
         time: Number(f.properties.time)
     }));
 
-    const ledger = loadLedger();
-    const observatoryStartMs = Date.parse(ledger.created_at_utc) || nowMs;
+    const ledger = loadLedger(nowMs);
     const prevZoneMap = new Map((ledger.fault_zone_status || []).map(z => [z.zone_id, z]));
 
-    // 1. Evaluate all 12 tectonic zones from 100% REAL LIVE DATA
+    // 1. Evaluate all 16 tectonic zones from 100% REAL LIVE DATA
     const evaluatedZones = TECTONIC_ZONES.map(z => {
         const res = evaluateZoneLiveCoherence(z, weekEvents, kpValue, nowMs);
         const prev = prevZoneMap.get(z.zone_id);
@@ -543,10 +629,8 @@ async function runCycle() {
     ledger.live_noaa_kp = { kp: Number(kpValue.toFixed(2)), time_tag_utc: kpTimestamp };
     ledger.usgs_7d_event_count = weekEvents.length;
 
-    // 2. CROSS-VALIDATE existing active precursors against real TARGET earthquakes (M >= 5.0, depth 0-150 km)
-    const targetEvents = weekEvents
-        .filter(e => e.mag >= TARGET_MIN_MAG && e.depth_km >= 0 && e.depth_km <= TARGET_MAX_DEPTH_KM)
-        .sort((a, b) => a.time - b.time);
+    // 2. CROSS-VALIDATE existing active precursors against real TARGET earthquakes (per-precursor target M & depth)
+    const chronologicalEvents = [...weekEvents].sort((a, b) => a.time - b.time);
 
     const matchedEventIds = new Set(ledger.verified_hits.map(h => h.official_event_id));
     const missedEventIds = new Set(ledger.missed_events.map(m => m.official_event_id));
@@ -562,9 +646,9 @@ async function runCycle() {
         let bestEvent = null;
         let bestDist = Infinity;
 
-        for (const evt of targetEvents) {
+        for (const evt of chronologicalEvents) {
             if (matchedEventIds.has(evt.id)) continue;
-            if (evt.mag < reqMinMag || evt.depth_km > reqMaxDepth) continue;
+            if (evt.mag < reqMinMag || evt.depth_km < 0 || evt.depth_km > reqMaxDepth) continue;
             if (evt.time <= strictCausalFloor) continue; // STRICT causality: strictly AFTER DigiCert TSA!
             if (evt.time - tHskg > MATCH_WINDOW_MS) continue;
             const d = haversineKm(precursor.predicted_lat, precursor.predicted_lng, evt.lat, evt.lng);
@@ -604,6 +688,7 @@ async function runCycle() {
                 official_lng: bestEvent.lng,
                 official_mag: bestEvent.mag,
                 official_depth_km: bestEvent.depth_km,
+                is_shallow_crustal: bestEvent.depth_km <= SHALLOW_DEPTH_KM,
                 official_event_time: bestEvent.time,
                 official_event_kst: formatKST(bestEvent.time),
                 lead_time_ms: deltaMs,
@@ -634,26 +719,35 @@ async function runCycle() {
     }
     ledger.active_precursors = remainingActive;
 
-    // 3. RECORD MISSED TARGET EARTHQUAKES (False Negatives inside 12 monitored zones AFTER observatory launch)
-    for (const evt of targetEvents) {
-        if (evt.time <= observatoryStartMs) continue; // Only evaluate earthquakes occurring AFTER observatory launch
+    // 3. RECORD MISSED TARGET EARTHQUAKES (False Negatives inside 16 monitored zones AFTER each zone's activation)
+    for (const evt of chronologicalEvents) {
         if (matchedEventIds.has(evt.id) || missedEventIds.has(evt.id)) continue;
 
         const zone = findContainingZone(evt.lat, evt.lng);
-        if (!zone) continue; // Outside our 12 monitored tectonic belts
+        if (!zone) continue; // Outside our 16 monitored tectonic belts
+
+        const zoneMinMag = zone.targetMinMag ?? TARGET_MIN_MAG;
+        const zoneMaxDepth = zone.targetMaxDepthKm ?? TARGET_MAX_DEPTH_KM;
+        if (evt.mag < zoneMinMag || evt.depth_km < 0 || evt.depth_km > zoneMaxDepth) continue;
+
+        const zoneStartMs = Number(ledger.zone_monitoring_started_at[zone.zone_id] || nowMs);
+        if (evt.time <= zoneStartMs) continue; // Only score events occurring AFTER monitoring of this zone started
 
         const missedRec = {
             missed_id: `MISS-${evt.id}`,
             status: 'MISSED_NO_PRECURSOR',
             zone_id: zone.zone_id,
             fault_zone: zone.name,
+            target_min_mag: zoneMinMag,
+            target_max_depth_km: zoneMaxDepth,
             official_event_id: evt.id,
-            official_source: 'USGS LIVE (M≥5.0, 0–150km)',
+            official_source: `USGS LIVE (M≥${zoneMinMag.toFixed(1)}, 0–${zoneMaxDepth}km)`,
             official_place: evt.place,
             official_lat: evt.lat,
             official_lng: evt.lng,
             official_mag: evt.mag,
             official_depth_km: evt.depth_km,
+            is_shallow_crustal: evt.depth_km <= SHALLOW_DEPTH_KM,
             official_event_time: evt.time,
             official_event_kst: formatKST(evt.time),
             recorded_at_utc: new Date(nowMs).toISOString()
@@ -675,11 +769,14 @@ async function runCycle() {
 
             if (sustainedCycles >= PERSISTENCE_REQUIRED_CYCLES) {
                 const alertId = `HSKG-OBS-${z.zone_id}-${nowMs}`;
+                const zoneMinMag = z.target_min_mag ?? TARGET_MIN_MAG;
+                const zoneMaxDepth = z.target_max_depth_km ?? TARGET_MAX_DEPTH_KM;
+                const shallowTag = z.telemetry.is_shallow_crustal ? ` · SHALLOW ${z.telemetry.min_depth_km}km` : '';
                 const baseAlert = {
                     alert_id: alertId,
                     zone_id: z.zone_id,
                     fault_zone: z.name,
-                    target_label: `Hotspot near ${z.hotspot_label} (${z.telemetry.hotspot_events_7d} eq/7d · ${z.telemetry.hotspot_events_24h} eq/24h · Max M${z.telemetry.hotspot_max_mag})`,
+                    target_label: `Hotspot near ${z.hotspot_label} (${z.telemetry.hotspot_events_7d} eq/7d · ${z.telemetry.hotspot_events_24h} eq/24h · Max M${z.telemetry.hotspot_max_mag}${shallowTag})`,
                     status: 'PRECURSOR_ISSUED',
                     stream: 'ACTIVE_PRECURSOR_STREAM',
                     scenario_tag: 'LIVE',
@@ -690,11 +787,14 @@ async function runCycle() {
                     predicted_lat: z.centroid_lat,
                     predicted_lng: z.centroid_lng,
                     predicted_radius_km: MATCH_RADIUS_KM,
-                    target_min_mag: TARGET_MIN_MAG,
-                    target_max_depth_km: TARGET_MAX_DEPTH_KM,
+                    target_min_mag: zoneMinMag,
+                    target_max_depth_km: zoneMaxDepth,
+                    is_intraplate: Boolean(z.is_intraplate),
+                    is_shallow_crustal: Boolean(z.telemetry.is_shallow_crustal),
+                    min_depth_km: z.telemetry.min_depth_km,
                     est_mag_min: z.est_mag_min,
                     est_mag_max: z.est_mag_max,
-                    est_magnitude: `M ${z.est_mag_min.toFixed(1)}–${z.est_mag_max.toFixed(1)} (Target ≥ M${TARGET_MIN_MAG.toFixed(1)}, 0–${TARGET_MAX_DEPTH_KM}km)`,
+                    est_magnitude: `M ${z.est_mag_min.toFixed(1)}–${z.est_mag_max.toFixed(1)} (Target ≥ M${zoneMinMag.toFixed(1)}, 0–${zoneMaxDepth}km)`,
                     initial_gamma: z.gamma,
                     current_gamma: z.gamma,
                     lead_window_hours: MATCH_WINDOW_HOURS,
@@ -704,7 +804,7 @@ async function runCycle() {
 
                 const canonicalPayload = buildCanonicalPayloadV2(baseAlert);
                 const digestHex = sha256Hex(canonicalPayload);
-                console.log(`🚨 AUTO-ISSUED (Sustained ${sustainedCycles} cycles): ${z.name} (γ=${z.gamma}, Target ≥ M${TARGET_MIN_MAG}, 0-${TARGET_MAX_DEPTH_KM}km) -> Notarizing...`);
+                console.log(`🚨 AUTO-ISSUED (Sustained ${sustainedCycles} cycles): ${z.name} (γ=${z.gamma}, Target ≥ M${zoneMinMag.toFixed(1)}, 0-${zoneMaxDepth}km) -> Notarizing...`);
                 const notarization = await notarizeExternally(alertId, digestHex);
 
                 ledger.active_precursors.unshift({
@@ -719,13 +819,17 @@ async function runCycle() {
                 nextPending[z.zone_id] = {
                     zone_id: z.zone_id,
                     name: z.name,
+                    target_min_mag: z.target_min_mag ?? TARGET_MIN_MAG,
+                    target_max_depth_km: z.target_max_depth_km ?? TARGET_MAX_DEPTH_KM,
                     first_crossed_at: prevPend ? prevPend.first_crossed_at : nowMs,
                     first_crossed_kst: prevPend ? prevPend.first_crossed_kst : formatKST(nowMs),
                     sustained_cycles: sustainedCycles,
                     required_cycles: PERSISTENCE_REQUIRED_CYCLES,
                     last_gamma: z.gamma,
                     centroid_lat: z.centroid_lat,
-                    centroid_lng: z.centroid_lng
+                    centroid_lng: z.centroid_lng,
+                    is_shallow_crustal: Boolean(z.telemetry.is_shallow_crustal),
+                    min_depth_km: z.telemetry.min_depth_km
                 };
                 console.log(`⏳ PERSISTENCE PENDING (${sustainedCycles}/${PERSISTENCE_REQUIRED_CYCLES}): ${z.name} (γ=${z.gamma})`);
             }
@@ -733,9 +837,14 @@ async function runCycle() {
     }
     ledger.pending_persistence = nextPending;
 
-    // 5. Recent unmatched M >= 4.5 USGS events (isolated post-event sync feed)
+    // 5. Recent unmatched USGS events (Global M >= 4.5 + Korea M >= 3.0 isolated post-event sync feed)
     ledger.recent_unmatched_m45_sync = weekEvents
-        .filter(e => e.mag >= 4.5 && !matchedEventIds.has(e.id))
+        .filter(e => {
+            if (matchedEventIds.has(e.id)) return false;
+            if (e.mag >= 4.5) return true;
+            const z = findContainingZone(e.lat, e.lng);
+            return Boolean(z && z.zone_id === 'FZ-KR-PENINSULA' && e.mag >= KOREA_TARGET_MIN_MAG);
+        })
         .sort((a, b) => b.time - a.time)
         .slice(0, 25)
         .map(e => ({
@@ -746,6 +855,7 @@ async function runCycle() {
             official_lng: e.lng,
             official_mag: e.mag,
             official_depth_km: e.depth_km,
+            is_shallow_crustal: e.depth_km <= SHALLOW_DEPTH_KM,
             official_event_time: e.time,
             official_event_kst: formatKST(e.time),
             lead_time_ms: 0,
@@ -759,7 +869,7 @@ async function runCycle() {
     const resolvedForecasts = hitsCount + expCount;
     const totalInZoneTargets = hitsCount + missedCount;
 
-    // Accumulate space-time alarm fraction τ across 12 monitored zones
+    // Accumulate space-time alarm fraction τ across 16 monitored zones
     const activeZonesThisCycle = new Set(ledger.active_precursors.map(a => a.zone_id)).size;
     ledger.molchan_stats.cycles_completed += 1;
     ledger.molchan_stats.total_zone_cycles += TECTONIC_ZONES.length;
@@ -813,7 +923,7 @@ async function runCycle() {
         min_sample_target: GO_NO_GO_MIN_SAMPLES,
         resolved_samples: resolvedForecasts,
         precision_gate: { target: '≥ 70% (N ≥ 30)', current: precisionPct, pass: precisionPass },
-        recall_gate: { target: '≥ 60% (In-Zone M≥5.0)', current: recallPct, pass: recallPass },
+        recall_gate: { target: '≥ 60% (Global M≥5.0 / KR M≥3.0)', current: recallPct, pass: recallPass },
         lead_time_gate: { target: 'Median 6–48h', current: medianLeadHours, pass: leadTimePass },
         molchan_gate: { target: 'p < 0.01 vs Random', tau, nu, p_value: pValue, pass: molchanPass },
         overall_status: (precisionPass && recallPass && leadTimePass && molchanPass)
@@ -827,8 +937,8 @@ async function runCycle() {
     fs.mkdirSync(LEDGER_DIR, { recursive: true });
     fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
 
-    console.log('\n=== V13.1 OBSERVATORY CYCLE COMPLETE ===');
-    console.log(`Target Spec: M>=${TARGET_MIN_MAG.toFixed(1)}, Depth 0–${TARGET_MAX_DEPTH_KM}km, Persistence >= ${PERSISTENCE_REQUIRED_CYCLES} cycles (γ>=${AUTO_ISSUE_THRESHOLD})`);
+    console.log('\n=== V13.2 OBSERVATORY CYCLE COMPLETE ===');
+    console.log(`Target Spec: ${TECTONIC_ZONES.length} Zones | Global M>=${TARGET_MIN_MAG.toFixed(1)} (0–${TARGET_MAX_DEPTH_KM}km) | Korea M>=${KOREA_TARGET_MIN_MAG.toFixed(1)} (0–${KOREA_TARGET_MAX_DEPTH_KM}km) | Shallow <=${SHALLOW_DEPTH_KM}km`);
     console.log(`Scorecard: Active=${ledger.scorecard.active_count} | Pending=${ledger.scorecard.pending_persistence_count} | Hits=${hitsCount} | Expired=${expCount} | Missed=${missedCount}`);
     console.log(`Molchan: τ=${tau} | ν=${nu ?? '—'} | p=${pValue ?? '—'} | Gate=${ledger.go_no_go_gates.overall_status}`);
 }
