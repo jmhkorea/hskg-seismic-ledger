@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp coupling across 16 global & Eurasian/Korean tectonic zones (ZERO hardcoded γ). Zero-human auto-notarization after γ>=0.80 sustained >=2 cycles. Targets sealed in DigiCert SHA-256 pre-image: Global M>=5.0 (0-150km), Korea M>=3.0 (0-50km), with shallow crustal hazard flag (<=35km). Tracks Hits, Expired(72h), Missed(in-zone), Precision, Recall, Median Lead Time & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-14T11:13:10.058Z",
-  "last_cycle_kst": "2026-12-14 20:13:10 KST",
+  "last_cycle_utc": "2026-12-14T11:38:55.177Z",
+  "last_cycle_kst": "2026-12-14 20:38:55 KST",
   "live_noaa_kp": {
     "kp": 2,
-    "time_tag_utc": "2026-12-14T11:09:00"
+    "time_tag_utc": "2026-12-14T11:35:00"
   },
   "usgs_7d_event_count": 412,
   "scorecard": {
@@ -222,45 +222,6 @@
       "since_full_kst": null
     },
     {
-      "zone_id": "FZ-US-ALASKA",
-      "name": "Alaska - Aleutian Subduction Trench",
-      "hotspot_label": "Rat Islands, Aleutian Islands, Alaska",
-      "gamma": 0.72,
-      "centroid_lat": 51.62,
-      "centroid_lng": 178.2555,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5.3,
-      "est_mag_max": 6.2,
-      "telemetry": {
-        "events_7d": 195,
-        "events_24h": 13,
-        "hotspot_events_7d": 64,
-        "hotspot_events_24h": 3,
-        "max_mag_7d": 5.4,
-        "max_mag_24h": 5.4,
-        "hotspot_max_mag": 5.1,
-        "min_depth_km": 0.9,
-        "is_shallow_crustal": true,
-        "benioff_strain_24h": 1710.3,
-        "benioff_strain_7d": 35125.5,
-        "strain_accel_ratio": 0.34,
-        "mean_cluster_spread_km": 95.6,
-        "noaa_kp_index": 2,
-        "components": {
-          "strain": 1,
-          "accel": 0.423,
-          "cluster": 0.713,
-          "kp": 0.267
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
       "zone_id": "FZ-PH-TRENCH",
       "name": "Philippines - Philippine Trench & Mindanao Arc",
       "hotspot_label": "21 km ENE of Bagacay, Philippines",
@@ -352,12 +313,12 @@
       "est_mag_min": 5.2,
       "est_mag_max": 6.1,
       "telemetry": {
-        "events_7d": 18,
-        "events_24h": 2,
+        "events_7d": 19,
+        "events_24h": 3,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.4,
-        "max_mag_24h": 4.5,
+        "max_mag_24h": 4.6,
         "hotspot_max_mag": 5,
         "min_depth_km": 140.7,
         "is_shallow_crustal": false,
@@ -370,6 +331,45 @@
           "strain": 0.945,
           "accel": 0.513,
           "cluster": 0.5,
+          "kp": 0.267
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "FZ-US-ALASKA",
+      "name": "Alaska - Aleutian Subduction Trench",
+      "hotspot_label": "Rat Islands, Aleutian Islands, Alaska",
+      "gamma": 0.68,
+      "centroid_lat": 51.6284,
+      "centroid_lng": 178.2626,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5.3,
+      "est_mag_max": 6.2,
+      "telemetry": {
+        "events_7d": 194,
+        "events_24h": 12,
+        "hotspot_events_7d": 63,
+        "hotspot_events_24h": 2,
+        "max_mag_7d": 5.4,
+        "max_mag_24h": 5.4,
+        "hotspot_max_mag": 5.1,
+        "min_depth_km": 0.9,
+        "is_shallow_crustal": true,
+        "benioff_strain_24h": 1209.1,
+        "benioff_strain_7d": 34827,
+        "strain_accel_ratio": 0.24,
+        "mean_cluster_spread_km": 95.2,
+        "noaa_kp_index": 2,
+        "components": {
+          "strain": 1,
+          "accel": 0.286,
+          "cluster": 0.714,
           "kp": 0.267
         }
       },
@@ -755,7 +755,7 @@
       "est_mag_max": 6.2,
       "est_magnitude": "M 5.3–6.2",
       "initial_gamma": 0.77,
-      "current_gamma": 0.72,
+      "current_gamma": 0.68,
       "lead_window_hours": 72,
       "initial_telemetry": {
         "events_7d": 201,
@@ -778,24 +778,24 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 195,
-        "events_24h": 13,
-        "hotspot_events_7d": 64,
-        "hotspot_events_24h": 3,
+        "events_7d": 194,
+        "events_24h": 12,
+        "hotspot_events_7d": 63,
+        "hotspot_events_24h": 2,
         "max_mag_7d": 5.4,
         "max_mag_24h": 5.4,
         "hotspot_max_mag": 5.1,
         "min_depth_km": 0.9,
         "is_shallow_crustal": true,
-        "benioff_strain_24h": 1710.3,
-        "benioff_strain_7d": 35125.5,
-        "strain_accel_ratio": 0.34,
-        "mean_cluster_spread_km": 95.6,
+        "benioff_strain_24h": 1209.1,
+        "benioff_strain_7d": 34827,
+        "strain_accel_ratio": 0.24,
+        "mean_cluster_spread_km": 95.2,
         "noaa_kp_index": 2,
         "components": {
           "strain": 1,
-          "accel": 0.423,
-          "cluster": 0.713,
+          "accel": 0.286,
+          "cluster": 0.714,
           "kp": 0.267
         }
       },
@@ -1000,6 +1000,20 @@
   "verified_hits": [],
   "expired_forecasts": [],
   "recent_unmatched_m45_sync": [
+    {
+      "official_event_id": "us7000u642",
+      "official_source": "USGS LIVE",
+      "official_place": "31 km NNW of Bima, Indonesia",
+      "official_lat": -8.2103,
+      "official_lng": 118.5908,
+      "official_mag": 4.6,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "official_event_time": 1797246405530,
+      "official_event_kst": "2026-12-14 20:06:45 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
     {
       "official_event_id": "us7000u63y",
       "official_source": "USGS LIVE",
@@ -1335,20 +1349,6 @@
       "official_event_kst": "2026-12-13 15:06:38 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u5y4",
-      "official_source": "USGS LIVE",
-      "official_place": "96 km ENE of Barcelona, Philippines",
-      "official_lat": 8.372,
-      "official_lng": 127.2791,
-      "official_mag": 4.6,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "official_event_time": 1797135360929,
-      "official_event_kst": "2026-12-13 13:16:00 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -1385,10 +1385,10 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 13,
-    "total_zone_cycles": 196,
-    "alarmed_zone_cycles": 52,
-    "tau_alarm_fraction": 0.2653,
+    "cycles_completed": 14,
+    "total_zone_cycles": 212,
+    "alarmed_zone_cycles": 56,
+    "tau_alarm_fraction": 0.2642,
     "nu_miss_rate": 1,
     "binomial_p_value": 1
   },
@@ -1412,7 +1412,7 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2653,
+      "tau": 0.2642,
       "nu": 1,
       "p_value": 1,
       "pass": false
