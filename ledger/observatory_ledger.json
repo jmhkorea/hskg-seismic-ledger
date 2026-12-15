@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-15T19:37:40.951Z",
-  "last_cycle_kst": "2026-12-16 04:37:40 KST",
+  "last_cycle_utc": "2026-12-15T20:12:14.716Z",
+  "last_cycle_kst": "2026-12-16 05:12:14 KST",
   "live_noaa_kp": {
     "kp": 1,
-    "time_tag_utc": "2026-12-15T19:33:00"
+    "time_tag_utc": "2026-12-15T20:08:00"
   },
   "usgs_7d_event_count": 394,
   "scorecard": {
@@ -94,7 +94,7 @@
       "est_mag_min": 5.1,
       "est_mag_max": 6,
       "telemetry": {
-        "events_7d": 23,
+        "events_7d": 22,
         "events_24h": 5,
         "hotspot_events_7d": 5,
         "hotspot_events_24h": 3,
@@ -377,7 +377,7 @@
       "est_mag_max": 6.2,
       "telemetry": {
         "events_7d": 186,
-        "events_24h": 11,
+        "events_24h": 12,
         "hotspot_events_7d": 49,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.4,
@@ -799,7 +799,7 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 7,
+        "events_7d": 6,
         "events_24h": 0,
         "hotspot_events_7d": 1,
         "hotspot_events_24h": 0,
@@ -1311,7 +1311,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 23,
+        "events_7d": 22,
         "events_24h": 5,
         "hotspot_events_7d": 5,
         "hotspot_events_24h": 3,
@@ -1698,6 +1698,23 @@
       "jma_meta": null,
       "official_event_time": 1797361947705,
       "official_event_kst": "2026-12-16 04:12:27 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
+      "official_event_id": "us7000u6dw",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "92 km SE of Gul’cha, Kyrgyzstan",
+      "official_lat": 39.6885,
+      "official_lng": 74.1655,
+      "official_mag": 4.7,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797360851818,
+      "official_event_kst": "2026-12-16 03:54:11 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     },
@@ -2288,23 +2305,6 @@
       "official_event_kst": "2026-12-14 04:45:44 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u616",
-      "zone_id": "FZ-PG-MELANESIA",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "144 km ESE of Kimbe, Papua New Guinea",
-      "official_lat": -6.1878,
-      "official_lng": 151.2795,
-      "official_mag": 5.1,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797185712991,
-      "official_event_kst": "2026-12-14 03:15:12 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2392,12 +2392,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 78,
-    "total_zone_cycles": 1388,
-    "alarmed_zone_cycles": 317,
-    "tau_alarm_fraction": 0.2284,
+    "cycles_completed": 79,
+    "total_zone_cycles": 1412,
+    "alarmed_zone_cycles": 322,
+    "tau_alarm_fraction": 0.228,
     "nu_miss_rate": 0.75,
-    "binomial_p_value": 0.645539
+    "binomial_p_value": 0.644803
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2419,9 +2419,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2284,
+      "tau": 0.228,
       "nu": 0.75,
-      "p_value": 0.645539,
+      "p_value": 0.644803,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
