@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp coupling across 16 global & Eurasian/Korean tectonic zones (ZERO hardcoded γ). Zero-human auto-notarization after γ>=0.80 sustained >=2 cycles. Targets sealed in DigiCert SHA-256 pre-image: Global M>=5.0 (0-150km), Korea M>=3.0 (0-50km), with shallow crustal hazard flag (<=35km). Tracks Hits, Expired(72h), Missed(in-zone), Precision, Recall, Median Lead Time & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-15T03:15:42.904Z",
-  "last_cycle_kst": "2026-12-15 12:15:42 KST",
+  "last_cycle_utc": "2026-12-15T03:43:44.751Z",
+  "last_cycle_kst": "2026-12-15 12:43:44 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-15T03:12:00"
+    "time_tag_utc": "2026-12-15T03:41:00"
   },
-  "usgs_7d_event_count": 414,
+  "usgs_7d_event_count": 415,
   "scorecard": {
     "total_issued": 4,
     "active_count": 4,
@@ -235,7 +235,7 @@
       "est_mag_min": 5.3,
       "est_mag_max": 6.2,
       "telemetry": {
-        "events_7d": 213,
+        "events_7d": 212,
         "events_24h": 24,
         "hotspot_events_7d": 64,
         "hotspot_events_24h": 3,
@@ -253,6 +253,45 @@
           "strain": 1,
           "accel": 0.364,
           "cluster": 0.704,
+          "kp": 0
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "FZ-US-SAF",
+      "name": "California & Baja - San Andreas Fault System",
+      "hotspot_label": "7 km N of Avenal, CA",
+      "gamma": 0.56,
+      "centroid_lat": 36.4357,
+      "centroid_lng": -120.9853,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5,
+      "est_mag_max": 5.9,
+      "telemetry": {
+        "events_7d": 23,
+        "events_24h": 2,
+        "hotspot_events_7d": 5,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 3.8,
+        "max_mag_24h": 3.2,
+        "hotspot_max_mag": 3,
+        "min_depth_km": 4.2,
+        "is_shallow_crustal": true,
+        "benioff_strain_24h": 75,
+        "benioff_strain_7d": 583.4,
+        "strain_accel_ratio": 0.9,
+        "mean_cluster_spread_km": 47.9,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.651,
+          "accel": 0.337,
+          "cluster": 0.765,
           "kp": 0
         }
       },
@@ -370,45 +409,6 @@
           "strain": 0.857,
           "accel": 0,
           "cluster": 0.573,
-          "kp": 0
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "FZ-US-SAF",
-      "name": "California & Baja - San Andreas Fault System",
-      "hotspot_label": "2 km ESE of The Geysers, CA",
-      "gamma": 0.48,
-      "centroid_lat": 38.371,
-      "centroid_lng": -122.7622,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5,
-      "est_mag_max": 5.9,
-      "telemetry": {
-        "events_7d": 22,
-        "events_24h": 1,
-        "hotspot_events_7d": 6,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 3.8,
-        "max_mag_24h": 3.2,
-        "hotspot_max_mag": 3.4,
-        "min_depth_km": 1.1,
-        "is_shallow_crustal": true,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 808.9,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 71.2,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.684,
-          "accel": 0,
-          "cluster": 0.786,
           "kp": 0
         }
       },
@@ -778,7 +778,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 213,
+        "events_7d": 212,
         "events_24h": 24,
         "hotspot_events_7d": 64,
         "hotspot_events_24h": 3,
@@ -1385,10 +1385,10 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 44,
-    "total_zone_cycles": 692,
-    "alarmed_zone_cycles": 176,
-    "tau_alarm_fraction": 0.2543,
+    "cycles_completed": 45,
+    "total_zone_cycles": 708,
+    "alarmed_zone_cycles": 180,
+    "tau_alarm_fraction": 0.2542,
     "nu_miss_rate": 1,
     "binomial_p_value": 1
   },
@@ -1412,7 +1412,7 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2543,
+      "tau": 0.2542,
       "nu": 1,
       "p_value": 1,
       "pass": false
