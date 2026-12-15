@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp coupling across 16 global & Eurasian/Korean tectonic zones (ZERO hardcoded γ). Zero-human auto-notarization after γ>=0.80 sustained >=2 cycles. Targets sealed in DigiCert SHA-256 pre-image: Global M>=5.0 (0-150km), Korea M>=3.0 (0-50km), with shallow crustal hazard flag (<=35km). Tracks Hits, Expired(72h), Missed(in-zone), Precision, Recall, Median Lead Time & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-15T07:41:25.117Z",
-  "last_cycle_kst": "2026-12-15 16:41:25 KST",
+  "last_cycle_utc": "2026-12-15T08:17:29.355Z",
+  "last_cycle_kst": "2026-12-15 17:17:29 KST",
   "live_noaa_kp": {
     "kp": 2.33,
-    "time_tag_utc": "2026-12-15T07:38:00"
+    "time_tag_utc": "2026-12-15T08:13:00"
   },
   "usgs_7d_event_count": 403,
   "scorecard": {
@@ -1385,10 +1385,10 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 53,
-    "total_zone_cycles": 836,
-    "alarmed_zone_cycles": 212,
-    "tau_alarm_fraction": 0.2536,
+    "cycles_completed": 54,
+    "total_zone_cycles": 852,
+    "alarmed_zone_cycles": 216,
+    "tau_alarm_fraction": 0.2535,
     "nu_miss_rate": 1,
     "binomial_p_value": 1
   },
@@ -1412,7 +1412,7 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2536,
+      "tau": 0.2535,
       "nu": 1,
       "p_value": 1,
       "pass": false
