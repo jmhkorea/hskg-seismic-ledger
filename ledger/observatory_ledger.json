@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-16T05:09:38.680Z",
-  "last_cycle_kst": "2026-12-16 14:09:38 KST",
+  "last_cycle_utc": "2026-12-16T05:36:34.669Z",
+  "last_cycle_kst": "2026-12-16 14:36:34 KST",
   "live_noaa_kp": {
     "kp": 1.33,
-    "time_tag_utc": "2026-12-16T05:06:00"
+    "time_tag_utc": "2026-12-16T05:33:00"
   },
-  "usgs_7d_event_count": 399,
+  "usgs_7d_event_count": 400,
   "scorecard": {
     "total_issued": 6,
     "active_count": 5,
@@ -95,7 +95,7 @@
       "est_mag_max": 6,
       "telemetry": {
         "events_7d": 24,
-        "events_24h": 6,
+        "events_24h": 5,
         "hotspot_events_7d": 5,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.4,
@@ -1312,7 +1312,7 @@
       },
       "latest_telemetry": {
         "events_7d": 24,
-        "events_24h": 6,
+        "events_24h": 5,
         "hotspot_events_7d": 5,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.4,
@@ -1684,6 +1684,23 @@
   ],
   "expired_forecasts": [],
   "recent_unmatched_m45_sync": [
+    {
+      "official_event_id": "us7000u6h6",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "150 km ENE of Santa Cruz das Flores, Portugal",
+      "official_lat": 40.0722,
+      "official_lng": -29.559,
+      "official_mag": 5,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797396797389,
+      "official_event_kst": "2026-12-16 13:53:17 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
     {
       "official_event_id": "us7000u6gr",
       "zone_id": null,
@@ -2297,23 +2314,6 @@
       "official_event_kst": "2026-12-14 15:41:29 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u639",
-      "zone_id": "FZ-PG-MELANESIA",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "108 km WNW of Gizo, Solomon Islands",
-      "official_lat": -7.5759,
-      "official_lng": 156.0153,
-      "official_mag": 5.1,
-      "official_depth_km": 95.5,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1797224158474,
-      "official_event_kst": "2026-12-14 13:55:58 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2401,12 +2401,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 97,
-    "total_zone_cycles": 1844,
-    "alarmed_zone_cycles": 412,
-    "tau_alarm_fraction": 0.2234,
+    "cycles_completed": 98,
+    "total_zone_cycles": 1868,
+    "alarmed_zone_cycles": 417,
+    "tau_alarm_fraction": 0.2232,
     "nu_miss_rate": 0.75,
-    "binomial_p_value": 0.636261
+    "binomial_p_value": 0.635886
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2428,9 +2428,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2234,
+      "tau": 0.2232,
       "nu": 0.75,
-      "p_value": 0.636261,
+      "p_value": 0.635886,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
