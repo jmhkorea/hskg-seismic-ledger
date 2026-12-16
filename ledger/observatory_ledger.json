@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-16T21:35:36.819Z",
-  "last_cycle_kst": "2026-12-17 06:35:36 KST",
+  "last_cycle_utc": "2026-12-16T22:08:33.519Z",
+  "last_cycle_kst": "2026-12-17 07:08:33 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-16T21:29:00"
+    "time_tag_utc": "2026-12-16T22:02:00"
   },
-  "usgs_7d_event_count": 404,
+  "usgs_7d_event_count": 406,
   "scorecard": {
     "total_issued": 7,
     "active_count": 5,
@@ -84,9 +84,9 @@
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
       "hotspot_label": "Rat Islands, Aleutian Islands, Alaska",
-      "gamma": 0.75,
-      "centroid_lat": 51.827,
-      "centroid_lng": 177.9821,
+      "gamma": 0.79,
+      "centroid_lat": 51.832,
+      "centroid_lng": 177.9893,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -94,25 +94,25 @@
       "est_mag_min": 5.9,
       "est_mag_max": 6.8,
       "telemetry": {
-        "events_7d": 199,
-        "events_24h": 22,
-        "hotspot_events_7d": 54,
-        "hotspot_events_24h": 1,
+        "events_7d": 202,
+        "events_24h": 21,
+        "hotspot_events_7d": 55,
+        "hotspot_events_24h": 2,
         "max_mag_7d": 5.7,
         "max_mag_24h": 5.7,
         "hotspot_max_mag": 5.7,
         "min_depth_km": 1.5,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
-        "benioff_strain_24h": 18836.5,
-        "benioff_strain_7d": 63283,
-        "strain_accel_ratio": 2.08,
-        "mean_cluster_spread_km": 108.6,
+        "benioff_strain_24h": 20515.3,
+        "benioff_strain_7d": 64961.8,
+        "strain_accel_ratio": 2.21,
+        "mean_cluster_spread_km": 107.2,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
-          "accel": 0.633,
-          "cluster": 0.674,
+          "accel": 0.778,
+          "cluster": 0.678,
           "kp": 0
         }
       },
@@ -188,7 +188,7 @@
       "est_mag_min": 5.3,
       "est_mag_max": 6.2,
       "telemetry": {
-        "events_7d": 9,
+        "events_7d": 8,
         "events_24h": 2,
         "hotspot_events_7d": 4,
         "hotspot_events_24h": 1,
@@ -2479,12 +2479,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 130,
-    "total_zone_cycles": 2636,
-    "alarmed_zone_cycles": 581,
-    "tau_alarm_fraction": 0.2204,
+    "cycles_completed": 131,
+    "total_zone_cycles": 2660,
+    "alarmed_zone_cycles": 586,
+    "tau_alarm_fraction": 0.2203,
     "nu_miss_rate": 0.6667,
-    "binomial_p_value": 0.39467
+    "binomial_p_value": 0.394426
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2506,9 +2506,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2204,
+      "tau": 0.2203,
       "nu": 0.6667,
-      "p_value": 0.39467,
+      "p_value": 0.394426,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -2544,7 +2544,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-17T06:24:00+09:00",
+    "latest_origin_at": "2026-12-17T06:36:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
