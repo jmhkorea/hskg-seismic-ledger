@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-16T22:08:33.519Z",
-  "last_cycle_kst": "2026-12-17 07:08:33 KST",
+  "last_cycle_utc": "2026-12-16T22:35:28.879Z",
+  "last_cycle_kst": "2026-12-17 07:35:28 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-16T22:02:00"
+    "time_tag_utc": "2026-12-16T22:30:00"
   },
-  "usgs_7d_event_count": 406,
+  "usgs_7d_event_count": 408,
   "scorecard": {
     "total_issued": 7,
     "active_count": 5,
@@ -47,7 +47,7 @@
       "est_mag_min": 5.6,
       "est_mag_max": 6.5,
       "telemetry": {
-        "events_7d": 6,
+        "events_7d": 5,
         "events_24h": 1,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 1,
@@ -85,8 +85,8 @@
       "shallow_threshold_km": 35,
       "hotspot_label": "Rat Islands, Aleutian Islands, Alaska",
       "gamma": 0.79,
-      "centroid_lat": 51.832,
-      "centroid_lng": 177.9893,
+      "centroid_lat": 51.8296,
+      "centroid_lng": 177.9947,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -94,9 +94,9 @@
       "est_mag_min": 5.9,
       "est_mag_max": 6.8,
       "telemetry": {
-        "events_7d": 202,
-        "events_24h": 21,
-        "hotspot_events_7d": 55,
+        "events_7d": 206,
+        "events_24h": 20,
+        "hotspot_events_7d": 58,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.7,
         "max_mag_24h": 5.7,
@@ -105,14 +105,14 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 20515.3,
-        "benioff_strain_7d": 64961.8,
-        "strain_accel_ratio": 2.21,
-        "mean_cluster_spread_km": 107.2,
+        "benioff_strain_7d": 65428.7,
+        "strain_accel_ratio": 2.19,
+        "mean_cluster_spread_km": 108,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
-          "accel": 0.778,
-          "cluster": 0.678,
+          "accel": 0.774,
+          "cluster": 0.676,
           "kp": 0
         }
       },
@@ -158,6 +158,53 @@
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
+          "accel": 1,
+          "cluster": 0.2,
+          "kp": 0
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "FZ-TR-EAF",
+      "region_group": "GLOBAL",
+      "name": "Turkey & East Mediterranean Fault Zone",
+      "name_ko": "Turkey & East Mediterranean Fault Zone",
+      "name_jp": "トルコ・東地中海断層帯",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "22 km NNE of Sincik, Turkey",
+      "gamma": 0.67,
+      "centroid_lat": 38.2096,
+      "centroid_lng": 38.7375,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5,
+      "est_mag_max": 5.9,
+      "telemetry": {
+        "events_7d": 4,
+        "events_24h": 1,
+        "hotspot_events_7d": 1,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 4.5,
+        "max_mag_24h": 4.5,
+        "hotspot_max_mag": 4.5,
+        "min_depth_km": 10,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 2371.4,
+        "benioff_strain_7d": 2371.4,
+        "strain_accel_ratio": 7,
+        "mean_cluster_spread_km": 0,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.794,
           "accel": 1,
           "cluster": 0.2,
           "kp": 0
@@ -489,53 +536,6 @@
           "strain": 0.872,
           "accel": 0,
           "cluster": 0.693,
-          "kp": 0
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "FZ-TR-EAF",
-      "region_group": "GLOBAL",
-      "name": "Turkey & East Mediterranean Fault Zone",
-      "name_ko": "Turkey & East Mediterranean Fault Zone",
-      "name_jp": "トルコ・東地中海断層帯",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "40 km W of Palaióchora, Greece",
-      "gamma": 0.53,
-      "centroid_lat": 35.2603,
-      "centroid_lng": 23.5415,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5,
-      "est_mag_max": 5.9,
-      "telemetry": {
-        "events_7d": 5,
-        "events_24h": 1,
-        "hotspot_events_7d": 3,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 4.5,
-        "max_mag_24h": 4.5,
-        "hotspot_max_mag": 4.5,
-        "min_depth_km": 10,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 6738,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 25.5,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.901,
-          "accel": 0,
-          "cluster": 0.649,
           "kp": 0
         }
       },
@@ -1210,7 +1210,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 6,
+        "events_7d": 5,
         "events_24h": 1,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 1,
@@ -2479,12 +2479,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 131,
-    "total_zone_cycles": 2660,
-    "alarmed_zone_cycles": 586,
-    "tau_alarm_fraction": 0.2203,
+    "cycles_completed": 132,
+    "total_zone_cycles": 2684,
+    "alarmed_zone_cycles": 591,
+    "tau_alarm_fraction": 0.2202,
     "nu_miss_rate": 0.6667,
-    "binomial_p_value": 0.394426
+    "binomial_p_value": 0.394182
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2506,9 +2506,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2203,
+      "tau": 0.2202,
       "nu": 0.6667,
-      "p_value": 0.394426,
+      "p_value": 0.394182,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
