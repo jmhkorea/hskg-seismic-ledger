@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-16T04:35:39.946Z",
-  "last_cycle_kst": "2026-12-16 13:35:39 KST",
+  "last_cycle_utc": "2026-12-16T05:09:38.680Z",
+  "last_cycle_kst": "2026-12-16 14:09:38 KST",
   "live_noaa_kp": {
     "kp": 1.33,
-    "time_tag_utc": "2026-12-16T04:32:00"
+    "time_tag_utc": "2026-12-16T05:06:00"
   },
-  "usgs_7d_event_count": 402,
+  "usgs_7d_event_count": 399,
   "scorecard": {
     "total_issued": 6,
     "active_count": 5,
@@ -215,53 +215,6 @@
       "since_full_kst": null
     },
     {
-      "zone_id": "FZ-AS-HIMALAYA",
-      "region_group": "GLOBAL",
-      "name": "Himalaya, Tibet & Hindu Kush Collision Belt",
-      "name_ko": "Himalaya, Tibet & Hindu Kush Collision Belt",
-      "name_jp": "ヒマラヤ・チベット・ヒンドゥークシュ衝突帯",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "27 km N of Murghob, Tajikistan",
-      "gamma": 0.72,
-      "centroid_lat": 38.4306,
-      "centroid_lng": 74.7339,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.1,
-      "est_mag_min": 5,
-      "est_mag_max": 5.9,
-      "telemetry": {
-        "events_7d": 7,
-        "events_24h": 1,
-        "hotspot_events_7d": 2,
-        "hotspot_events_24h": 1,
-        "max_mag_7d": 4.8,
-        "max_mag_24h": 4.3,
-        "hotspot_max_mag": 4.5,
-        "min_depth_km": 142.5,
-        "is_shallow_crustal": false,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 1678.8,
-        "benioff_strain_7d": 4050.2,
-        "strain_accel_ratio": 2.9,
-        "mean_cluster_spread_km": 61,
-        "noaa_kp_index": 1.33,
-        "components": {
-          "strain": 0.88,
-          "accel": 0.838,
-          "cluster": 0.45,
-          "kp": 0.177
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
       "zone_id": "FZ-NZ-KERMADEC",
       "region_group": "GLOBAL",
       "name": "New Zealand - Tonga & Kermadec Subduction Trench",
@@ -320,8 +273,8 @@
       "shallow_threshold_km": 35,
       "hotspot_label": "Rat Islands, Aleutian Islands, Alaska",
       "gamma": 0.59,
-      "centroid_lat": 51.5739,
-      "centroid_lng": 178.513,
+      "centroid_lat": 51.5761,
+      "centroid_lng": 178.5766,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -329,20 +282,20 @@
       "est_mag_min": 5.3,
       "est_mag_max": 6.2,
       "telemetry": {
-        "events_7d": 194,
-        "events_24h": 15,
-        "hotspot_events_7d": 54,
+        "events_7d": 191,
+        "events_24h": 17,
+        "hotspot_events_7d": 49,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.4,
         "max_mag_24h": 4.6,
         "hotspot_max_mag": 5.1,
-        "min_depth_km": 0.9,
+        "min_depth_km": 1.2,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 0,
-        "benioff_strain_7d": 30428.9,
+        "benioff_strain_7d": 28032.1,
         "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 100.6,
+        "mean_cluster_spread_km": 100.8,
         "noaa_kp_index": 1.33,
         "components": {
           "strain": 1,
@@ -536,6 +489,53 @@
           "strain": 0.872,
           "accel": 0,
           "cluster": 0.693,
+          "kp": 0.177
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "FZ-AS-HIMALAYA",
+      "region_group": "GLOBAL",
+      "name": "Himalaya, Tibet & Hindu Kush Collision Belt",
+      "name_ko": "Himalaya, Tibet & Hindu Kush Collision Belt",
+      "name_jp": "ヒマラヤ・チベット・ヒンドゥークシュ衝突帯",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "27 km N of Murghob, Tajikistan",
+      "gamma": 0.49,
+      "centroid_lat": 38.4306,
+      "centroid_lng": 74.7339,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.1,
+      "est_mag_min": 5,
+      "est_mag_max": 5.9,
+      "telemetry": {
+        "events_7d": 7,
+        "events_24h": 0,
+        "hotspot_events_7d": 2,
+        "hotspot_events_24h": 0,
+        "max_mag_7d": 4.8,
+        "max_mag_24h": 0,
+        "hotspot_max_mag": 4.5,
+        "min_depth_km": 142.5,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 4050.2,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": 61,
+        "noaa_kp_index": 1.33,
+        "components": {
+          "strain": 0.88,
+          "accel": 0,
+          "cluster": 0.45,
           "kp": 0.177
         }
       },
@@ -2401,12 +2401,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 96,
-    "total_zone_cycles": 1820,
-    "alarmed_zone_cycles": 407,
-    "tau_alarm_fraction": 0.2236,
+    "cycles_completed": 97,
+    "total_zone_cycles": 1844,
+    "alarmed_zone_cycles": 412,
+    "tau_alarm_fraction": 0.2234,
     "nu_miss_rate": 0.75,
-    "binomial_p_value": 0.636636
+    "binomial_p_value": 0.636261
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2428,9 +2428,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2236,
+      "tau": 0.2234,
       "nu": 0.75,
-      "p_value": 0.636636,
+      "p_value": 0.636261,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -2466,7 +2466,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-16T11:04:00+09:00",
+    "latest_origin_at": "2026-12-16T13:34:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
