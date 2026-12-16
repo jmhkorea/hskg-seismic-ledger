@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-16T00:48:10.581Z",
-  "last_cycle_kst": "2026-12-16 09:48:10 KST",
+  "last_cycle_utc": "2026-12-16T01:10:21.652Z",
+  "last_cycle_kst": "2026-12-16 10:10:21 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-16T00:44:00"
+    "time_tag_utc": "2026-12-16T01:07:00"
   },
-  "usgs_7d_event_count": 399,
+  "usgs_7d_event_count": 400,
   "scorecard": {
     "total_issued": 6,
     "active_count": 5,
@@ -168,6 +168,53 @@
       "since_full_kst": "2026-12-16 04:37:40 KST"
     },
     {
+      "zone_id": "JP-05",
+      "region_group": "JAPAN",
+      "name": "JP-05: Izu-Bonin & Ogasawara Arc",
+      "name_ko": "JP-05: 이즈·오가사와라 해구",
+      "name_jp": "JP-05: 伊豆・小笠原海溝",
+      "priority_zone": false,
+      "watch_threshold": 0.72,
+      "auto_issue_threshold": 0.78,
+      "shallow_threshold_km": 40,
+      "hotspot_label": "Bonin Islands, Japan region",
+      "gamma": 0.74,
+      "centroid_lat": 27.4429,
+      "centroid_lng": 138.9595,
+      "target_min_mag": 3.5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 3.9,
+      "est_mag_min": 5.9,
+      "est_mag_max": 7.1,
+      "telemetry": {
+        "events_7d": 3,
+        "events_24h": 2,
+        "hotspot_events_7d": 1,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 5.7,
+        "max_mag_24h": 5.7,
+        "hotspot_max_mag": 5.7,
+        "min_depth_km": 550.1,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 40,
+        "benioff_strain_24h": 18836.5,
+        "benioff_strain_7d": 18836.5,
+        "strain_accel_ratio": 7,
+        "mean_cluster_spread_km": 0,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 1,
+          "accel": 1,
+          "cluster": 0.2,
+          "kp": 0
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
       "zone_id": "FZ-TR-EAF",
       "region_group": "GLOBAL",
       "name": "Turkey & East Mediterranean Fault Zone",
@@ -207,53 +254,6 @@
           "strain": 0.901,
           "accel": 0.728,
           "cluster": 0.649,
-          "kp": 0
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "JP-05",
-      "region_group": "JAPAN",
-      "name": "JP-05: Izu-Bonin & Ogasawara Arc",
-      "name_ko": "JP-05: 이즈·오가사와라 해구",
-      "name_jp": "JP-05: 伊豆・小笠原海溝",
-      "priority_zone": false,
-      "watch_threshold": 0.72,
-      "auto_issue_threshold": 0.78,
-      "shallow_threshold_km": 40,
-      "hotspot_label": "Bonin Islands, Japan region",
-      "gamma": 0.72,
-      "centroid_lat": 28.5992,
-      "centroid_lng": 142.6265,
-      "target_min_mag": 3.5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 3.9,
-      "est_mag_min": 5,
-      "est_mag_max": 6.2,
-      "telemetry": {
-        "events_7d": 2,
-        "events_24h": 1,
-        "hotspot_events_7d": 1,
-        "hotspot_events_24h": 1,
-        "max_mag_7d": 4.8,
-        "max_mag_24h": 4.8,
-        "hotspot_max_mag": 4.8,
-        "min_depth_km": 10,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 40,
-        "benioff_strain_24h": 3981.1,
-        "benioff_strain_7d": 3981.1,
-        "strain_accel_ratio": 7,
-        "mean_cluster_spread_km": 0,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.923,
-          "accel": 1,
-          "cluster": 0.2,
           "kp": 0
         }
       },
@@ -376,8 +376,8 @@
       "est_mag_min": 5.3,
       "est_mag_max": 6.2,
       "telemetry": {
-        "events_7d": 192,
-        "events_24h": 13,
+        "events_7d": 193,
+        "events_24h": 14,
         "hotspot_events_7d": 50,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.4,
@@ -423,7 +423,7 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 20,
+        "events_7d": 19,
         "events_24h": 2,
         "hotspot_events_7d": 5,
         "hotspot_events_24h": 1,
@@ -1685,6 +1685,32 @@
   "expired_forecasts": [],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u6fx",
+      "zone_id": "JP-05",
+      "region_group": "JAPAN",
+      "official_source": "USGS / JMA / FDSN",
+      "official_place": "Bonin Islands, Japan region",
+      "official_lat": 27.4429,
+      "official_lng": 138.9595,
+      "official_mag": 5.7,
+      "official_depth_km": 550.1,
+      "is_shallow_crustal": false,
+      "jma_meta": {
+        "jma_id": "20261216100202",
+        "jma_place_jp": "小笠原諸島西方沖",
+        "jma_place_en": "Off the west Coast of Ogasawara Islands",
+        "jma_mag": 6,
+        "jma_max_shindo": "2",
+        "jma_depth_km": 560,
+        "jma_origin_iso": "2026-12-16T10:02:00+09:00",
+        "matched_live": true
+      },
+      "official_event_time": 1797382847281,
+      "official_event_kst": "2026-12-16 10:00:47 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u6eh",
       "zone_id": "FZ-US-ALASKA",
       "region_group": "GLOBAL",
@@ -2288,23 +2314,6 @@
       "official_event_kst": "2026-12-14 07:09:50 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u61x",
-      "zone_id": "FZ-PH-TRENCH",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "21 km ENE of Bagacay, Philippines",
-      "official_lat": 13.0392,
-      "official_lng": 124.3263,
-      "official_mag": 4.6,
-      "official_depth_km": 85.8,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1797199417115,
-      "official_event_kst": "2026-12-14 07:03:37 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2392,12 +2401,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 88,
-    "total_zone_cycles": 1628,
-    "alarmed_zone_cycles": 367,
-    "tau_alarm_fraction": 0.2254,
+    "cycles_completed": 89,
+    "total_zone_cycles": 1652,
+    "alarmed_zone_cycles": 372,
+    "tau_alarm_fraction": 0.2252,
     "nu_miss_rate": 0.75,
-    "binomial_p_value": 0.639994
+    "binomial_p_value": 0.639622
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2419,9 +2428,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2254,
+      "tau": 0.2252,
       "nu": 0.75,
-      "p_value": 0.639994,
+      "p_value": 0.639622,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -2457,7 +2466,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-16T03:26:00+09:00",
+    "latest_origin_at": "2026-12-16T10:02:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
@@ -2479,7 +2488,7 @@
       "zone_id": "JP-05",
       "name": "JP-05: Izu-Bonin & Ogasawara Arc",
       "name_jp": "JP-05: 伊豆・小笠原海溝",
-      "gamma": 0.72
+      "gamma": 0.74
     },
     "priority_zones": [
       {
