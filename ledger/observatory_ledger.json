@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-17T06:40:48.751Z",
-  "last_cycle_kst": "2026-12-17 15:40:48 KST",
+  "last_cycle_utc": "2026-12-17T07:10:28.799Z",
+  "last_cycle_kst": "2026-12-17 16:10:28 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-17T06:36:00"
+    "time_tag_utc": "2026-12-17T07:06:00"
   },
-  "usgs_7d_event_count": 433,
+  "usgs_7d_event_count": 435,
   "scorecard": {
     "total_issued": 7,
     "active_count": 3,
@@ -376,8 +376,8 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 13,
-        "events_24h": 1,
+        "events_7d": 14,
+        "events_24h": 2,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 0,
         "max_mag_7d": 4.6,
@@ -2514,12 +2514,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 148,
-    "total_zone_cycles": 3068,
-    "alarmed_zone_cycles": 663,
-    "tau_alarm_fraction": 0.2161,
+    "cycles_completed": 149,
+    "total_zone_cycles": 3092,
+    "alarmed_zone_cycles": 666,
+    "tau_alarm_fraction": 0.2154,
     "nu_miss_rate": 0.7143,
-    "binomial_p_value": 0.467096
+    "binomial_p_value": 0.465214
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2541,9 +2541,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2161,
+      "tau": 0.2154,
       "nu": 0.7143,
-      "p_value": 0.467096,
+      "p_value": 0.465214,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
