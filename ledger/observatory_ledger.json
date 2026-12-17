@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-17T06:16:21.110Z",
-  "last_cycle_kst": "2026-12-17 15:16:21 KST",
+  "last_cycle_utc": "2026-12-17T06:40:48.751Z",
+  "last_cycle_kst": "2026-12-17 15:40:48 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-17T06:11:00"
+    "time_tag_utc": "2026-12-17T06:36:00"
   },
   "usgs_7d_event_count": 433,
   "scorecard": {
@@ -48,7 +48,7 @@
       "est_mag_max": 6.8,
       "telemetry": {
         "events_7d": 233,
-        "events_24h": 14,
+        "events_24h": 13,
         "hotspot_events_7d": 90,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.7,
@@ -2514,12 +2514,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 147,
-    "total_zone_cycles": 3044,
-    "alarmed_zone_cycles": 660,
-    "tau_alarm_fraction": 0.2168,
+    "cycles_completed": 148,
+    "total_zone_cycles": 3068,
+    "alarmed_zone_cycles": 663,
+    "tau_alarm_fraction": 0.2161,
     "nu_miss_rate": 0.7143,
-    "binomial_p_value": 0.468975
+    "binomial_p_value": 0.467096
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2541,9 +2541,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2168,
+      "tau": 0.2161,
       "nu": 0.7143,
-      "p_value": 0.468975,
+      "p_value": 0.467096,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
