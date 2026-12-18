@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-18T03:11:22.289Z",
-  "last_cycle_kst": "2026-12-18 12:11:22 KST",
+  "last_cycle_utc": "2026-12-18T03:36:07.044Z",
+  "last_cycle_kst": "2026-12-18 12:36:07 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-18T03:06:00"
+    "time_tag_utc": "2026-12-18T03:32:00"
   },
-  "usgs_7d_event_count": 442,
+  "usgs_7d_event_count": 441,
   "scorecard": {
     "total_issued": 8,
     "active_count": 4,
@@ -74,6 +74,53 @@
       "since_full_kst": "2026-12-18 01:10:34 KST"
     },
     {
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "name": "New Zealand - Tonga & Kermadec Subduction Trench",
+      "name_ko": "New Zealand - Tonga & Kermadec Subduction Trench",
+      "name_jp": "ニュージーランド - トンガ・ケルマデック海溝",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "278 km WNW of Pangai, Tonga",
+      "gamma": 0.63,
+      "centroid_lat": -19.5117,
+      "centroid_lng": -176.3895,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5.1,
+      "est_mag_max": 6,
+      "telemetry": {
+        "events_7d": 17,
+        "events_24h": 2,
+        "hotspot_events_7d": 2,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 5.3,
+        "max_mag_24h": 4.7,
+        "hotspot_max_mag": 4.9,
+        "min_depth_km": 272.1,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 1412.5,
+        "benioff_strain_7d": 6144.1,
+        "strain_accel_ratio": 1.61,
+        "mean_cluster_spread_km": 45.3,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.891,
+          "accel": 0.515,
+          "cluster": 0.497,
+          "kp": 0
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
       "zone_id": "JP-05",
       "region_group": "JAPAN",
       "name": "JP-05: Izu-Bonin & Ogasawara Arc",
@@ -132,8 +179,8 @@
       "shallow_threshold_km": 35,
       "hotspot_label": "Rat Islands, Aleutian Islands, Alaska",
       "gamma": 0.61,
-      "centroid_lat": 51.8423,
-      "centroid_lng": 178.0778,
+      "centroid_lat": 51.8436,
+      "centroid_lng": 178.0913,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -141,9 +188,9 @@
       "est_mag_min": 5.9,
       "est_mag_max": 6.8,
       "telemetry": {
-        "events_7d": 249,
+        "events_7d": 248,
         "events_24h": 18,
-        "hotspot_events_7d": 92,
+        "hotspot_events_7d": 91,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.7,
         "max_mag_24h": 4.8,
@@ -152,14 +199,14 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 707.9,
-        "benioff_strain_7d": 69152.4,
+        "benioff_strain_7d": 67739.8,
         "strain_accel_ratio": 0.07,
-        "mean_cluster_spread_km": 100.3,
+        "mean_cluster_spread_km": 100.9,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
-          "accel": 0.13,
-          "cluster": 0.699,
+          "accel": 0.131,
+          "cluster": 0.697,
           "kp": 0
         }
       },
@@ -301,53 +348,6 @@
           "strain": 0.872,
           "accel": 0,
           "cluster": 0.693,
-          "kp": 0
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "FZ-NZ-KERMADEC",
-      "region_group": "GLOBAL",
-      "name": "New Zealand - Tonga & Kermadec Subduction Trench",
-      "name_ko": "New Zealand - Tonga & Kermadec Subduction Trench",
-      "name_jp": "ニュージーランド - トンガ・ケルマデック海溝",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "south of the Fiji Islands",
-      "gamma": 0.52,
-      "centroid_lat": -24.8712,
-      "centroid_lng": 179.7156,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5.5,
-      "est_mag_max": 6.4,
-      "telemetry": {
-        "events_7d": 18,
-        "events_24h": 2,
-        "hotspot_events_7d": 3,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 5.3,
-        "max_mag_24h": 4.7,
-        "hotspot_max_mag": 5.3,
-        "min_depth_km": 513.8,
-        "is_shallow_crustal": false,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 14630.4,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 76.5,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.98,
-          "accel": 0,
-          "cluster": 0.496,
           "kp": 0
         }
       },
@@ -1210,9 +1210,9 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 249,
+        "events_7d": 248,
         "events_24h": 18,
-        "hotspot_events_7d": 92,
+        "hotspot_events_7d": 91,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.7,
         "max_mag_24h": 4.8,
@@ -1221,14 +1221,14 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 707.9,
-        "benioff_strain_7d": 69152.4,
+        "benioff_strain_7d": 67739.8,
         "strain_accel_ratio": 0.07,
-        "mean_cluster_spread_km": 100.3,
+        "mean_cluster_spread_km": 100.9,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
-          "accel": 0.13,
-          "cluster": 0.699,
+          "accel": 0.131,
+          "cluster": 0.697,
           "kp": 0
         }
       },
@@ -1873,6 +1873,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u6y7",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "59 km ENE of Ossora, Russia",
+      "official_lat": 59.425,
+      "official_lng": 164.0558,
+      "official_mag": 5.2,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797563481365,
+      "official_event_kst": "2026-12-18 12:11:21 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u6xp",
       "zone_id": "FZ-ID-SUNDA",
       "region_group": "GLOBAL",
@@ -2458,23 +2475,6 @@
       "official_event_kst": "2026-12-15 22:11:51 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6bq",
-      "zone_id": "FZ-PH-TRENCH",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "6 km NW of Sarangani, Philippines",
-      "official_lat": 5.446,
-      "official_lng": 125.4266,
-      "official_mag": 4.7,
-      "official_depth_km": 10.8,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797339681038,
-      "official_event_kst": "2026-12-15 22:01:21 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2628,12 +2628,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 189,
-    "total_zone_cycles": 4052,
-    "alarmed_zone_cycles": 824,
-    "tau_alarm_fraction": 0.2034,
+    "cycles_completed": 190,
+    "total_zone_cycles": 4076,
+    "alarmed_zone_cycles": 828,
+    "tau_alarm_fraction": 0.2031,
     "nu_miss_rate": 0.75,
-    "binomial_p_value": 0.506623
+    "binomial_p_value": 0.505749
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2655,9 +2655,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2034,
+      "tau": 0.2031,
       "nu": 0.75,
-      "p_value": 0.506623,
+      "p_value": 0.505749,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
