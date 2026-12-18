@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-18T18:12:04.456Z",
-  "last_cycle_kst": "2026-12-19 03:12:04 KST",
+  "last_cycle_utc": "2026-12-18T18:35:47.841Z",
+  "last_cycle_kst": "2026-12-19 03:35:47 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-18T18:06:00"
+    "time_tag_utc": "2026-12-18T18:31:00"
   },
-  "usgs_7d_event_count": 441,
+  "usgs_7d_event_count": 442,
   "scorecard": {
     "total_issued": 9,
     "active_count": 3,
@@ -141,8 +141,8 @@
       "est_mag_min": 6.1,
       "est_mag_max": 7,
       "telemetry": {
-        "events_7d": 21,
-        "events_24h": 2,
+        "events_7d": 22,
+        "events_24h": 3,
         "hotspot_events_7d": 1,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.9,
@@ -1980,6 +1980,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u74t",
+      "zone_id": "FZ-ID-SUNDA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "123 km WSW of Gorontalo, Indonesia",
+      "official_lat": 0.256,
+      "official_lng": 121.9855,
+      "official_mag": 4.5,
+      "official_depth_km": 193.3,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1797617002303,
+      "official_event_kst": "2026-12-19 03:03:22 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u72g",
       "zone_id": "FZ-PG-MELANESIA",
       "region_group": "GLOBAL",
@@ -2574,23 +2591,6 @@
       "official_event_kst": "2026-12-16 07:23:24 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6eh",
-      "zone_id": "FZ-US-ALASKA",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "181 km SW of Nikolski, Alaska",
-      "official_lat": 51.8352,
-      "official_lng": -170.8146,
-      "official_mag": 4.6,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797367855151,
-      "official_event_kst": "2026-12-16 05:50:55 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2828,12 +2828,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 219,
-    "total_zone_cycles": 4772,
-    "alarmed_zone_cycles": 938,
-    "tau_alarm_fraction": 0.1966,
+    "cycles_completed": 220,
+    "total_zone_cycles": 4796,
+    "alarmed_zone_cycles": 941,
+    "tau_alarm_fraction": 0.1962,
     "nu_miss_rate": 0.8182,
-    "binomial_p_value": 0.667731
+    "binomial_p_value": 0.666524
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2855,9 +2855,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.1966,
+      "tau": 0.1962,
       "nu": 0.8182,
-      "p_value": 0.667731,
+      "p_value": 0.666524,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
