@@ -3,25 +3,25 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-18T21:08:22.441Z",
-  "last_cycle_kst": "2026-12-19 06:08:22 KST",
+  "last_cycle_utc": "2026-12-18T21:36:04.115Z",
+  "last_cycle_kst": "2026-12-19 06:36:04 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-18T21:02:00"
+    "time_tag_utc": "2026-12-18T21:31:00"
   },
-  "usgs_7d_event_count": 446,
+  "usgs_7d_event_count": 448,
   "scorecard": {
-    "total_issued": 9,
-    "active_count": 3,
-    "pending_persistence_count": 1,
+    "total_issued": 10,
+    "active_count": 4,
+    "pending_persistence_count": 0,
     "verified_hits_count": 2,
     "expired_count": 4,
-    "missed_count": 9,
+    "missed_count": 10,
     "resolved_forecasts_count": 6,
-    "total_in_zone_targets_count": 11,
+    "total_in_zone_targets_count": 12,
     "precision_pct": 33.3,
     "resolved_hit_rate_pct": 33.3,
-    "recall_pct": 18.2,
+    "recall_pct": 16.7,
     "avg_lead_time_hours": 34.15,
     "median_lead_time_hours": 34.15
   },
@@ -309,6 +309,53 @@
       "since_full_kst": null
     },
     {
+      "zone_id": "JP-02",
+      "region_group": "JAPAN",
+      "name": "JP-02: Sanriku & Tohoku Offshore",
+      "name_ko": "JP-02: 산리쿠·도호쿠 해역 (미야기·이와테 앞바다)",
+      "name_jp": "JP-02: 三陸・東北沖（宮城・岩手沖）",
+      "priority_zone": false,
+      "watch_threshold": 0.72,
+      "auto_issue_threshold": 0.78,
+      "shallow_threshold_km": 40,
+      "hotspot_label": "23 km NNE of Semboku, Japan",
+      "gamma": 0.68,
+      "centroid_lat": 39.9559,
+      "centroid_lng": 141.4998,
+      "target_min_mag": 3.5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 3.85,
+      "est_mag_min": 4.9,
+      "est_mag_max": 6.1,
+      "telemetry": {
+        "events_7d": 4,
+        "events_24h": 1,
+        "hotspot_events_7d": 3,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 4.7,
+        "max_mag_24h": 4.3,
+        "hotspot_max_mag": 4.7,
+        "min_depth_km": 10,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 40,
+        "benioff_strain_24h": 1678.8,
+        "benioff_strain_7d": 6441,
+        "strain_accel_ratio": 1.82,
+        "mean_cluster_spread_km": 76.4,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.989,
+          "accel": 0.569,
+          "cluster": 0.496,
+          "kp": 0
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
       "zone_id": "FZ-AS-HIMALAYA",
       "region_group": "GLOBAL",
       "name": "Himalaya, Tibet & Hindu Kush Collision Belt",
@@ -487,53 +534,6 @@
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
-          "accel": 0,
-          "cluster": 0.495,
-          "kp": 0
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "JP-02",
-      "region_group": "JAPAN",
-      "name": "JP-02: Sanriku & Tohoku Offshore",
-      "name_ko": "JP-02: 산리쿠·도호쿠 해역 (미야기·이와테 앞바다)",
-      "name_jp": "JP-02: 三陸・東北沖（宮城・岩手沖）",
-      "priority_zone": false,
-      "watch_threshold": 0.72,
-      "auto_issue_threshold": 0.78,
-      "shallow_threshold_km": 40,
-      "hotspot_label": "19 km WNW of Ōtsuchi, Japan",
-      "gamma": 0.52,
-      "centroid_lat": 39.6424,
-      "centroid_lng": 141.8534,
-      "target_min_mag": 3.5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 3.85,
-      "est_mag_min": 4.9,
-      "est_mag_max": 6.1,
-      "telemetry": {
-        "events_7d": 3,
-        "events_24h": 0,
-        "hotspot_events_7d": 3,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 4.7,
-        "max_mag_24h": 0,
-        "hotspot_max_mag": 4.7,
-        "min_depth_km": 10,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 40,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 6174.7,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 76.6,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.985,
           "accel": 0,
           "cluster": 0.495,
           "kp": 0
@@ -1156,6 +1156,107 @@
     }
   ],
   "active_precursors": [
+    {
+      "alert_id": "HSKG-OBS-FZ-CL-ATACAMA-1797629764115",
+      "zone_id": "FZ-CL-ATACAMA",
+      "region_group": "GLOBAL",
+      "priority_zone": false,
+      "fault_zone": "Chile & Peru - Atacama Subduction Trench",
+      "fault_zone_jp": "チリ・ペルー - アタカマ海溝",
+      "target_label": "Hotspot near 90 km WNW of San Antonio de los Cobres, Argentina (4 eq/7d · 2 eq/24h · Max M4.5)",
+      "status": "PRECURSOR_ISSUED",
+      "stream": "ACTIVE_PRECURSOR_STREAM",
+      "scenario_tag": "LIVE",
+      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
+      "trigger_tier": "CRITICAL",
+      "sustained_cycles": 2,
+      "precursor_detected_at": 1797629764115,
+      "precursor_detected_kst": "2026-12-19 06:36:04 KST",
+      "predicted_lat": -23.8997,
+      "predicted_lng": -67.3554,
+      "predicted_radius_km": 150,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "is_shallow_crustal": false,
+      "min_depth_km": 119.6,
+      "est_mag_min": 5,
+      "est_mag_max": 5.9,
+      "est_magnitude": "M 5.0–5.9 (Target ≥ M5.0, 0–150km)",
+      "initial_gamma": 0.81,
+      "current_gamma": 0.81,
+      "lead_window_hours": 72,
+      "initial_telemetry": {
+        "events_7d": 13,
+        "events_24h": 2,
+        "hotspot_events_7d": 4,
+        "hotspot_events_24h": 2,
+        "max_mag_7d": 4.6,
+        "max_mag_24h": 4.5,
+        "hotspot_max_mag": 4.5,
+        "min_depth_km": 119.6,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 4742.7,
+        "benioff_strain_7d": 8416.8,
+        "strain_accel_ratio": 3.94,
+        "mean_cluster_spread_km": 59.2,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.924,
+          "accel": 1,
+          "cluster": 0.639,
+          "kp": 0
+        }
+      },
+      "latest_telemetry": {
+        "events_7d": 13,
+        "events_24h": 2,
+        "hotspot_events_7d": 4,
+        "hotspot_events_24h": 2,
+        "max_mag_7d": 4.6,
+        "max_mag_24h": 4.5,
+        "hotspot_max_mag": 4.5,
+        "min_depth_km": 119.6,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 4742.7,
+        "benioff_strain_7d": 8416.8,
+        "strain_accel_ratio": 3.94,
+        "mean_cluster_spread_km": 59.2,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.924,
+          "accel": 1,
+          "cluster": 0.639,
+          "kp": 0
+        }
+      },
+      "hskg_proof_hash": "8c603cf2c4dabc6120007167f1d79eb8eb6d3f3cb3030de8e71a56309a4ff83b",
+      "proof_hash_short": "0x8c603cf2…4ff83b",
+      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-FZ-CL-ATACAMA-1797629764115|Chile & Peru - Atacama Subduction Trench|1797629764115|-23.8997,-67.3554|R<=150km|target>=M5.0|depth=0-150km|est=M5.0-5.9|gamma=0.8100",
+      "notarization": {
+        "sha256_hex": "8c603cf2c4dabc6120007167f1d79eb8eb6d3f3cb3030de8e71a56309a4ff83b",
+        "notarized_at_utc": "2026-12-18T21:36:05.985Z",
+        "digicert_rfc3161": {
+          "status": "GRANTED",
+          "tsa_provider": "DigiCert RFC 3161 TSA",
+          "tsa_utc_iso": "2026-12-18T21:36:04Z",
+          "tsa_utc_ms": 1797629764000,
+          "tsa_kst": "2026-12-19 06:36:04 KST",
+          "tsr_bytes": 5996,
+          "tsr_sha256": "970d6e707149cfe1dff19bec29468138df072734bf6598666873199a14059bdf",
+          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-CL-ATACAMA-1797629764115.tsr"
+        },
+        "opentimestamps_btc": {
+          "status": "ANCHORED_BTC_CALENDAR",
+          "calendar": "https://a.pool.opentimestamps.org",
+          "ots_bytes": 207,
+          "ots_sha256": "95dbad329623e72979b882071e44110844f385017e4bc5fddd39a4a64bfc2792",
+          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-CL-ATACAMA-1797629764115.ots"
+        }
+      }
+    },
     {
       "alert_id": "HSKG-OBS-JP-01-1797600996344",
       "zone_id": "JP-01",
@@ -2014,6 +2115,32 @@
       "verification_status": "POST_EVENT_SYNC"
     },
     {
+      "official_event_id": "us7000u72v",
+      "zone_id": "JP-02",
+      "region_group": "JAPAN",
+      "official_source": "USGS / JMA / FDSN",
+      "official_place": "32 km ESE of Yokohama, Japan",
+      "official_lat": 40.9897,
+      "official_lng": 141.6211,
+      "official_mag": 4.3,
+      "official_depth_km": 79.2,
+      "is_shallow_crustal": false,
+      "jma_meta": {
+        "jma_id": "20261219001232",
+        "jma_place_jp": "青森県東方沖",
+        "jma_place_en": "Off the east Coast of Aomori Prefecture",
+        "jma_mag": 3.6,
+        "jma_max_shindo": "2",
+        "jma_depth_km": 80,
+        "jma_origin_iso": "2026-12-19T00:12:00+09:00",
+        "matched_live": true
+      },
+      "official_event_time": 1797606741291,
+      "official_event_kst": "2026-12-19 00:12:21 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u72r",
       "zone_id": "FZ-CL-ATACAMA",
       "region_group": "GLOBAL",
@@ -2565,23 +2692,6 @@
       "official_event_kst": "2026-12-16 13:53:17 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6gr",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "120 km WSW of Santiago de Cao, Peru",
-      "official_lat": -8.4169,
-      "official_lng": -80.2337,
-      "official_mag": 4.5,
-      "official_depth_km": 35,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797389033043,
-      "official_event_kst": "2026-12-16 11:43:53 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2606,6 +2716,37 @@
     "persistence_required_cycles": 2
   },
   "missed_events": [
+    {
+      "missed_id": "MISS-us7000u72v",
+      "status": "MISSED_NO_PRECURSOR",
+      "zone_id": "JP-02",
+      "region_group": "JAPAN",
+      "fault_zone": "JP-02: Sanriku & Tohoku Offshore",
+      "fault_zone_jp": "JP-02: 三陸・東北沖（宮城・岩手沖）",
+      "target_min_mag": 3.5,
+      "target_max_depth_km": 150,
+      "official_event_id": "us7000u72v",
+      "official_source": "USGS / JMA / FDSN (JP M≥3.5, 0–150km)",
+      "official_place": "32 km ESE of Yokohama, Japan",
+      "official_lat": 40.9897,
+      "official_lng": 141.6211,
+      "official_mag": 4.3,
+      "official_depth_km": 79.2,
+      "is_shallow_crustal": false,
+      "jma_meta": {
+        "jma_id": "20261219001232",
+        "jma_place_jp": "青森県東方沖",
+        "jma_place_en": "Off the east Coast of Aomori Prefecture",
+        "jma_mag": 3.6,
+        "jma_max_shindo": "2",
+        "jma_depth_km": 80,
+        "jma_origin_iso": "2026-12-19T00:12:00+09:00",
+        "matched_live": true
+      },
+      "official_event_time": 1797606741291,
+      "official_event_kst": "2026-12-19 00:12:21 KST",
+      "recorded_at_utc": "2026-12-18T21:36:04.115Z"
+    },
     {
       "missed_id": "MISS-us7000u727",
       "status": "MISSED_NO_PRECURSOR",
@@ -2817,33 +2958,14 @@
       "recorded_at_utc": "2026-12-14T05:26:15.750Z"
     }
   ],
-  "pending_persistence": {
-    "FZ-CL-ATACAMA": {
-      "zone_id": "FZ-CL-ATACAMA",
-      "region_group": "GLOBAL",
-      "name": "Chile & Peru - Atacama Subduction Trench",
-      "name_jp": "チリ・ペルー - アタカマ海溝",
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "first_crossed_at": 1797628102441,
-      "first_crossed_kst": "2026-12-19 06:08:22 KST",
-      "sustained_cycles": 1,
-      "required_cycles": 2,
-      "last_gamma": 0.81,
-      "auto_issue_threshold": 0.8,
-      "centroid_lat": -23.8997,
-      "centroid_lng": -67.3554,
-      "is_shallow_crustal": false,
-      "min_depth_km": 119.6
-    }
-  },
+  "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 224,
-    "total_zone_cycles": 4892,
-    "alarmed_zone_cycles": 953,
-    "tau_alarm_fraction": 0.1948,
-    "nu_miss_rate": 0.8182,
-    "binomial_p_value": 0.662273
+    "cycles_completed": 225,
+    "total_zone_cycles": 4916,
+    "alarmed_zone_cycles": 957,
+    "tau_alarm_fraction": 0.1947,
+    "nu_miss_rate": 0.8333,
+    "binomial_p_value": 0.709799
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2855,7 +2977,7 @@
     },
     "recall_gate": {
       "target": "≥ 60% (Global M≥5.0 / JP M≥3.5 / KR M≥3.0)",
-      "current": 18.2,
+      "current": 16.7,
       "pass": false
     },
     "lead_time_gate": {
@@ -2865,9 +2987,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.1948,
-      "nu": 0.8182,
-      "p_value": 0.662273,
+      "tau": 0.1947,
+      "nu": 0.8333,
+      "p_value": 0.709799,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -2903,7 +3025,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-19T04:40:00+09:00",
+    "latest_origin_at": "2026-12-19T06:20:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
@@ -2916,7 +3038,7 @@
     "pending_count": 0,
     "verified_hits_count": 0,
     "expired_count": 0,
-    "missed_count": 3,
+    "missed_count": 4,
     "precision_pct": null,
     "recall_pct": 0,
     "mean_lead_time_hours": null,
