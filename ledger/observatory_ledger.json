@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-18T03:36:07.044Z",
-  "last_cycle_kst": "2026-12-18 12:36:07 KST",
+  "last_cycle_utc": "2026-12-18T04:11:15.824Z",
+  "last_cycle_kst": "2026-12-18 13:11:15 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-18T03:32:00"
+    "time_tag_utc": "2026-12-18T04:07:00"
   },
-  "usgs_7d_event_count": 441,
+  "usgs_7d_event_count": 440,
   "scorecard": {
     "total_issued": 8,
     "active_count": 4,
@@ -1873,6 +1873,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u6ya",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "52 km ENE of Ossora, Russia",
+      "official_lat": 59.3649,
+      "official_lng": 163.9563,
+      "official_mag": 5.2,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797565523218,
+      "official_event_kst": "2026-12-18 12:45:23 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u6y7",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -2458,23 +2475,6 @@
       "official_event_kst": "2026-12-15 23:05:26 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6br",
-      "zone_id": "FZ-PH-TRENCH",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "3 km WNW of Nuing, Philippines",
-      "official_lat": 5.6486,
-      "official_lng": 125.4073,
-      "official_mag": 4.9,
-      "official_depth_km": 53.6,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1797340311274,
-      "official_event_kst": "2026-12-15 22:11:51 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2628,12 +2628,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 190,
-    "total_zone_cycles": 4076,
-    "alarmed_zone_cycles": 828,
-    "tau_alarm_fraction": 0.2031,
+    "cycles_completed": 191,
+    "total_zone_cycles": 4100,
+    "alarmed_zone_cycles": 832,
+    "tau_alarm_fraction": 0.2029,
     "nu_miss_rate": 0.75,
-    "binomial_p_value": 0.505749
+    "binomial_p_value": 0.505167
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2655,9 +2655,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2031,
+      "tau": 0.2029,
       "nu": 0.75,
-      "p_value": 0.505749,
+      "p_value": 0.505167,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -2693,7 +2693,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-17T18:46:00+09:00",
+    "latest_origin_at": "2026-12-18T12:40:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
