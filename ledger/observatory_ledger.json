@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-18T04:11:15.824Z",
-  "last_cycle_kst": "2026-12-18 13:11:15 KST",
+  "last_cycle_utc": "2026-12-18T04:36:43.504Z",
+  "last_cycle_kst": "2026-12-18 13:36:43 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-18T04:07:00"
+    "time_tag_utc": "2026-12-18T04:31:00"
   },
-  "usgs_7d_event_count": 440,
+  "usgs_7d_event_count": 442,
   "scorecard": {
     "total_issued": 8,
     "active_count": 4,
@@ -188,7 +188,7 @@
       "est_mag_min": 5.9,
       "est_mag_max": 6.8,
       "telemetry": {
-        "events_7d": 248,
+        "events_7d": 249,
         "events_24h": 18,
         "hotspot_events_7d": 91,
         "hotspot_events_24h": 1,
@@ -424,11 +424,11 @@
       "est_mag_max": 5.9,
       "telemetry": {
         "events_7d": 17,
-        "events_24h": 4,
+        "events_24h": 3,
         "hotspot_events_7d": 4,
         "hotspot_events_24h": 1,
         "max_mag_7d": 3.1,
-        "max_mag_24h": 2.8,
+        "max_mag_24h": 2.7,
         "hotspot_max_mag": 3.1,
         "min_depth_km": 3.6,
         "is_shallow_crustal": true,
@@ -470,12 +470,12 @@
       "est_mag_min": 5.3,
       "est_mag_max": 6.2,
       "telemetry": {
-        "events_7d": 7,
-        "events_24h": 0,
+        "events_7d": 8,
+        "events_24h": 1,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.1,
-        "max_mag_24h": 0,
+        "max_mag_24h": 4.8,
         "hotspot_max_mag": 5.1,
         "min_depth_km": 10,
         "is_shallow_crustal": true,
@@ -1210,7 +1210,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 248,
+        "events_7d": 249,
         "events_24h": 18,
         "hotspot_events_7d": 91,
         "hotspot_events_24h": 1,
@@ -1873,6 +1873,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u6ye",
+      "zone_id": "FZ-PG-MELANESIA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "98 km WNW of Kirakira, Solomon Islands",
+      "official_lat": -10.2636,
+      "official_lng": 161.043,
+      "official_mag": 4.8,
+      "official_depth_km": 59.6,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1797567695403,
+      "official_event_kst": "2026-12-18 13:21:35 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u6ya",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -2458,23 +2475,6 @@
       "official_event_kst": "2026-12-15 23:11:57 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6bu",
-      "zone_id": "FZ-ID-SUNDA",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "271 km SSW of Pagar Alam, Indonesia",
-      "official_lat": -6.2893,
-      "official_lng": 102.2964,
-      "official_mag": 4.9,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797343526654,
-      "official_event_kst": "2026-12-15 23:05:26 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2628,12 +2628,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 191,
-    "total_zone_cycles": 4100,
-    "alarmed_zone_cycles": 832,
-    "tau_alarm_fraction": 0.2029,
+    "cycles_completed": 192,
+    "total_zone_cycles": 4124,
+    "alarmed_zone_cycles": 836,
+    "tau_alarm_fraction": 0.2027,
     "nu_miss_rate": 0.75,
-    "binomial_p_value": 0.505167
+    "binomial_p_value": 0.504584
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2655,9 +2655,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2029,
+      "tau": 0.2027,
       "nu": 0.75,
-      "p_value": 0.505167,
+      "p_value": 0.504584,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -2693,7 +2693,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-18T12:40:00+09:00",
+    "latest_origin_at": "2026-12-18T13:10:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
