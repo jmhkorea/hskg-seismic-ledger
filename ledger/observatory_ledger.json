@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-18T12:13:22.789Z",
-  "last_cycle_kst": "2026-12-18 21:13:22 KST",
+  "last_cycle_utc": "2026-12-18T12:37:01.906Z",
+  "last_cycle_kst": "2026-12-18 21:37:01 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-18T12:10:00"
+    "time_tag_utc": "2026-12-18T12:32:00"
   },
   "usgs_7d_event_count": 442,
   "scorecard": {
@@ -188,12 +188,12 @@
       "est_mag_min": 5.5,
       "est_mag_max": 6.4,
       "telemetry": {
-        "events_7d": 17,
-        "events_24h": 1,
+        "events_7d": 18,
+        "events_24h": 2,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.3,
-        "max_mag_24h": 4.6,
+        "max_mag_24h": 4.8,
         "hotspot_max_mag": 5.3,
         "min_depth_km": 513.8,
         "is_shallow_crustal": false,
@@ -752,7 +752,7 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 2,
+        "events_7d": 1,
         "events_24h": 0,
         "hotspot_events_7d": 1,
         "hotspot_events_24h": 0,
@@ -1890,6 +1890,23 @@
       "verification_status": "POST_EVENT_SYNC"
     },
     {
+      "official_event_id": "us7000u71r",
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "296 km S of Sigatoka, Fiji",
+      "official_lat": -20.8146,
+      "official_lng": 177.2728,
+      "official_mag": 4.8,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797588803622,
+      "official_event_kst": "2026-12-18 19:13:23 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u71l",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -2458,23 +2475,6 @@
       "official_event_kst": "2026-12-16 04:12:27 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6dw",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "92 km SE of Gul’cha, Kyrgyzstan",
-      "official_lat": 39.6885,
-      "official_lng": 74.1655,
-      "official_mag": 4.7,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797360851818,
-      "official_event_kst": "2026-12-16 03:54:11 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2650,12 +2650,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 207,
-    "total_zone_cycles": 4484,
-    "alarmed_zone_cycles": 896,
-    "tau_alarm_fraction": 0.1998,
+    "cycles_completed": 208,
+    "total_zone_cycles": 4508,
+    "alarmed_zone_cycles": 900,
+    "tau_alarm_fraction": 0.1996,
     "nu_miss_rate": 0.7778,
-    "binomial_p_value": 0.563188
+    "binomial_p_value": 0.562584
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2677,9 +2677,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.1998,
+      "tau": 0.1996,
       "nu": 0.7778,
-      "p_value": 0.563188,
+      "p_value": 0.562584,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
