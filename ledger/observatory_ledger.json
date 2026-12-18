@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-18T18:35:47.841Z",
-  "last_cycle_kst": "2026-12-19 03:35:47 KST",
+  "last_cycle_utc": "2026-12-18T19:08:40.349Z",
+  "last_cycle_kst": "2026-12-19 04:08:40 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-18T18:31:00"
+    "time_tag_utc": "2026-12-18T19:03:00"
   },
   "usgs_7d_event_count": 442,
   "scorecard": {
@@ -119,6 +119,53 @@
       "threshold_crossed_at": 1797615319763,
       "since_label": "Since 02:35 KST",
       "since_full_kst": "2026-12-19 02:35:19 KST"
+    },
+    {
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "name": "New Zealand - Tonga & Kermadec Subduction Trench",
+      "name_ko": "New Zealand - Tonga & Kermadec Subduction Trench",
+      "name_jp": "ニュージーランド - トンガ・ケルマデック海溝",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "south of the Fiji Islands",
+      "gamma": 0.75,
+      "centroid_lat": -24.9298,
+      "centroid_lng": 179.9587,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5.5,
+      "est_mag_max": 6.4,
+      "telemetry": {
+        "events_7d": 17,
+        "events_24h": 3,
+        "hotspot_events_7d": 4,
+        "hotspot_events_24h": 2,
+        "max_mag_7d": 5.3,
+        "max_mag_24h": 4.8,
+        "hotspot_max_mag": 5.3,
+        "min_depth_km": 393.2,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 4497.2,
+        "benioff_strain_7d": 16309.2,
+        "strain_accel_ratio": 1.93,
+        "mean_cluster_spread_km": 73.2,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.991,
+          "accel": 0.708,
+          "cluster": 0.597,
+          "kp": 0
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
     },
     {
       "zone_id": "FZ-ID-SUNDA",
@@ -254,53 +301,6 @@
           "strain": 0.865,
           "accel": 1,
           "cluster": 0.2,
-          "kp": 0
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "FZ-NZ-KERMADEC",
-      "region_group": "GLOBAL",
-      "name": "New Zealand - Tonga & Kermadec Subduction Trench",
-      "name_ko": "New Zealand - Tonga & Kermadec Subduction Trench",
-      "name_jp": "ニュージーランド - トンガ・ケルマデック海溝",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "south of the Fiji Islands",
-      "gamma": 0.66,
-      "centroid_lat": -24.9598,
-      "centroid_lng": 179.8393,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5.5,
-      "est_mag_max": 6.4,
-      "telemetry": {
-        "events_7d": 17,
-        "events_24h": 2,
-        "hotspot_events_7d": 3,
-        "hotspot_events_24h": 1,
-        "max_mag_7d": 5.3,
-        "max_mag_24h": 4.8,
-        "hotspot_max_mag": 5.3,
-        "min_depth_km": 513.8,
-        "is_shallow_crustal": false,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 2818.4,
-        "benioff_strain_7d": 14630.4,
-        "strain_accel_ratio": 1.35,
-        "mean_cluster_spread_km": 61.5,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.98,
-          "accel": 0.45,
-          "cluster": 0.541,
           "kp": 0
         }
       },
@@ -2828,12 +2828,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 220,
-    "total_zone_cycles": 4796,
-    "alarmed_zone_cycles": 941,
-    "tau_alarm_fraction": 0.1962,
+    "cycles_completed": 221,
+    "total_zone_cycles": 4820,
+    "alarmed_zone_cycles": 944,
+    "tau_alarm_fraction": 0.1959,
     "nu_miss_rate": 0.8182,
-    "binomial_p_value": 0.666524
+    "binomial_p_value": 0.665616
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2855,9 +2855,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.1962,
+      "tau": 0.1959,
       "nu": 0.8182,
-      "p_value": 0.666524,
+      "p_value": 0.665616,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -2893,7 +2893,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-19T01:50:00+09:00",
+    "latest_origin_at": "2026-12-19T03:34:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
