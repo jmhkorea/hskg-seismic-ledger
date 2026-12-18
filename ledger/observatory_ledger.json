@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-18T09:10:45.333Z",
-  "last_cycle_kst": "2026-12-18 18:10:45 KST",
+  "last_cycle_utc": "2026-12-18T09:36:09.317Z",
+  "last_cycle_kst": "2026-12-18 18:36:09 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-18T09:05:00"
+    "time_tag_utc": "2026-12-18T09:32:00"
   },
-  "usgs_7d_event_count": 438,
+  "usgs_7d_event_count": 439,
   "scorecard": {
     "total_issued": 8,
     "active_count": 4,
@@ -95,11 +95,11 @@
       "est_mag_max": 6.4,
       "telemetry": {
         "events_7d": 17,
-        "events_24h": 2,
+        "events_24h": 1,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.3,
-        "max_mag_24h": 4.7,
+        "max_mag_24h": 4.6,
         "hotspot_max_mag": 5.3,
         "min_depth_km": 513.8,
         "is_shallow_crustal": false,
@@ -1873,6 +1873,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u71l",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "180 km S of Lata, Solomon Islands",
+      "official_lat": -12.3537,
+      "official_lng": 165.7096,
+      "official_mag": 4.9,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797584278713,
+      "official_event_kst": "2026-12-18 17:57:58 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u6yx",
       "zone_id": "FZ-ID-SUNDA",
       "region_group": "GLOBAL",
@@ -2458,23 +2475,6 @@
       "official_event_kst": "2026-12-16 02:52:06 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6dj",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "48 km SE of Boyuibe, Bolivia",
-      "official_lat": -20.7411,
-      "official_lng": -62.9573,
-      "official_mag": 4.5,
-      "official_depth_km": 556.1,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1797357056766,
-      "official_event_kst": "2026-12-16 02:50:56 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2650,12 +2650,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 201,
-    "total_zone_cycles": 4340,
-    "alarmed_zone_cycles": 872,
-    "tau_alarm_fraction": 0.2009,
+    "cycles_completed": 202,
+    "total_zone_cycles": 4364,
+    "alarmed_zone_cycles": 876,
+    "tau_alarm_fraction": 0.2007,
     "nu_miss_rate": 0.7778,
-    "binomial_p_value": 0.566506
+    "binomial_p_value": 0.565904
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2677,9 +2677,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2009,
+      "tau": 0.2007,
       "nu": 0.7778,
-      "p_value": 0.566506,
+      "p_value": 0.565904,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
