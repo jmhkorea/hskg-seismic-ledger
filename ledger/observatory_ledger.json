@@ -3,17 +3,17 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-18T23:35:55.464Z",
-  "last_cycle_kst": "2026-12-19 08:35:55 KST",
+  "last_cycle_utc": "2026-12-19T00:22:50.955Z",
+  "last_cycle_kst": "2026-12-19 09:22:50 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-18T23:31:00"
+    "time_tag_utc": "2026-12-19T00:17:00"
   },
-  "usgs_7d_event_count": 470,
+  "usgs_7d_event_count": 469,
   "scorecard": {
-    "total_issued": 10,
-    "active_count": 2,
-    "pending_persistence_count": 1,
+    "total_issued": 11,
+    "active_count": 3,
+    "pending_persistence_count": 0,
     "verified_hits_count": 4,
     "expired_count": 4,
     "missed_count": 10,
@@ -262,6 +262,53 @@
       "since_full_kst": null
     },
     {
+      "zone_id": "FZ-AS-HIMALAYA",
+      "region_group": "GLOBAL",
+      "name": "Himalaya, Tibet & Hindu Kush Collision Belt",
+      "name_ko": "Himalaya, Tibet & Hindu Kush Collision Belt",
+      "name_jp": "ヒマラヤ・チベット・ヒンドゥークシュ衝突帯",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "17 km WSW of Charikar, Afghanistan",
+      "gamma": 0.71,
+      "centroid_lat": 34.9484,
+      "centroid_lng": 69.0005,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.1,
+      "est_mag_min": 5.1,
+      "est_mag_max": 6,
+      "telemetry": {
+        "events_7d": 3,
+        "events_24h": 2,
+        "hotspot_events_7d": 1,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 4.9,
+        "max_mag_24h": 4.9,
+        "hotspot_max_mag": 4.9,
+        "min_depth_km": 10,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 4731.5,
+        "benioff_strain_7d": 4731.5,
+        "strain_accel_ratio": 7,
+        "mean_cluster_spread_km": 0,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.896,
+          "accel": 1,
+          "cluster": 0.2,
+          "kp": 0
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
       "zone_id": "FZ-CO-ANDES",
       "region_group": "GLOBAL",
       "name": "Central America & Northern Andes Arc",
@@ -403,53 +450,6 @@
       "since_full_kst": null
     },
     {
-      "zone_id": "FZ-AS-HIMALAYA",
-      "region_group": "GLOBAL",
-      "name": "Himalaya, Tibet & Hindu Kush Collision Belt",
-      "name_ko": "Himalaya, Tibet & Hindu Kush Collision Belt",
-      "name_jp": "ヒマラヤ・チベット・ヒンドゥークシュ衝突帯",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "11 km SW of Ha, Bhutan",
-      "gamma": 0.68,
-      "centroid_lat": 27.3048,
-      "centroid_lng": 89.2048,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.1,
-      "est_mag_min": 5,
-      "est_mag_max": 5.9,
-      "telemetry": {
-        "events_7d": 2,
-        "events_24h": 1,
-        "hotspot_events_7d": 1,
-        "hotspot_events_24h": 1,
-        "max_mag_7d": 4.5,
-        "max_mag_24h": 4.5,
-        "hotspot_max_mag": 4.5,
-        "min_depth_km": 10,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 2371.4,
-        "benioff_strain_7d": 2371.4,
-        "strain_accel_ratio": 7,
-        "mean_cluster_spread_km": 0,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.823,
-          "accel": 1,
-          "cluster": 0.2,
-          "kp": 0
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
       "zone_id": "FZ-US-ALASKA",
       "region_group": "GLOBAL",
       "name": "Alaska - Aleutian Subduction Trench",
@@ -470,7 +470,7 @@
       "est_mag_min": 5.9,
       "est_mag_max": 6.8,
       "telemetry": {
-        "events_7d": 257,
+        "events_7d": 255,
         "events_24h": 12,
         "hotspot_events_7d": 103,
         "hotspot_events_24h": 2,
@@ -1157,6 +1157,107 @@
   ],
   "active_precursors": [
     {
+      "alert_id": "HSKG-OBS-JP-01-1797639770955",
+      "zone_id": "JP-01",
+      "region_group": "JAPAN",
+      "priority_zone": false,
+      "fault_zone": "JP-01: Hokkaido & Kuril Trench",
+      "fault_zone_jp": "JP-01: 北海道・千島海溝（根室沖）",
+      "target_label": "Hotspot near 66 km ENE of Shikotan, Russia (3 eq/7d · 2 eq/24h · Max M7.1)",
+      "status": "PRECURSOR_ISSUED",
+      "stream": "ACTIVE_PRECURSOR_STREAM",
+      "scenario_tag": "LIVE",
+      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
+      "trigger_tier": "CRITICAL",
+      "sustained_cycles": 2,
+      "precursor_detected_at": 1797639770955,
+      "precursor_detected_kst": "2026-12-19 09:22:50 KST",
+      "predicted_lat": 44.0164,
+      "predicted_lng": 147.5975,
+      "predicted_radius_km": 150,
+      "target_min_mag": 3.5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "is_shallow_crustal": false,
+      "min_depth_km": 51.4,
+      "est_mag_min": 6.4,
+      "est_mag_max": 7.5,
+      "est_magnitude": "M 6.4–7.5 (Target ≥ M3.5, 0–150km)",
+      "initial_gamma": 0.84,
+      "current_gamma": 0.84,
+      "lead_window_hours": 72,
+      "initial_telemetry": {
+        "events_7d": 3,
+        "events_24h": 2,
+        "hotspot_events_7d": 3,
+        "hotspot_events_24h": 2,
+        "max_mag_7d": 7.1,
+        "max_mag_24h": 7.1,
+        "hotspot_max_mag": 7.1,
+        "min_depth_km": 51.4,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 40,
+        "benioff_strain_24h": 213344.2,
+        "benioff_strain_7d": 216162.5,
+        "strain_accel_ratio": 6.91,
+        "mean_cluster_spread_km": 36.9,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 1,
+          "accel": 1,
+          "cluster": 0.614,
+          "kp": 0
+        }
+      },
+      "latest_telemetry": {
+        "events_7d": 3,
+        "events_24h": 2,
+        "hotspot_events_7d": 3,
+        "hotspot_events_24h": 2,
+        "max_mag_7d": 7.1,
+        "max_mag_24h": 7.1,
+        "hotspot_max_mag": 7.1,
+        "min_depth_km": 51.4,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 40,
+        "benioff_strain_24h": 213344.2,
+        "benioff_strain_7d": 216162.5,
+        "strain_accel_ratio": 6.91,
+        "mean_cluster_spread_km": 36.9,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 1,
+          "accel": 1,
+          "cluster": 0.614,
+          "kp": 0
+        }
+      },
+      "hskg_proof_hash": "04e334504693b993d46a2b4320695b0640cadc5f706f615106419341b092e307",
+      "proof_hash_short": "0x04e33450…92e307",
+      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-JP-01-1797639770955|JP-01: Hokkaido & Kuril Trench|1797639770955|44.0164,147.5975|R<=150km|target>=M3.5|depth=0-150km|est=M6.4-7.5|gamma=0.8400",
+      "notarization": {
+        "sha256_hex": "04e334504693b993d46a2b4320695b0640cadc5f706f615106419341b092e307",
+        "notarized_at_utc": "2026-12-19T00:22:51.769Z",
+        "digicert_rfc3161": {
+          "status": "GRANTED",
+          "tsa_provider": "DigiCert RFC 3161 TSA",
+          "tsa_utc_iso": "2026-12-19T00:22:51Z",
+          "tsa_utc_ms": 1797639771000,
+          "tsa_kst": "2026-12-19 09:22:51 KST",
+          "tsr_bytes": 5996,
+          "tsr_sha256": "da1b148684ffe361f500ba0bba922767e7f5667d1f70a07736ecbf0b6937a7d1",
+          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-JP-01-1797639770955.tsr"
+        },
+        "opentimestamps_btc": {
+          "status": "ANCHORED_BTC_CALENDAR",
+          "calendar": "https://a.pool.opentimestamps.org",
+          "ots_bytes": 172,
+          "ots_sha256": "2346e3e8286b6df21e2bfc8fc57dfc86824318b9d5e5f595c3770023eafd49d9",
+          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-JP-01-1797639770955.ots"
+        }
+      }
+    },
+    {
       "alert_id": "HSKG-OBS-FZ-CL-ATACAMA-1797629764115",
       "zone_id": "FZ-CL-ATACAMA",
       "region_group": "GLOBAL",
@@ -1311,7 +1412,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 257,
+        "events_7d": 255,
         "events_24h": 12,
         "hotspot_events_7d": 103,
         "hotspot_events_24h": 2,
@@ -1999,6 +2100,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u77a",
+      "zone_id": "FZ-AS-HIMALAYA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "17 km WSW of Charikar, Afghanistan",
+      "official_lat": 34.9484,
+      "official_lng": 69.0005,
+      "official_mag": 4.9,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797636092707,
+      "official_event_kst": "2026-12-19 08:21:32 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u775",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -2593,23 +2711,6 @@
       "official_event_kst": "2026-12-16 19:45:38 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6ih",
-      "zone_id": "FZ-PG-MELANESIA",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "198 km SSW of Panguna, Papua New Guinea",
-      "official_lat": -7.9496,
-      "official_lng": 154.7383,
-      "official_mag": 4.5,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797417051788,
-      "official_event_kst": "2026-12-16 19:30:51 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2876,33 +2977,14 @@
       "recorded_at_utc": "2026-12-14T05:26:15.750Z"
     }
   ],
-  "pending_persistence": {
-    "JP-01": {
-      "zone_id": "JP-01",
-      "region_group": "JAPAN",
-      "name": "JP-01: Hokkaido & Kuril Trench",
-      "name_jp": "JP-01: 北海道・千島海溝（根室沖）",
-      "target_min_mag": 3.5,
-      "target_max_depth_km": 150,
-      "first_crossed_at": 1797636955464,
-      "first_crossed_kst": "2026-12-19 08:35:55 KST",
-      "sustained_cycles": 1,
-      "required_cycles": 2,
-      "last_gamma": 0.84,
-      "auto_issue_threshold": 0.78,
-      "centroid_lat": 44.0164,
-      "centroid_lng": 147.5975,
-      "is_shallow_crustal": false,
-      "min_depth_km": 51.4
-    }
-  },
+  "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 229,
-    "total_zone_cycles": 5012,
-    "alarmed_zone_cycles": 969,
-    "tau_alarm_fraction": 0.1933,
+    "cycles_completed": 230,
+    "total_zone_cycles": 5036,
+    "alarmed_zone_cycles": 972,
+    "tau_alarm_fraction": 0.193,
     "nu_miss_rate": 0.7143,
-    "binomial_p_value": 0.278974
+    "binomial_p_value": 0.277962
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -2924,9 +3006,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.1933,
+      "tau": 0.193,
       "nu": 0.7143,
-      "p_value": 0.278974,
+      "p_value": 0.277962,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -2971,8 +3053,8 @@
     "critical_threshold": 0.78,
     "target_min_mag": 3.5,
     "shallow_depth_km": 40,
-    "active_count": 0,
-    "pending_count": 1,
+    "active_count": 1,
+    "pending_count": 0,
     "verified_hits_count": 1,
     "expired_count": 0,
     "missed_count": 4,
