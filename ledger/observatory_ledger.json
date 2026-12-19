@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-19T00:43:37.569Z",
-  "last_cycle_kst": "2026-12-19 09:43:37 KST",
+  "last_cycle_utc": "2026-12-19T01:09:31.983Z",
+  "last_cycle_kst": "2026-12-19 10:09:31 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-19T00:38:00"
+    "time_tag_utc": "2026-12-19T01:05:00"
   },
-  "usgs_7d_event_count": 468,
+  "usgs_7d_event_count": 467,
   "scorecard": {
     "total_issued": 11,
     "active_count": 3,
@@ -168,6 +168,53 @@
       "since_full_kst": "2026-12-19 02:35:19 KST"
     },
     {
+      "zone_id": "FZ-CO-ANDES",
+      "region_group": "GLOBAL",
+      "name": "Central America & Northern Andes Arc",
+      "name_ko": "Central America & Northern Andes Arc",
+      "name_jp": "中米・北部アンデス沈み込み弧",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "91 km SW of El Palmarcito, Mexico",
+      "gamma": 0.77,
+      "centroid_lat": 14.9227,
+      "centroid_lng": -93.6157,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5.6,
+      "est_mag_max": 6.5,
+      "telemetry": {
+        "events_7d": 6,
+        "events_24h": 3,
+        "hotspot_events_7d": 4,
+        "hotspot_events_24h": 2,
+        "max_mag_7d": 5.4,
+        "max_mag_24h": 5,
+        "hotspot_max_mag": 5.4,
+        "min_depth_km": 10,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 7994.8,
+        "benioff_strain_7d": 23196,
+        "strain_accel_ratio": 2.41,
+        "mean_cluster_spread_km": 86.2,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 1,
+          "accel": 0.828,
+          "cluster": 0.558,
+          "kp": 0
+        }
+      },
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
       "zone_id": "FZ-NZ-KERMADEC",
       "region_group": "GLOBAL",
       "name": "New Zealand - Tonga & Kermadec Subduction Trench",
@@ -309,53 +356,6 @@
       "since_full_kst": null
     },
     {
-      "zone_id": "FZ-CO-ANDES",
-      "region_group": "GLOBAL",
-      "name": "Central America & Northern Andes Arc",
-      "name_ko": "Central America & Northern Andes Arc",
-      "name_jp": "中米・北部アンデス沈み込み弧",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "91 km SW of El Palmarcito, Mexico",
-      "gamma": 0.7,
-      "centroid_lat": 15.0357,
-      "centroid_lng": -93.6603,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5.6,
-      "est_mag_max": 6.5,
-      "telemetry": {
-        "events_7d": 5,
-        "events_24h": 2,
-        "hotspot_events_7d": 3,
-        "hotspot_events_24h": 1,
-        "max_mag_7d": 5.4,
-        "max_mag_24h": 5,
-        "hotspot_max_mag": 5.4,
-        "min_depth_km": 47.6,
-        "is_shallow_crustal": false,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 5623.4,
-        "benioff_strain_7d": 20824.7,
-        "strain_accel_ratio": 1.89,
-        "mean_cluster_spread_km": 72.9,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 1,
-          "accel": 0.585,
-          "cluster": 0.506,
-          "kp": 0
-        }
-      },
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
       "zone_id": "FZ-PG-MELANESIA",
       "region_group": "GLOBAL",
       "name": "Papua New Guinea & Solomon Islands Arc",
@@ -423,7 +423,7 @@
       "est_mag_min": 4.9,
       "est_mag_max": 6.1,
       "telemetry": {
-        "events_7d": 4,
+        "events_7d": 3,
         "events_24h": 1,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
@@ -2168,6 +2168,23 @@
       "verification_status": "POST_EVENT_SYNC"
     },
     {
+      "official_event_id": "us7000u76a",
+      "zone_id": "FZ-CO-ANDES",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "123 km SW of Puerto Madero, Mexico",
+      "official_lat": 13.9309,
+      "official_lng": -93.2239,
+      "official_mag": 4.5,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797631527314,
+      "official_event_kst": "2026-12-19 07:05:27 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u75e",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -2694,23 +2711,6 @@
       "official_event_kst": "2026-12-16 19:53:59 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6ij",
-      "zone_id": "FZ-TR-EAF",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "22 km NNE of Sincik, Turkey",
-      "official_lat": 38.2096,
-      "official_lng": 38.7375,
-      "official_mag": 4.5,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797417938117,
-      "official_event_kst": "2026-12-16 19:45:38 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2979,12 +2979,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 231,
-    "total_zone_cycles": 5060,
-    "alarmed_zone_cycles": 975,
-    "tau_alarm_fraction": 0.1927,
+    "cycles_completed": 232,
+    "total_zone_cycles": 5084,
+    "alarmed_zone_cycles": 978,
+    "tau_alarm_fraction": 0.1924,
     "nu_miss_rate": 0.7143,
-    "binomial_p_value": 0.27695
+    "binomial_p_value": 0.27594
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -3006,9 +3006,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.1927,
+      "tau": 0.1924,
       "nu": 0.7143,
-      "p_value": 0.27695,
+      "p_value": 0.27594,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
