@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-19T14:35:21.223Z",
-  "last_cycle_kst": "2026-12-19 23:35:21 KST",
+  "last_cycle_utc": "2026-12-19T15:08:12.946Z",
+  "last_cycle_kst": "2026-12-20 00:08:12 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-19T14:29:00"
+    "time_tag_utc": "2026-12-19T15:01:00"
   },
-  "usgs_7d_event_count": 457,
+  "usgs_7d_event_count": 459,
   "scorecard": {
     "total_issued": 13,
     "active_count": 5,
@@ -247,8 +247,8 @@
       "est_mag_min": 5.1,
       "est_mag_max": 6,
       "telemetry": {
-        "events_7d": 3,
-        "events_24h": 1,
+        "events_7d": 4,
+        "events_24h": 2,
         "hotspot_events_7d": 1,
         "hotspot_events_24h": 1,
         "max_mag_7d": 4.9,
@@ -447,12 +447,12 @@
       "est_mag_min": 5.5,
       "est_mag_max": 6.4,
       "telemetry": {
-        "events_7d": 16,
-        "events_24h": 1,
+        "events_7d": 17,
+        "events_24h": 2,
         "hotspot_events_7d": 4,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.3,
-        "max_mag_24h": 4.3,
+        "max_mag_24h": 4.9,
         "hotspot_max_mag": 5.3,
         "min_depth_km": 393.2,
         "is_shallow_crustal": false,
@@ -2374,6 +2374,40 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u7af",
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "294 km E of Levuka, Fiji",
+      "official_lat": -18.1089,
+      "official_lng": -177.9005,
+      "official_mag": 4.9,
+      "official_depth_km": 525.2,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1797691413467,
+      "official_event_kst": "2026-12-19 23:43:33 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
+      "official_event_id": "us7000u7ac",
+      "zone_id": "FZ-AS-HIMALAYA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "45 km S of Jurm, Afghanistan",
+      "official_lat": 36.46,
+      "official_lng": 70.8944,
+      "official_mag": 4.5,
+      "official_depth_km": 210.6,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1797689638751,
+      "official_event_kst": "2026-12-19 23:13:58 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u79f",
       "zone_id": "FZ-TR-EAF",
       "region_group": "GLOBAL",
@@ -2951,40 +2985,6 @@
       "official_event_kst": "2026-12-17 19:25:11 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6rt",
-      "zone_id": "FZ-NZ-KERMADEC",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "174 km SSE of Alo, Wallis and Futuna",
-      "official_lat": -15.7773,
-      "official_lng": -177.5108,
-      "official_mag": 4.7,
-      "official_depth_km": 419,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1797499676952,
-      "official_event_kst": "2026-12-17 18:27:56 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6rk",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "south of Africa",
-      "official_lat": -52.726,
-      "official_lng": 25.7779,
-      "official_mag": 5,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797495527039,
-      "official_event_kst": "2026-12-17 17:18:47 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -3352,12 +3352,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 261,
-    "total_zone_cycles": 5780,
-    "alarmed_zone_cycles": 1110,
-    "tau_alarm_fraction": 0.192,
+    "cycles_completed": 262,
+    "total_zone_cycles": 5804,
+    "alarmed_zone_cycles": 1115,
+    "tau_alarm_fraction": 0.1921,
     "nu_miss_rate": 0.7778,
-    "binomial_p_value": 0.464212
+    "binomial_p_value": 0.46465
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -3379,9 +3379,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.192,
+      "tau": 0.1921,
       "nu": 0.7778,
-      "p_value": 0.464212,
+      "p_value": 0.46465,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
