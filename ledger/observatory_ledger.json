@@ -3,25 +3,25 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-19T06:14:36.986Z",
-  "last_cycle_kst": "2026-12-19 15:14:36 KST",
+  "last_cycle_utc": "2026-12-19T06:37:42.041Z",
+  "last_cycle_kst": "2026-12-19 15:37:42 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-19T06:10:00"
+    "time_tag_utc": "2026-12-19T06:32:00"
   },
-  "usgs_7d_event_count": 462,
+  "usgs_7d_event_count": 463,
   "scorecard": {
     "total_issued": 13,
     "active_count": 5,
     "pending_persistence_count": 0,
     "verified_hits_count": 4,
     "expired_count": 4,
-    "missed_count": 12,
+    "missed_count": 13,
     "resolved_forecasts_count": 8,
-    "total_in_zone_targets_count": 16,
+    "total_in_zone_targets_count": 17,
     "precision_pct": 50,
     "resolved_hit_rate_pct": 50,
-    "recall_pct": 25,
+    "recall_pct": 23.5,
     "avg_lead_time_hours": 34.33,
     "median_lead_time_hours": 34.15
   },
@@ -282,8 +282,8 @@
       "est_mag_min": 6.1,
       "est_mag_max": 7,
       "telemetry": {
-        "events_7d": 21,
-        "events_24h": 3,
+        "events_7d": 22,
+        "events_24h": 4,
         "hotspot_events_7d": 1,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.9,
@@ -460,7 +460,7 @@
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
       "hotspot_label": "Rat Islands, Aleutian Islands, Alaska",
-      "gamma": 0.66,
+      "gamma": 0.63,
       "centroid_lat": 51.8737,
       "centroid_lng": 177.6977,
       "target_min_mag": 5,
@@ -471,23 +471,23 @@
       "est_mag_max": 6.8,
       "telemetry": {
         "events_7d": 252,
-        "events_24h": 8,
+        "events_24h": 7,
         "hotspot_events_7d": 104,
-        "hotspot_events_24h": 2,
+        "hotspot_events_24h": 1,
         "max_mag_7d": 5.7,
         "max_mag_24h": 4.4,
         "hotspot_max_mag": 5.7,
         "min_depth_km": 0.9,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
-        "benioff_strain_24h": 2350.1,
+        "benioff_strain_24h": 1995.3,
         "benioff_strain_7d": 60172.2,
-        "strain_accel_ratio": 0.27,
+        "strain_accel_ratio": 0.23,
         "mean_cluster_spread_km": 93,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
-          "accel": 0.293,
+          "accel": 0.171,
           "cluster": 0.721,
           "kp": 0
         }
@@ -1588,7 +1588,7 @@
       "est_mag_max": 6.8,
       "est_magnitude": "M 5.9–6.8 (Target ≥ M5.0, 0–150km)",
       "initial_gamma": 0.8,
-      "current_gamma": 0.66,
+      "current_gamma": 0.63,
       "lead_window_hours": 72,
       "initial_telemetry": {
         "events_7d": 231,
@@ -1615,23 +1615,23 @@
       },
       "latest_telemetry": {
         "events_7d": 252,
-        "events_24h": 8,
+        "events_24h": 7,
         "hotspot_events_7d": 104,
-        "hotspot_events_24h": 2,
+        "hotspot_events_24h": 1,
         "max_mag_7d": 5.7,
         "max_mag_24h": 4.4,
         "hotspot_max_mag": 5.7,
         "min_depth_km": 0.9,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
-        "benioff_strain_24h": 2350.1,
+        "benioff_strain_24h": 1995.3,
         "benioff_strain_7d": 60172.2,
-        "strain_accel_ratio": 0.27,
+        "strain_accel_ratio": 0.23,
         "mean_cluster_spread_km": 93,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
-          "accel": 0.293,
+          "accel": 0.171,
           "cluster": 0.721,
           "kp": 0
         }
@@ -2302,6 +2302,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u78j",
+      "zone_id": "FZ-ID-SUNDA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "252 km SE of Masohi, Indonesia",
+      "official_lat": -5.059,
+      "official_lng": 130.4188,
+      "official_mag": 5.7,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797660181622,
+      "official_event_kst": "2026-12-19 15:03:01 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u78e",
       "zone_id": "FZ-CO-ANDES",
       "region_group": "GLOBAL",
@@ -2896,23 +2913,6 @@
       "official_event_kst": "2026-12-17 06:05:28 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6m1",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "64 km NE of Ossora, Russia",
-      "official_lat": 59.5955,
-      "official_lng": 163.9877,
-      "official_mag": 4.9,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797454167493,
-      "official_event_kst": "2026-12-17 05:49:27 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2937,6 +2937,28 @@
     "persistence_required_cycles": 2
   },
   "missed_events": [
+    {
+      "missed_id": "MISS-us7000u78j",
+      "status": "MISSED_NO_PRECURSOR",
+      "zone_id": "FZ-ID-SUNDA",
+      "region_group": "GLOBAL",
+      "fault_zone": "Indonesia - Sunda Arc & Banda Sea Subduction",
+      "fault_zone_jp": "インドネシア - スンダ弧・バンダ海沈み込み帯",
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "official_event_id": "us7000u78j",
+      "official_source": "USGS / FDSN (M≥5.0, 0–150km)",
+      "official_place": "252 km SE of Masohi, Indonesia",
+      "official_lat": -5.059,
+      "official_lng": 130.4188,
+      "official_mag": 5.7,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797660181622,
+      "official_event_kst": "2026-12-19 15:03:01 KST",
+      "recorded_at_utc": "2026-12-19T06:37:42.041Z"
+    },
     {
       "missed_id": "MISS-us7000u78e",
       "status": "MISSED_NO_PRECURSOR",
@@ -3225,12 +3247,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 242,
-    "total_zone_cycles": 5324,
-    "alarmed_zone_cycles": 1015,
-    "tau_alarm_fraction": 0.1906,
-    "nu_miss_rate": 0.75,
-    "binomial_p_value": 0.364298
+    "cycles_completed": 243,
+    "total_zone_cycles": 5348,
+    "alarmed_zone_cycles": 1020,
+    "tau_alarm_fraction": 0.1907,
+    "nu_miss_rate": 0.7647,
+    "binomial_p_value": 0.412013
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -3242,7 +3264,7 @@
     },
     "recall_gate": {
       "target": "≥ 60% (Global M≥5.0 / JP M≥3.5 / KR M≥3.0)",
-      "current": 25,
+      "current": 23.5,
       "pass": false
     },
     "lead_time_gate": {
@@ -3252,9 +3274,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.1906,
-      "nu": 0.75,
-      "p_value": 0.364298,
+      "tau": 0.1907,
+      "nu": 0.7647,
+      "p_value": 0.412013,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
