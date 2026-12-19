@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-19T01:09:31.983Z",
-  "last_cycle_kst": "2026-12-19 10:09:31 KST",
+  "last_cycle_utc": "2026-12-19T01:38:05.692Z",
+  "last_cycle_kst": "2026-12-19 10:38:05 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-19T01:05:00"
+    "time_tag_utc": "2026-12-19T01:33:00"
   },
-  "usgs_7d_event_count": 467,
+  "usgs_7d_event_count": 465,
   "scorecard": {
     "total_issued": 11,
     "active_count": 3,
@@ -282,7 +282,7 @@
       "est_mag_min": 6.1,
       "est_mag_max": 7,
       "telemetry": {
-        "events_7d": 23,
+        "events_7d": 22,
         "events_24h": 4,
         "hotspot_events_7d": 1,
         "hotspot_events_24h": 1,
@@ -470,7 +470,7 @@
       "est_mag_min": 5.9,
       "est_mag_max": 6.8,
       "telemetry": {
-        "events_7d": 255,
+        "events_7d": 254,
         "events_24h": 12,
         "hotspot_events_7d": 103,
         "hotspot_events_24h": 2,
@@ -1412,7 +1412,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 255,
+        "events_7d": 254,
         "events_24h": 12,
         "hotspot_events_7d": 103,
         "hotspot_events_24h": 2,
@@ -2979,12 +2979,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 232,
-    "total_zone_cycles": 5084,
-    "alarmed_zone_cycles": 978,
-    "tau_alarm_fraction": 0.1924,
+    "cycles_completed": 233,
+    "total_zone_cycles": 5108,
+    "alarmed_zone_cycles": 981,
+    "tau_alarm_fraction": 0.1921,
     "nu_miss_rate": 0.7143,
-    "binomial_p_value": 0.27594
+    "binomial_p_value": 0.274931
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -3006,9 +3006,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.1924,
+      "tau": 0.1921,
       "nu": 0.7143,
-      "p_value": 0.27594,
+      "p_value": 0.274931,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
