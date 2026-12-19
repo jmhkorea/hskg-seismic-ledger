@@ -3,25 +3,25 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-19T05:09:09.907Z",
-  "last_cycle_kst": "2026-12-19 14:09:09 KST",
+  "last_cycle_utc": "2026-12-19T05:35:17.409Z",
+  "last_cycle_kst": "2026-12-19 14:35:17 KST",
   "live_noaa_kp": {
     "kp": 0.67,
-    "time_tag_utc": "2026-12-19T05:03:00"
+    "time_tag_utc": "2026-12-19T05:29:00"
   },
-  "usgs_7d_event_count": 461,
+  "usgs_7d_event_count": 462,
   "scorecard": {
     "total_issued": 13,
     "active_count": 5,
     "pending_persistence_count": 0,
     "verified_hits_count": 4,
     "expired_count": 4,
-    "missed_count": 11,
+    "missed_count": 12,
     "resolved_forecasts_count": 8,
-    "total_in_zone_targets_count": 15,
+    "total_in_zone_targets_count": 16,
     "precision_pct": 50,
     "resolved_hit_rate_pct": 50,
-    "recall_pct": 26.7,
+    "recall_pct": 25,
     "avg_lead_time_hours": 34.33,
     "median_lead_time_hours": 34.15
   },
@@ -37,35 +37,35 @@
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
       "hotspot_label": "57 km WSW of Puerto Madero, Mexico",
-      "gamma": 0.86,
-      "centroid_lat": 14.4112,
-      "centroid_lng": -92.9654,
+      "gamma": 0.87,
+      "centroid_lat": 14.2218,
+      "centroid_lng": -92.6491,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
       "strain_ref_log": 4.25,
-      "est_mag_min": 5.6,
-      "est_mag_max": 6.5,
+      "est_mag_min": 5.7,
+      "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 7,
-        "events_24h": 4,
-        "hotspot_events_7d": 5,
-        "hotspot_events_24h": 3,
-        "max_mag_7d": 5.4,
-        "max_mag_24h": 5.3,
-        "hotspot_max_mag": 5.4,
+        "events_7d": 8,
+        "events_24h": 5,
+        "hotspot_events_7d": 6,
+        "hotspot_events_24h": 4,
+        "max_mag_7d": 5.5,
+        "max_mag_24h": 5.5,
+        "hotspot_max_mag": 5.5,
         "min_depth_km": 10,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
-        "benioff_strain_24h": 17435.4,
-        "benioff_strain_7d": 31027,
-        "strain_accel_ratio": 3.93,
-        "mean_cluster_spread_km": 78.5,
+        "benioff_strain_24h": 30770.6,
+        "benioff_strain_7d": 44362.2,
+        "strain_accel_ratio": 4.86,
+        "mean_cluster_spread_km": 86.6,
         "noaa_kp_index": 0.67,
         "components": {
           "strain": 1,
           "accel": 1,
-          "cluster": 0.673,
+          "cluster": 0.74,
           "kp": 0.089
         }
       },
@@ -471,7 +471,7 @@
       "est_mag_max": 6.8,
       "telemetry": {
         "events_7d": 252,
-        "events_24h": 9,
+        "events_24h": 8,
         "hotspot_events_7d": 104,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.7,
@@ -1184,7 +1184,7 @@
       "est_mag_max": 6.5,
       "est_magnitude": "M 5.6–6.5 (Target ≥ M5.0, 0–150km)",
       "initial_gamma": 0.86,
-      "current_gamma": 0.86,
+      "current_gamma": 0.87,
       "lead_window_hours": 72,
       "initial_telemetry": {
         "events_7d": 7,
@@ -1210,25 +1210,25 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 7,
-        "events_24h": 4,
-        "hotspot_events_7d": 5,
-        "hotspot_events_24h": 3,
-        "max_mag_7d": 5.4,
-        "max_mag_24h": 5.3,
-        "hotspot_max_mag": 5.4,
+        "events_7d": 8,
+        "events_24h": 5,
+        "hotspot_events_7d": 6,
+        "hotspot_events_24h": 4,
+        "max_mag_7d": 5.5,
+        "max_mag_24h": 5.5,
+        "hotspot_max_mag": 5.5,
         "min_depth_km": 10,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
-        "benioff_strain_24h": 17435.4,
-        "benioff_strain_7d": 31027,
-        "strain_accel_ratio": 3.93,
-        "mean_cluster_spread_km": 78.5,
+        "benioff_strain_24h": 30770.6,
+        "benioff_strain_7d": 44362.2,
+        "strain_accel_ratio": 4.86,
+        "mean_cluster_spread_km": 86.6,
         "noaa_kp_index": 0.67,
         "components": {
           "strain": 1,
           "accel": 1,
-          "cluster": 0.673,
+          "cluster": 0.74,
           "kp": 0.089
         }
       },
@@ -1615,7 +1615,7 @@
       },
       "latest_telemetry": {
         "events_7d": 252,
-        "events_24h": 9,
+        "events_24h": 8,
         "hotspot_events_7d": 104,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.7,
@@ -2302,6 +2302,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u78e",
+      "zone_id": "FZ-CO-ANDES",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "56 km S of Champerico, Guatemala",
+      "official_lat": 13.7809,
+      "official_lng": -91.9133,
+      "official_mag": 5.5,
+      "official_depth_km": 35,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797656206701,
+      "official_event_kst": "2026-12-19 13:56:46 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u78b",
       "zone_id": "FZ-CO-ANDES",
       "region_group": "GLOBAL",
@@ -2896,23 +2913,6 @@
       "official_event_kst": "2026-12-17 05:49:27 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u6k3",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "268 km SSW of Severo-Kuril’sk, Russia",
-      "official_lat": 48.4266,
-      "official_lng": 154.79,
-      "official_mag": 4.8,
-      "official_depth_km": 62.8,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1797442046219,
-      "official_event_kst": "2026-12-17 02:27:26 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -2937,6 +2937,28 @@
     "persistence_required_cycles": 2
   },
   "missed_events": [
+    {
+      "missed_id": "MISS-us7000u78e",
+      "status": "MISSED_NO_PRECURSOR",
+      "zone_id": "FZ-CO-ANDES",
+      "region_group": "GLOBAL",
+      "fault_zone": "Central America & Northern Andes Arc",
+      "fault_zone_jp": "中米・北部アンデス沈み込み弧",
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "official_event_id": "us7000u78e",
+      "official_source": "USGS / FDSN (M≥5.0, 0–150km)",
+      "official_place": "56 km S of Champerico, Guatemala",
+      "official_lat": 13.7809,
+      "official_lng": -91.9133,
+      "official_mag": 5.5,
+      "official_depth_km": 35,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797656206701,
+      "official_event_kst": "2026-12-19 13:56:46 KST",
+      "recorded_at_utc": "2026-12-19T05:35:17.409Z"
+    },
     {
       "missed_id": "MISS-us7000u78b",
       "status": "MISSED_NO_PRECURSOR",
@@ -3203,12 +3225,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 240,
-    "total_zone_cycles": 5276,
-    "alarmed_zone_cycles": 1005,
-    "tau_alarm_fraction": 0.1905,
-    "nu_miss_rate": 0.7333,
-    "binomial_p_value": 0.316454
+    "cycles_completed": 241,
+    "total_zone_cycles": 5300,
+    "alarmed_zone_cycles": 1010,
+    "tau_alarm_fraction": 0.1906,
+    "nu_miss_rate": 0.75,
+    "binomial_p_value": 0.364298
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -3220,7 +3242,7 @@
     },
     "recall_gate": {
       "target": "≥ 60% (Global M≥5.0 / JP M≥3.5 / KR M≥3.0)",
-      "current": 26.7,
+      "current": 25,
       "pass": false
     },
     "lead_time_gate": {
@@ -3230,9 +3252,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.1905,
-      "nu": 0.7333,
-      "p_value": 0.316454,
+      "tau": 0.1906,
+      "nu": 0.75,
+      "p_value": 0.364298,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
