@@ -9,29 +9,65 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: hskg-observatory-ledger
+  cancel-in-progress: false
+
 jobs:
   observatory-cycle:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout Public Ledger Repository
+      - name: Checkout Public Ledger Repository (Attempt 1)
+        id: checkout1
+        continue-on-error: true
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Backoff before Checkout Retry
+        if: steps.checkout1.outcome == 'failure'
+        run: sleep 10
+
+      - name: Checkout Public Ledger Repository (Retry after transient GitHub network blip)
+        if: steps.checkout1.outcome == 'failure'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:
           node-version: '22'
 
-      - name: Run Live USGS + NOAA Precursor Cycle & Auto-Notarize (DigiCert RFC 3161 + BTC OTS)
-        run: node scripts/run_observatory_cycle.mjs
+      - name: Run Live USGS + JMA + NOAA Precursor Cycle & Auto-Notarize (with retry)
+        run: |
+          for attempt in 1 2 3; do
+            echo "[Observatory] Cycle attempt $attempt/3..."
+            if node scripts/run_observatory_cycle.mjs; then
+              exit 0
+            fi
+            echo "[Observatory] Attempt $attempt failed; retrying in 12s..."
+            sleep 12
+          done
+          exit 1
 
-      - name: Commit & Push Immutable Ledger and Cryptographic Proofs
+      - name: Commit & Push Immutable Ledger and Cryptographic Proofs (with rebase retry)
         run: |
           git config user.name "hskg-observatory-bot"
           git config user.email "observatory@hskg.ai"
           git add ledger/ proofs/
           if git diff --staged --quiet; then
             echo "No ledger changes to commit."
-          else
-            git commit -m "chore(observatory): live 30m cycle & DigiCert RFC 3161 proofs ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
-            git push
+            exit 0
           fi
+          git commit -m "chore(observatory): live 30m cycle & DigiCert RFC 3161 proofs ($(date -u +%Y-%m-%dT%H:%M:%SZ))"
+          for attempt in 1 2 3; do
+            if git push; then
+              exit 0
+            fi
+            echo "[Observatory] Push attempt $attempt failed; rebasing and retrying in 8s..."
+            sleep 8
+            git pull --rebase --autostash origin main || true
+          done
+          exit 1
