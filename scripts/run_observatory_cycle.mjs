@@ -1,19 +1,20 @@
 #!/usr/bin/env node
 /**
  * HSKG 24/7 Autonomous Geophysical Precursor Observatory Worker
- * (V14.0 / PRD v2.4 — All-Japan 10 Precision Zones · JMA Cross-Validation · Tiered Magnitude Consistency)
+ * (V14.1 — 2-Stage Watch/Seal Timestamps · Non-Overlapping Sunda/Philippine Bounds · Japan Deep-Focus Exception)
  *
  * ZERO hardcoded static γ values! Computes real-time crustal/ionospheric coherence γ from:
  *   1) Live USGS 7-day M2.5+ seismicity (150 km local hotspot Benioff strain, 24h/7d acceleration, swarm clustering, focal depth)
  *   2) Live NOAA SWPC 1-minute planetary geomagnetic index (Kp)
  *   3) Live Japan Meteorological Agency (JMA) official Bosai earthquake feed cross-reference for JP-01..JP-10
  *
- * V14.0 Scientific Rigor, Regional Calibration & Non-Destructive Integrity Guarantees:
+ * V14.1 Scientific Rigor, Regional Calibration & Non-Destructive Integrity Guarantees:
  *   - 24 Monitored Tectonic Zones:
- *       * 10 All-Japan Precision Zones (JP-01..JP-10): Watch γ>=0.72, Auto-Notarize γ>=0.78 (2 cycles), Target M>=3.5, Shallow <=40km
+ *       * 10 All-Japan Precision Zones (JP-01..JP-10): Watch γ>=0.72, Auto-Notarize γ>=0.78 (2 cycles), Target M>=3.5 (0–150km; deep-focus exception M>=5.5), Shallow <=40km
  *         - Priority Zones: JP-04 (Kanto/Tokyo Metropolitan), JP-06 (Nankai East/Tokai), JP-07 (Nankai West/Tonankai-Nankai)
  *       * 1 Korean Peninsula Intraplate Zone (FZ-KR-PENINSULA): Target M>=3.0, crustal depth 0–50km, Shallow <=35km
- *       * 13 Global & Eurasian Subduction/Continental Belts: Critical (γ>=0.80) Target M>=5.0, Watch (γ 0.75–0.79) Target M>=4.0
+ *       * 13 Global & Eurasian Subduction/Continental Belts (non-overlapping FZ-PH-TRENCH / FZ-ID-SUNDA at 4.5°N): Critical (γ>=0.80) Target M>=5.0, Watch (γ 0.75–0.79) Target M>=4.0
+ *   - 2-Stage Precursor Tracking: Preserves initial WATCH crossing (`watch_crossed_at`) alongside CRITICAL auto-seal (`threshold_crossed_at`).
  *   - 100% Non-Destructive Preservation: Never deletes, resets, or mutates existing verified_hits, active_precursors, expired, missed, or hashes.
  *   - Full Academic KPIs: Global + Japan Sub-Ledger (Precision, Recall, Mean/Median Lead Time, Molchan p-value, Go/No-Go Gate).
  */
@@ -30,7 +31,7 @@ const LEDGER_DIR = path.join(ROOT_DIR, 'ledger');
 const PROOFS_DIR = path.join(ROOT_DIR, 'proofs');
 const LEDGER_PATH = path.join(LEDGER_DIR, 'observatory_ledger.json');
 
-// V14.0 Strict Scientific, Regional & Go/No-Go Thresholds
+// V14.1 Strict Scientific, Regional & Go/No-Go Thresholds
 const WATCH_THRESHOLD = 0.75;                 // Global Watch threshold
 const AUTO_ISSUE_THRESHOLD = 0.80;            // Global persistence-guarded zero-human auto-notarization threshold
 const JAPAN_WATCH_THRESHOLD = 0.72;           // Japan 10-zone high-resolution Watch threshold
@@ -41,8 +42,9 @@ const MATCH_WINDOW_HOURS = 72;
 const MATCH_WINDOW_MS = MATCH_WINDOW_HOURS * 3600 * 1000;
 const TARGET_MIN_MAG = 5.0;                   // Global CRITICAL (γ >= 0.80) target: M >= 5.0
 const WATCH_TARGET_MIN_MAG = 4.0;             // Global WATCH (γ 0.75–0.79) target: M >= 4.0 (aligns with Attu γ₀=0.77, M4.6)
-const TARGET_MAX_DEPTH_KM = 150;              // Global/Japan target depth (0–150 km)
+const TARGET_MAX_DEPTH_KM = 150;              // Global/Japan standard target depth (0–150 km)
 const JAPAN_TARGET_MIN_MAG = 3.5;             // Japan 10-zone target: M >= 3.5
+const JAPAN_DEEP_FOCUS_EXCEPTION_MIN_MAG = 5.5; // Japan deep-focus subduction exception (depth > 150 km allowed if M >= 5.5)
 const JAPAN_SHALLOW_DEPTH_KM = 40;            // Japan shallow high-damage crustal threshold (<= 40 km)
 const KOREA_TARGET_MIN_MAG = 3.0;             // Korea intraplate target: M >= 3.0
 const KOREA_TARGET_MAX_DEPTH_KM = 50;         // Korea intraplate crustal depth (0–50 km)
@@ -308,7 +310,7 @@ const TECTONIC_ZONES = [
         name: 'Indonesia - Sunda Arc & Banda Sea Subduction',
         name_jp: 'インドネシア - スンダ弧・バンダ海沈み込み帯',
         defaultLat: -6.10, defaultLng: 105.40,
-        box: { minLat: -11.5, maxLat: 6.0, minLng: 94.0, maxLng: 134.0 }
+        box: { minLat: -11.5, maxLat: 4.5, minLng: 94.0, maxLng: 134.0 }
     },
     {
         zone_id: 'FZ-NZ-KERMADEC',
@@ -861,8 +863,8 @@ function loadLedger(nowMs) {
         };
     }
 
-    // NON-DESTRUCTIVE UPGRADE to V14.0 — preserves 100% of existing notarized alerts, hits, expired, missed, and Molchan history
-    ledger.schema = 'HSKG_LIVE_OBSERVATORY_LEDGER_V14_0';
+    // NON-DESTRUCTIVE UPGRADE to V14.1 — preserves 100% of existing notarized alerts, hits, expired, missed, and Molchan history
+    ledger.schema = 'HSKG_LIVE_OBSERVATORY_LEDGER_V14_1';
     ledger.repository = 'https://github.com/jmhkorea/hskg-seismic-ledger';
     ledger.target_spec = {
         monitored_zones_count: TECTONIC_ZONES.length,
@@ -874,6 +876,7 @@ function loadLedger(nowMs) {
         global_max_depth_km: TARGET_MAX_DEPTH_KM,
         japan_min_mag: JAPAN_TARGET_MIN_MAG,
         japan_max_depth_km: TARGET_MAX_DEPTH_KM,
+        japan_deep_focus_exception_min_mag: JAPAN_DEEP_FOCUS_EXCEPTION_MIN_MAG,
         japan_watch_gamma: JAPAN_WATCH_THRESHOLD,
         japan_auto_issue_gamma: JAPAN_AUTO_ISSUE_THRESHOLD,
         japan_shallow_depth_km: JAPAN_SHALLOW_DEPTH_KM,
@@ -885,7 +888,7 @@ function loadLedger(nowMs) {
         auto_issue_gamma: AUTO_ISSUE_THRESHOLD,
         persistence_required_cycles: PERSISTENCE_REQUIRED_CYCLES
     };
-    ledger.methodology = 'Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). Zero-human auto-notarization after 2 consecutive cycles (Global γ>=0.80, Japan γ>=0.78). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (shallow <=40km) / Korea M>=3.0 (0-50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.';
+    ledger.methodology = 'V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.';
 
     if (!Array.isArray(ledger.active_precursors)) ledger.active_precursors = [];
     if (!Array.isArray(ledger.verified_hits)) ledger.verified_hits = [];
@@ -918,7 +921,7 @@ function loadLedger(nowMs) {
 
 async function runCycle() {
     const nowMs = Date.now();
-    console.log(`[HSKG Observatory V14.0] Starting live cycle (${TECTONIC_ZONES.length} zones: 10 JP + 1 KR + 13 Global) at ${formatKST(nowMs)}...`);
+    console.log(`[HSKG Observatory V14.1] Starting live cycle (${TECTONIC_ZONES.length} zones: 10 JP + 1 KR + 13 Global) at ${formatKST(nowMs)}...`);
 
     const [usgsRes, noaaRes, jmaCatalog] = await Promise.all([
         fetch('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_week.geojson'),
@@ -953,18 +956,33 @@ async function runCycle() {
     const ledger = loadLedger(nowMs);
     const prevZoneMap = new Map((ledger.fault_zone_status || []).map(z => [z.zone_id, z]));
 
-    // 1. Evaluate all 24 tectonic zones from 100% REAL LIVE DATA
+    // 1. Evaluate all 24 tectonic zones from 100% REAL LIVE DATA (V14.1 2-Stage WATCH + CRITICAL Timestamps)
     const evaluatedZones = TECTONIC_ZONES.map(z => {
         const res = evaluateZoneLiveCoherence(z, weekEvents, kpValue, nowMs);
         const prev = prevZoneMap.get(z.zone_id);
+
+        // Stage 1: WATCH onset timestamp (with 0.05 hysteresis floor before reset)
+        let watchCrossedAt = prev ? (prev.watch_crossed_at ?? prev.threshold_crossed_at ?? null) : null;
+        const watchResetFloor = Number((res.watch_threshold - 0.05).toFixed(2));
+        if (res.gamma >= res.watch_threshold && watchCrossedAt === null) {
+            watchCrossedAt = nowMs;
+        } else if (res.gamma < watchResetFloor) {
+            watchCrossedAt = null;
+        }
+
+        // Stage 2: CRITICAL / AUTO-SEAL crossing timestamp
         let thresholdCrossedAt = prev ? prev.threshold_crossed_at : null;
         if (res.gamma >= res.auto_issue_threshold && thresholdCrossedAt === null) {
             thresholdCrossedAt = nowMs;
         } else if (res.gamma < res.watch_threshold) {
             thresholdCrossedAt = null;
         }
+
         return {
             ...res,
+            watch_crossed_at: watchCrossedAt,
+            watch_since_label: watchCrossedAt ? `WATCH Since ${formatKST(watchCrossedAt, false)}` : null,
+            watch_since_full_kst: watchCrossedAt ? formatKST(watchCrossedAt, true) : null,
             threshold_crossed_at: thresholdCrossedAt,
             since_label: thresholdCrossedAt ? `Since ${formatKST(thresholdCrossedAt, false)}` : null,
             since_full_kst: thresholdCrossedAt ? formatKST(thresholdCrossedAt, true) : null
@@ -981,7 +999,7 @@ async function runCycle() {
     };
     ledger.usgs_7d_event_count = weekEvents.length;
 
-    // 2. CROSS-VALIDATE existing active precursors against real TARGET earthquakes (Consistent Tiered Criteria)
+    // 2. CROSS-VALIDATE existing active precursors against real TARGET earthquakes (V14.1 Consistent Tiered Criteria + JP Deep-Focus Exception)
     const chronologicalEvents = [...weekEvents].sort((a, b) => a.time - b.time);
 
     const matchedEventIds = new Set(ledger.verified_hits.map(h => h.official_event_id));
@@ -999,7 +1017,9 @@ async function runCycle() {
 
         for (const evt of chronologicalEvents) {
             if (matchedEventIds.has(evt.id)) continue;
-            if (evt.mag < reqMinMag || evt.depth_km < 0 || evt.depth_km > reqMaxDepth) continue;
+            const jpDeepFocusAllowed = isJapan && evt.depth_km > reqMaxDepth && evt.mag >= JAPAN_DEEP_FOCUS_EXCEPTION_MIN_MAG;
+            if (evt.mag < reqMinMag || evt.depth_km < 0) continue;
+            if (evt.depth_km > reqMaxDepth && !jpDeepFocusAllowed) continue;
             if (evt.time <= strictCausalFloor) continue; // STRICT causality: strictly AFTER DigiCert TSA!
             if (evt.time - tHskg > MATCH_WINDOW_MS) continue;
             const d = haversineKm(precursor.predicted_lat, precursor.predicted_lng, evt.lat, evt.lng);
@@ -1013,8 +1033,11 @@ async function runCycle() {
             const deltaMs = tHskg - bestEvent.time;
             const jmaMeta = isJapan ? matchJmaRecord(bestEvent, jmaCatalog.events) : null;
             const shallowCutoff = isJapan ? JAPAN_SHALLOW_DEPTH_KM : SHALLOW_DEPTH_KM;
+            const isDeepFocusException = Boolean(isJapan && bestEvent.depth_km > reqMaxDepth && bestEvent.mag >= JAPAN_DEEP_FOCUS_EXCEPTION_MIN_MAG);
             const sourceLabel = isJapan
-                ? `USGS / JMA / FDSN (JP M≥${reqMinMag.toFixed(1)}, 0–${reqMaxDepth}km)`
+                ? (isDeepFocusException
+                    ? `USGS / JMA / FDSN (JP Deep-Focus M≥${JAPAN_DEEP_FOCUS_EXCEPTION_MIN_MAG.toFixed(1)}, ${bestEvent.depth_km}km)`
+                    : `USGS / JMA / FDSN (JP M≥${reqMinMag.toFixed(1)}, 0–${reqMaxDepth}km)`)
                 : `USGS / FDSN (${tier} M≥${reqMinMag.toFixed(1)}, 0–${reqMaxDepth}km)`;
 
             const hit = {
@@ -1034,6 +1057,7 @@ async function runCycle() {
                 predicted_lng: precursor.predicted_lng,
                 target_min_mag: reqMinMag,
                 target_max_depth_km: reqMaxDepth,
+                deep_focus_exception: isDeepFocusException,
                 est_magnitude: precursor.est_magnitude,
                 initial_gamma: precursor.initial_gamma,
                 hskg_proof_hash: precursor.hskg_proof_hash,
@@ -1090,14 +1114,16 @@ async function runCycle() {
         const zone = findContainingZone(evt.lat, evt.lng);
         if (!zone) continue;
 
+        const isJapan = zone.region_group === 'JAPAN';
         const zoneMinMag = zone.targetMinMag ?? TARGET_MIN_MAG;
         const zoneMaxDepth = zone.targetMaxDepthKm ?? TARGET_MAX_DEPTH_KM;
-        if (evt.mag < zoneMinMag || evt.depth_km < 0 || evt.depth_km > zoneMaxDepth) continue;
+        const jpDeepFocusTarget = isJapan && evt.depth_km > zoneMaxDepth && evt.mag >= JAPAN_DEEP_FOCUS_EXCEPTION_MIN_MAG;
+        if (evt.mag < zoneMinMag || evt.depth_km < 0) continue;
+        if (evt.depth_km > zoneMaxDepth && !jpDeepFocusTarget) continue;
 
         const zoneStartMs = Number(ledger.zone_monitoring_started_at[zone.zone_id] || nowMs);
         if (evt.time <= zoneStartMs) continue; // Only score events occurring AFTER monitoring of this zone started
 
-        const isJapan = zone.region_group === 'JAPAN';
         const shallowCutoff = zone.shallowDepthKm ?? SHALLOW_DEPTH_KM;
         const jmaMeta = isJapan ? matchJmaRecord(evt, jmaCatalog.events) : null;
 
@@ -1110,9 +1136,12 @@ async function runCycle() {
             fault_zone_jp: zone.name_jp || zone.name,
             target_min_mag: zoneMinMag,
             target_max_depth_km: zoneMaxDepth,
+            deep_focus_exception: Boolean(jpDeepFocusTarget),
             official_event_id: evt.id,
             official_source: isJapan
-                ? `USGS / JMA / FDSN (JP M≥${zoneMinMag.toFixed(1)}, 0–${zoneMaxDepth}km)`
+                ? (jpDeepFocusTarget
+                    ? `USGS / JMA / FDSN (JP Deep-Focus M≥${JAPAN_DEEP_FOCUS_EXCEPTION_MIN_MAG.toFixed(1)}, ${evt.depth_km}km)`
+                    : `USGS / JMA / FDSN (JP M≥${zoneMinMag.toFixed(1)}, 0–${zoneMaxDepth}km)`)
                 : `USGS / FDSN (M≥${zoneMinMag.toFixed(1)}, 0–${zoneMaxDepth}km)`,
             official_place: evt.place,
             official_lat: evt.lat,
@@ -1159,6 +1188,8 @@ async function runCycle() {
                     trigger_mode: 'AUTO_PERSISTENCE_GUARDED',
                     trigger_tier: 'CRITICAL',
                     sustained_cycles: sustainedCycles,
+                    watch_started_at: z.watch_crossed_at || null,
+                    watch_started_kst: z.watch_since_full_kst || null,
                     precursor_detected_at: nowMs,
                     precursor_detected_kst: formatKST(nowMs),
                     predicted_lat: z.centroid_lat,
@@ -1380,8 +1411,8 @@ async function runCycle() {
     fs.mkdirSync(LEDGER_DIR, { recursive: true });
     fs.writeFileSync(LEDGER_PATH, JSON.stringify(ledger, null, 2) + '\n', 'utf8');
 
-    console.log('\n=== V14.0 OBSERVATORY CYCLE COMPLETE ===');
-    console.log(`Target Spec: ${TECTONIC_ZONES.length} Zones | Global Critical M>=5.0 / Watch M>=4.0 | 🇯🇵 JP 10-Zones M>=3.5 (≤40km) | 🇰🇷 KR M>=3.0 (0-50km)`);
+    console.log('\n=== V14.1 OBSERVATORY CYCLE COMPLETE ===');
+    console.log(`Target Spec: ${TECTONIC_ZONES.length} Zones | Global Critical M>=5.0 / Watch M>=4.0 | 🇯🇵 JP 10-Zones M>=3.5 (≤40km, Deep-Focus M>=5.5) | 🇰🇷 KR M>=3.0 (0-50km)`);
     console.log(`JMA Feed: ${ledger.live_jma_feed.status} (${ledger.live_jma_feed.count} events)`);
     console.log(`Scorecard: Active=${ledger.scorecard.active_count} | Pending=${ledger.scorecard.pending_persistence_count} | Hits=${hitsCount} | Expired=${expCount} | Missed=${missedCount}`);
     console.log(`Japan Track Record: Active=${jpActive.length} | Hits=${jpHits.length} | Expired=${jpExpired.length} | Missed=${jpMissed.length} | Peak=${jpMaxGammaZone ? `${jpMaxGammaZone.zone_id} γ=${jpMaxGammaZone.gamma}` : '—'}`);
