@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-21T05:11:30.149Z",
-  "last_cycle_kst": "2026-12-21 14:11:30 KST",
+  "last_cycle_utc": "2026-12-21T05:36:02.992Z",
+  "last_cycle_kst": "2026-12-21 14:36:02 KST",
   "live_noaa_kp": {
     "kp": 1.33,
-    "time_tag_utc": "2026-12-21T05:08:00"
+    "time_tag_utc": "2026-12-21T05:33:00"
   },
-  "usgs_7d_event_count": 385,
+  "usgs_7d_event_count": 386,
   "scorecard": {
     "total_issued": 15,
     "active_count": 6,
@@ -97,8 +97,8 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 7,
-        "events_24h": 1,
+        "events_7d": 8,
+        "events_24h": 2,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 1,
         "max_mag_7d": 4.9,
@@ -2583,6 +2583,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u7j0",
+      "zone_id": "FZ-PG-MELANESIA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "85 km SSW of Finschhafen, Papua New Guinea",
+      "official_lat": -7.2934,
+      "official_lng": 147.6117,
+      "official_mag": 4.5,
+      "official_depth_km": 46.9,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1797826260728,
+      "official_event_kst": "2026-12-21 13:11:00 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u7ir",
       "zone_id": "FZ-NZ-KERMADEC",
       "region_group": "GLOBAL",
@@ -3159,23 +3176,6 @@
       "official_event_kst": "2026-12-19 08:00:13 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u76t",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "100 km W of El Aguilar, Argentina",
-      "official_lat": -23.1934,
-      "official_lng": -66.6654,
-      "official_mag": 5.1,
-      "official_depth_km": 202.8,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1797633497823,
-      "official_event_kst": "2026-12-19 07:38:17 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -3612,12 +3612,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 338,
-    "total_zone_cycles": 7628,
-    "alarmed_zone_cycles": 1578,
-    "tau_alarm_fraction": 0.2069,
+    "cycles_completed": 339,
+    "total_zone_cycles": 7652,
+    "alarmed_zone_cycles": 1584,
+    "tau_alarm_fraction": 0.207,
     "nu_miss_rate": 0.8095,
-    "binomial_p_value": 0.658726
+    "binomial_p_value": 0.659138
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -3639,9 +3639,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2069,
+      "tau": 0.207,
       "nu": 0.8095,
-      "p_value": 0.658726,
+      "p_value": 0.659138,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
