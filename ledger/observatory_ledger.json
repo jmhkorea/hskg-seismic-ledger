@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-21T17:08:57.174Z",
-  "last_cycle_kst": "2026-12-22 02:08:57 KST",
+  "last_cycle_utc": "2026-12-21T17:36:29.370Z",
+  "last_cycle_kst": "2026-12-22 02:36:29 KST",
   "live_noaa_kp": {
     "kp": 0.67,
-    "time_tag_utc": "2026-12-21T17:05:00"
+    "time_tag_utc": "2026-12-21T17:32:00"
   },
-  "usgs_7d_event_count": 379,
+  "usgs_7d_event_count": 386,
   "scorecard": {
     "total_issued": 15,
     "active_count": 6,
@@ -377,6 +377,56 @@
       "since_full_kst": null
     },
     {
+      "zone_id": "FZ-US-ALASKA",
+      "region_group": "GLOBAL",
+      "name": "Alaska - Aleutian Subduction Trench",
+      "name_ko": "Alaska - Aleutian Subduction Trench",
+      "name_jp": "アラスカ・アリューシャン海溝",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "Rat Islands, Aleutian Islands, Alaska",
+      "gamma": 0.62,
+      "centroid_lat": 51.929,
+      "centroid_lng": 177.8592,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5.9,
+      "est_mag_max": 6.8,
+      "telemetry": {
+        "events_7d": 182,
+        "events_24h": 16,
+        "hotspot_events_7d": 48,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 5.7,
+        "max_mag_24h": 4.3,
+        "hotspot_max_mag": 5.7,
+        "min_depth_km": 0.9,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 595.7,
+        "benioff_strain_7d": 40241.5,
+        "strain_accel_ratio": 0.1,
+        "mean_cluster_spread_km": 92.6,
+        "noaa_kp_index": 0.67,
+        "components": {
+          "strain": 1,
+          "accel": 0.138,
+          "cluster": 0.722,
+          "kp": 0.089
+        }
+      },
+      "watch_crossed_at": null,
+      "watch_since_label": null,
+      "watch_since_full_kst": null,
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
       "zone_id": "FZ-CO-ANDES",
       "region_group": "GLOBAL",
       "name": "Central America & Northern Andes Arc",
@@ -416,56 +466,6 @@
           "strain": 1,
           "accel": 0,
           "cluster": 0.733,
-          "kp": 0.089
-        }
-      },
-      "watch_crossed_at": null,
-      "watch_since_label": null,
-      "watch_since_full_kst": null,
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "FZ-US-ALASKA",
-      "region_group": "GLOBAL",
-      "name": "Alaska - Aleutian Subduction Trench",
-      "name_ko": "Alaska - Aleutian Subduction Trench",
-      "name_jp": "アラスカ・アリューシャン海溝",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "Rat Islands, Aleutian Islands, Alaska",
-      "gamma": 0.59,
-      "centroid_lat": 51.9438,
-      "centroid_lng": 177.8131,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5.9,
-      "est_mag_max": 6.8,
-      "telemetry": {
-        "events_7d": 176,
-        "events_24h": 15,
-        "hotspot_events_7d": 47,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 5.7,
-        "max_mag_24h": 4.3,
-        "hotspot_max_mag": 5.7,
-        "min_depth_km": 0.9,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 39502.4,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 89.6,
-        "noaa_kp_index": 0.67,
-        "components": {
-          "strain": 1,
-          "accel": 0,
-          "cluster": 0.731,
           "kp": 0.089
         }
       },
@@ -2583,6 +2583,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u7n8",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "28 km W of Liuli, Tanzania",
+      "official_lat": -11.1023,
+      "official_lng": 34.3729,
+      "official_mag": 4.9,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797871985186,
+      "official_event_kst": "2026-12-22 01:53:05 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u7lr",
       "zone_id": "JP-02",
       "region_group": "JAPAN",
@@ -3177,23 +3194,6 @@
       "official_event_kst": "2026-12-19 14:42:53 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u78e",
-      "zone_id": "FZ-CO-ANDES",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "56 km S of Champerico, Guatemala",
-      "official_lat": 13.7809,
-      "official_lng": -91.9133,
-      "official_mag": 5.5,
-      "official_depth_km": 35,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797656206701,
-      "official_event_kst": "2026-12-19 13:56:46 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -3717,12 +3717,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 362,
-    "total_zone_cycles": 8204,
-    "alarmed_zone_cycles": 1722,
-    "tau_alarm_fraction": 0.2099,
+    "cycles_completed": 363,
+    "total_zone_cycles": 8228,
+    "alarmed_zone_cycles": 1728,
+    "tau_alarm_fraction": 0.21,
     "nu_miss_rate": 0.8333,
-    "binomial_p_value": 0.773028
+    "binomial_p_value": 0.773381
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -3744,9 +3744,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2099,
+      "tau": 0.21,
       "nu": 0.8333,
-      "p_value": 0.773028,
+      "p_value": 0.773381,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
