@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-22T09:11:19.888Z",
-  "last_cycle_kst": "2026-12-22 18:11:19 KST",
+  "last_cycle_utc": "2026-12-22T09:35:24.103Z",
+  "last_cycle_kst": "2026-12-22 18:35:24 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-22T09:07:00"
+    "time_tag_utc": "2026-12-22T09:32:00"
   },
-  "usgs_7d_event_count": 378,
+  "usgs_7d_event_count": 376,
   "scorecard": {
     "total_issued": 18,
     "active_count": 5,
@@ -47,7 +47,7 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 179,
+        "events_7d": 177,
         "events_24h": 12,
         "hotspot_events_7d": 24,
         "hotspot_events_24h": 4,
@@ -598,11 +598,11 @@
       "est_mag_max": 5.9,
       "telemetry": {
         "events_7d": 18,
-        "events_24h": 1,
+        "events_24h": 0,
         "hotspot_events_7d": 5,
         "hotspot_events_24h": 0,
         "max_mag_7d": 3.9,
-        "max_mag_24h": 2.5,
+        "max_mag_24h": 0,
         "hotspot_max_mag": 3.9,
         "min_depth_km": 3.6,
         "is_shallow_crustal": true,
@@ -1284,7 +1284,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 179,
+        "events_7d": 177,
         "events_24h": 12,
         "hotspot_events_7d": 24,
         "hotspot_events_24h": 4,
@@ -4102,9 +4102,9 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 394,
-    "total_zone_cycles": 8972,
-    "alarmed_zone_cycles": 1888,
+    "cycles_completed": 395,
+    "total_zone_cycles": 8996,
+    "alarmed_zone_cycles": 1893,
     "tau_alarm_fraction": 0.2104,
     "nu_miss_rate": 0.8462,
     "binomial_p_value": 0.827521
@@ -4167,7 +4167,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-22T03:56:00+09:00",
+    "latest_origin_at": "2026-12-22T18:11:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
