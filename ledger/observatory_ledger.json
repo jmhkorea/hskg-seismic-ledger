@@ -3,24 +3,24 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-22T04:35:38.312Z",
-  "last_cycle_kst": "2026-12-22 13:35:38 KST",
+  "last_cycle_utc": "2026-12-22T05:10:14.701Z",
+  "last_cycle_kst": "2026-12-22 14:10:14 KST",
   "live_noaa_kp": {
     "kp": 1.33,
-    "time_tag_utc": "2026-12-22T04:32:00"
+    "time_tag_utc": "2026-12-22T05:06:00"
   },
-  "usgs_7d_event_count": 390,
+  "usgs_7d_event_count": 389,
   "scorecard": {
     "total_issued": 16,
-    "active_count": 4,
+    "active_count": 3,
     "pending_persistence_count": 0,
     "verified_hits_count": 4,
-    "expired_count": 8,
+    "expired_count": 9,
     "missed_count": 22,
-    "resolved_forecasts_count": 12,
+    "resolved_forecasts_count": 13,
     "total_in_zone_targets_count": 26,
-    "precision_pct": 33.3,
-    "resolved_hit_rate_pct": 33.3,
+    "precision_pct": 30.8,
+    "resolved_hit_rate_pct": 30.8,
     "recall_pct": 15.4,
     "avg_lead_time_hours": 34.33,
     "median_lead_time_hours": 34.15
@@ -147,7 +147,7 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 5,
+        "events_7d": 4,
         "events_24h": 1,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 1,
@@ -398,7 +398,7 @@
       "est_mag_max": 6.8,
       "telemetry": {
         "events_7d": 186,
-        "events_24h": 17,
+        "events_24h": 14,
         "hotspot_events_7d": 40,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.7,
@@ -1536,107 +1536,6 @@
           "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-NZ-KERMADEC-1797712489873.ots"
         }
       }
-    },
-    {
-      "alert_id": "HSKG-OBS-FZ-CO-ANDES-1797656949907",
-      "zone_id": "FZ-CO-ANDES",
-      "region_group": "GLOBAL",
-      "priority_zone": false,
-      "fault_zone": "Central America & Northern Andes Arc",
-      "fault_zone_jp": "中米・北部アンデス沈み込み弧",
-      "target_label": "Hotspot near 57 km WSW of Puerto Madero, Mexico (5 eq/7d · 3 eq/24h · Max M5.4 · SHALLOW 10km)",
-      "status": "PRECURSOR_ISSUED",
-      "stream": "ACTIVE_PRECURSOR_STREAM",
-      "scenario_tag": "LIVE",
-      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
-      "trigger_tier": "CRITICAL",
-      "sustained_cycles": 2,
-      "precursor_detected_at": 1797656949907,
-      "precursor_detected_kst": "2026-12-19 14:09:09 KST",
-      "predicted_lat": 14.4112,
-      "predicted_lng": -92.9654,
-      "predicted_radius_km": 150,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "is_shallow_crustal": true,
-      "min_depth_km": 10,
-      "est_mag_min": 5.6,
-      "est_mag_max": 6.5,
-      "est_magnitude": "M 5.6–6.5 (Target ≥ M5.0, 0–150km)",
-      "initial_gamma": 0.86,
-      "current_gamma": 0.6,
-      "lead_window_hours": 72,
-      "initial_telemetry": {
-        "events_7d": 7,
-        "events_24h": 4,
-        "hotspot_events_7d": 5,
-        "hotspot_events_24h": 3,
-        "max_mag_7d": 5.4,
-        "max_mag_24h": 5.3,
-        "hotspot_max_mag": 5.4,
-        "min_depth_km": 10,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 17435.4,
-        "benioff_strain_7d": 31027,
-        "strain_accel_ratio": 3.93,
-        "mean_cluster_spread_km": 78.5,
-        "noaa_kp_index": 0.67,
-        "components": {
-          "strain": 1,
-          "accel": 1,
-          "cluster": 0.673,
-          "kp": 0.089
-        }
-      },
-      "latest_telemetry": {
-        "events_7d": 10,
-        "events_24h": 1,
-        "hotspot_events_7d": 7,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 5.5,
-        "max_mag_24h": 4.4,
-        "hotspot_max_mag": 5.5,
-        "min_depth_km": 10,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 46357.4,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 89.1,
-        "noaa_kp_index": 1.33,
-        "components": {
-          "strain": 1,
-          "accel": 0,
-          "cluster": 0.733,
-          "kp": 0.177
-        }
-      },
-      "hskg_proof_hash": "6787f965b352b4654469fc1c041d5a0edfe5b7f36a9639c90e7af4907b2a93f2",
-      "proof_hash_short": "0x6787f965…2a93f2",
-      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-FZ-CO-ANDES-1797656949907|Central America & Northern Andes Arc|1797656949907|14.4112,-92.9654|R<=150km|target>=M5.0|depth=0-150km|est=M5.6-6.5|gamma=0.8600",
-      "notarization": {
-        "sha256_hex": "6787f965b352b4654469fc1c041d5a0edfe5b7f36a9639c90e7af4907b2a93f2",
-        "notarized_at_utc": "2026-12-19T05:09:11.686Z",
-        "digicert_rfc3161": {
-          "status": "GRANTED",
-          "tsa_provider": "DigiCert RFC 3161 TSA",
-          "tsa_utc_iso": "2026-12-19T05:09:10Z",
-          "tsa_utc_ms": 1797656950000,
-          "tsa_kst": "2026-12-19 14:09:10 KST",
-          "tsr_bytes": 5996,
-          "tsr_sha256": "65a0b338e0dc755172a650faacfab0f774a44a3361b14566dde2f27a7a8589aa",
-          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-CO-ANDES-1797656949907.tsr"
-        },
-        "opentimestamps_btc": {
-          "status": "ANCHORED_BTC_CALENDAR",
-          "calendar": "https://a.pool.opentimestamps.org",
-          "ots_bytes": 207,
-          "ots_sha256": "197407e4e7ea1bf62a80212a90939e609b3f7ecffc45492784ec079983404866",
-          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-CO-ANDES-1797656949907.ots"
-        }
-      }
     }
   ],
   "verified_hits": [
@@ -1882,6 +1781,110 @@
     }
   ],
   "expired_forecasts": [
+    {
+      "alert_id": "HSKG-OBS-FZ-CO-ANDES-1797656949907",
+      "zone_id": "FZ-CO-ANDES",
+      "region_group": "GLOBAL",
+      "priority_zone": false,
+      "fault_zone": "Central America & Northern Andes Arc",
+      "fault_zone_jp": "中米・北部アンデス沈み込み弧",
+      "target_label": "Hotspot near 57 km WSW of Puerto Madero, Mexico (5 eq/7d · 3 eq/24h · Max M5.4 · SHALLOW 10km)",
+      "status": "EXPIRED_72H",
+      "stream": "ACTIVE_PRECURSOR_STREAM",
+      "scenario_tag": "LIVE",
+      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
+      "trigger_tier": "CRITICAL",
+      "sustained_cycles": 2,
+      "precursor_detected_at": 1797656949907,
+      "precursor_detected_kst": "2026-12-19 14:09:09 KST",
+      "predicted_lat": 14.4112,
+      "predicted_lng": -92.9654,
+      "predicted_radius_km": 150,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "is_shallow_crustal": true,
+      "min_depth_km": 10,
+      "est_mag_min": 5.6,
+      "est_mag_max": 6.5,
+      "est_magnitude": "M 5.6–6.5 (Target ≥ M5.0, 0–150km)",
+      "initial_gamma": 0.86,
+      "current_gamma": 0.6,
+      "lead_window_hours": 72,
+      "initial_telemetry": {
+        "events_7d": 7,
+        "events_24h": 4,
+        "hotspot_events_7d": 5,
+        "hotspot_events_24h": 3,
+        "max_mag_7d": 5.4,
+        "max_mag_24h": 5.3,
+        "hotspot_max_mag": 5.4,
+        "min_depth_km": 10,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 17435.4,
+        "benioff_strain_7d": 31027,
+        "strain_accel_ratio": 3.93,
+        "mean_cluster_spread_km": 78.5,
+        "noaa_kp_index": 0.67,
+        "components": {
+          "strain": 1,
+          "accel": 1,
+          "cluster": 0.673,
+          "kp": 0.089
+        }
+      },
+      "latest_telemetry": {
+        "events_7d": 10,
+        "events_24h": 1,
+        "hotspot_events_7d": 7,
+        "hotspot_events_24h": 0,
+        "max_mag_7d": 5.5,
+        "max_mag_24h": 4.4,
+        "hotspot_max_mag": 5.5,
+        "min_depth_km": 10,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 46357.4,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": 89.1,
+        "noaa_kp_index": 1.33,
+        "components": {
+          "strain": 1,
+          "accel": 0,
+          "cluster": 0.733,
+          "kp": 0.177
+        }
+      },
+      "hskg_proof_hash": "6787f965b352b4654469fc1c041d5a0edfe5b7f36a9639c90e7af4907b2a93f2",
+      "proof_hash_short": "0x6787f965…2a93f2",
+      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-FZ-CO-ANDES-1797656949907|Central America & Northern Andes Arc|1797656949907|14.4112,-92.9654|R<=150km|target>=M5.0|depth=0-150km|est=M5.6-6.5|gamma=0.8600",
+      "notarization": {
+        "sha256_hex": "6787f965b352b4654469fc1c041d5a0edfe5b7f36a9639c90e7af4907b2a93f2",
+        "notarized_at_utc": "2026-12-19T05:09:11.686Z",
+        "digicert_rfc3161": {
+          "status": "GRANTED",
+          "tsa_provider": "DigiCert RFC 3161 TSA",
+          "tsa_utc_iso": "2026-12-19T05:09:10Z",
+          "tsa_utc_ms": 1797656950000,
+          "tsa_kst": "2026-12-19 14:09:10 KST",
+          "tsr_bytes": 5996,
+          "tsr_sha256": "65a0b338e0dc755172a650faacfab0f774a44a3361b14566dde2f27a7a8589aa",
+          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-CO-ANDES-1797656949907.tsr"
+        },
+        "opentimestamps_btc": {
+          "status": "ANCHORED_BTC_CALENDAR",
+          "calendar": "https://a.pool.opentimestamps.org",
+          "ots_bytes": 207,
+          "ots_sha256": "197407e4e7ea1bf62a80212a90939e609b3f7ecffc45492784ec079983404866",
+          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-CO-ANDES-1797656949907.ots"
+        }
+      },
+      "expired_reason": "No real USGS/JMA M>=5.0 (depth 0-150km) within 150km over 72h",
+      "expired_at_utc": "2026-12-22T05:10:14.701Z",
+      "expired_at_kst": "2026-12-22 14:10:14 KST"
+    },
     {
       "alert_id": "HSKG-OBS-FZ-US-SAF-1797654931742",
       "zone_id": "FZ-US-SAF",
@@ -3893,19 +3896,19 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 385,
-    "total_zone_cycles": 8756,
-    "alarmed_zone_cycles": 1853,
-    "tau_alarm_fraction": 0.2116,
+    "cycles_completed": 386,
+    "total_zone_cycles": 8780,
+    "alarmed_zone_cycles": 1856,
+    "tau_alarm_fraction": 0.2114,
     "nu_miss_rate": 0.8462,
-    "binomial_p_value": 0.831189
+    "binomial_p_value": 0.830582
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
-    "resolved_samples": 12,
+    "resolved_samples": 13,
     "precision_gate": {
       "target": "≥ 70% (N ≥ 30)",
-      "current": 33.3,
+      "current": 30.8,
       "pass": false
     },
     "recall_gate": {
@@ -3920,9 +3923,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2116,
+      "tau": 0.2114,
       "nu": 0.8462,
-      "p_value": 0.831189,
+      "p_value": 0.830582,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
