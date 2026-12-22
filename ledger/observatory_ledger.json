@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-22T17:35:47.599Z",
-  "last_cycle_kst": "2026-12-23 02:35:47 KST",
+  "last_cycle_utc": "2026-12-22T18:11:20.399Z",
+  "last_cycle_kst": "2026-12-23 03:11:20 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-22T17:31:00"
+    "time_tag_utc": "2026-12-22T18:07:00"
   },
-  "usgs_7d_event_count": 368,
+  "usgs_7d_event_count": 364,
   "scorecard": {
     "total_issued": 18,
     "active_count": 5,
@@ -47,8 +47,8 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 169,
-        "events_24h": 12,
+        "events_7d": 168,
+        "events_24h": 11,
         "hotspot_events_7d": 21,
         "hotspot_events_24h": 4,
         "max_mag_7d": 5.7,
@@ -75,56 +75,6 @@
       "threshold_crossed_at": 1797927195518,
       "since_label": "Since 17:13 KST",
       "since_full_kst": "2026-12-22 17:13:15 KST"
-    },
-    {
-      "zone_id": "JP-05",
-      "region_group": "JAPAN",
-      "name": "JP-05: Izu-Bonin & Ogasawara Arc",
-      "name_ko": "JP-05: 이즈·오가사와라 해구",
-      "name_jp": "JP-05: 伊豆・小笠原海溝",
-      "priority_zone": false,
-      "watch_threshold": 0.72,
-      "auto_issue_threshold": 0.78,
-      "shallow_threshold_km": 40,
-      "hotspot_label": "Izu Islands, Japan region",
-      "gamma": 0.8,
-      "centroid_lat": 28.9224,
-      "centroid_lng": 141.8968,
-      "target_min_mag": 3.5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 3.9,
-      "est_mag_min": 5.3,
-      "est_mag_max": 6.5,
-      "telemetry": {
-        "events_7d": 4,
-        "events_24h": 1,
-        "hotspot_events_7d": 2,
-        "hotspot_events_24h": 1,
-        "max_mag_7d": 5.7,
-        "max_mag_24h": 5.1,
-        "hotspot_max_mag": 5.1,
-        "min_depth_km": 10,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 40,
-        "benioff_strain_24h": 6683.4,
-        "benioff_strain_7d": 10664.5,
-        "strain_accel_ratio": 4.39,
-        "mean_cluster_spread_km": 63.5,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 1,
-          "accel": 1,
-          "cluster": 0.443,
-          "kp": 0
-        }
-      },
-      "watch_crossed_at": 1797881746517,
-      "watch_since_label": "WATCH Since 04:35 KST",
-      "watch_since_full_kst": "2026-12-22 04:35:46 KST",
-      "threshold_crossed_at": 1797881746517,
-      "since_label": "Since 04:35 KST",
-      "since_full_kst": "2026-12-22 04:35:46 KST"
     },
     {
       "zone_id": "FZ-CL-ATACAMA",
@@ -466,6 +416,56 @@
           "strain": 1,
           "accel": 0,
           "cluster": 0.624,
+          "kp": 0
+        }
+      },
+      "watch_crossed_at": null,
+      "watch_since_label": null,
+      "watch_since_full_kst": null,
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "JP-05",
+      "region_group": "JAPAN",
+      "name": "JP-05: Izu-Bonin & Ogasawara Arc",
+      "name_ko": "JP-05: 이즈·오가사와라 해구",
+      "name_jp": "JP-05: 伊豆・小笠原海溝",
+      "priority_zone": false,
+      "watch_threshold": 0.72,
+      "auto_issue_threshold": 0.78,
+      "shallow_threshold_km": 40,
+      "hotspot_label": "Bonin Islands, Japan region",
+      "gamma": 0.53,
+      "centroid_lat": 27.4772,
+      "centroid_lng": 138.9987,
+      "target_min_mag": 3.5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 3.9,
+      "est_mag_min": 5.9,
+      "est_mag_max": 7.1,
+      "telemetry": {
+        "events_7d": 3,
+        "events_24h": 1,
+        "hotspot_events_7d": 2,
+        "hotspot_events_24h": 0,
+        "max_mag_7d": 5.7,
+        "max_mag_24h": 5.1,
+        "hotspot_max_mag": 5.7,
+        "min_depth_km": 511.1,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 40,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 21207.9,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": 46.1,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 1,
+          "accel": 0,
+          "cluster": 0.495,
           "kp": 0
         }
       },
@@ -1284,8 +1284,8 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 169,
-        "events_24h": 12,
+        "events_7d": 168,
+        "events_24h": 11,
         "hotspot_events_7d": 21,
         "hotspot_events_24h": 4,
         "max_mag_7d": 5.7,
@@ -1464,7 +1464,7 @@
       "est_mag_max": 6.5,
       "est_magnitude": "M 5.3–6.5 (Target ≥ M3.5, 0–150km)",
       "initial_gamma": 0.82,
-      "current_gamma": 0.8,
+      "current_gamma": 0.53,
       "lead_window_hours": 72,
       "initial_telemetry": {
         "events_7d": 4,
@@ -1490,25 +1490,25 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 4,
+        "events_7d": 3,
         "events_24h": 1,
         "hotspot_events_7d": 2,
-        "hotspot_events_24h": 1,
+        "hotspot_events_24h": 0,
         "max_mag_7d": 5.7,
         "max_mag_24h": 5.1,
-        "hotspot_max_mag": 5.1,
-        "min_depth_km": 10,
-        "is_shallow_crustal": true,
+        "hotspot_max_mag": 5.7,
+        "min_depth_km": 511.1,
+        "is_shallow_crustal": false,
         "shallow_threshold_km": 40,
-        "benioff_strain_24h": 6683.4,
-        "benioff_strain_7d": 10664.5,
-        "strain_accel_ratio": 4.39,
-        "mean_cluster_spread_km": 63.5,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 21207.9,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": 46.1,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
-          "accel": 1,
-          "cluster": 0.443,
+          "accel": 0,
+          "cluster": 0.495,
           "kp": 0
         }
       },
@@ -2904,6 +2904,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u7xj",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "120 km S of Akureyri, Iceland",
+      "official_lat": 64.6137,
+      "official_lng": -17.7905,
+      "official_mag": 5.4,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797961411332,
+      "official_event_kst": "2026-12-23 02:43:31 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u7x8",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -3507,23 +3524,6 @@
       "official_event_kst": "2026-12-20 10:00:18 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u7cg",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "43 km S of Guisa, Cuba",
-      "official_lat": 19.8674,
-      "official_lng": -76.6138,
-      "official_mag": 4.8,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797726764682,
-      "official_event_kst": "2026-12-20 09:32:44 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -4125,9 +4125,9 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 411,
-    "total_zone_cycles": 9380,
-    "alarmed_zone_cycles": 1973,
+    "cycles_completed": 412,
+    "total_zone_cycles": 9404,
+    "alarmed_zone_cycles": 1978,
     "tau_alarm_fraction": 0.2103,
     "nu_miss_rate": 0.8519,
     "binomial_p_value": 0.849495
@@ -4209,10 +4209,10 @@
     "mean_lead_time_hours": 6.01,
     "median_lead_time_hours": 6.01,
     "peak_zone": {
-      "zone_id": "JP-05",
-      "name": "JP-05: Izu-Bonin & Ogasawara Arc",
-      "name_jp": "JP-05: 伊豆・小笠原海溝",
-      "gamma": 0.8
+      "zone_id": "JP-01",
+      "name": "JP-01: Hokkaido & Kuril Trench",
+      "name_jp": "JP-01: 北海道・千島海溝（根室沖）",
+      "gamma": 0.56
     },
     "priority_zones": [
       {
