@@ -3,25 +3,25 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-22T09:35:24.103Z",
-  "last_cycle_kst": "2026-12-22 18:35:24 KST",
+  "last_cycle_utc": "2026-12-22T10:09:48.689Z",
+  "last_cycle_kst": "2026-12-22 19:09:48 KST",
   "live_noaa_kp": {
-    "kp": 0,
-    "time_tag_utc": "2026-12-22T09:32:00"
+    "kp": 0.33,
+    "time_tag_utc": "2026-12-22T10:06:00"
   },
-  "usgs_7d_event_count": 376,
+  "usgs_7d_event_count": 377,
   "scorecard": {
     "total_issued": 18,
     "active_count": 5,
     "pending_persistence_count": 0,
     "verified_hits_count": 4,
     "expired_count": 9,
-    "missed_count": 22,
+    "missed_count": 23,
     "resolved_forecasts_count": 13,
-    "total_in_zone_targets_count": 26,
+    "total_in_zone_targets_count": 27,
     "precision_pct": 30.8,
     "resolved_hit_rate_pct": 30.8,
-    "recall_pct": 15.4,
+    "recall_pct": 14.8,
     "avg_lead_time_hours": 34.33,
     "median_lead_time_hours": 34.15
   },
@@ -37,9 +37,9 @@
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
       "hotspot_label": "98 km SSW of Atka, Alaska",
-      "gamma": 0.85,
-      "centroid_lat": 51.7248,
-      "centroid_lng": -175.5274,
+      "gamma": 0.86,
+      "centroid_lat": 51.7404,
+      "centroid_lng": -175.4589,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -47,9 +47,9 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 177,
+        "events_7d": 176,
         "events_24h": 12,
-        "hotspot_events_7d": 24,
+        "hotspot_events_7d": 23,
         "hotspot_events_24h": 4,
         "max_mag_7d": 5.7,
         "max_mag_24h": 5.5,
@@ -58,15 +58,15 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 15821,
-        "benioff_strain_7d": 25296.2,
-        "strain_accel_ratio": 4.38,
-        "mean_cluster_spread_km": 98.9,
-        "noaa_kp_index": 0,
+        "benioff_strain_7d": 23617.4,
+        "strain_accel_ratio": 4.69,
+        "mean_cluster_spread_km": 102.3,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 1,
           "accel": 1,
-          "cluster": 0.703,
-          "kp": 0
+          "cluster": 0.693,
+          "kp": 0.044
         }
       },
       "watch_crossed_at": 1797927195518,
@@ -111,12 +111,12 @@
         "benioff_strain_7d": 10664.5,
         "strain_accel_ratio": 4.39,
         "mean_cluster_spread_km": 63.5,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 1,
           "accel": 1,
           "cluster": 0.443,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": 1797881746517,
@@ -161,12 +161,12 @@
         "benioff_strain_7d": 7102.9,
         "strain_accel_ratio": 7,
         "mean_cluster_spread_km": 7.5,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0.906,
           "accel": 1,
           "cluster": 0.611,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": 1797869422553,
@@ -187,7 +187,7 @@
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
       "hotspot_label": "32 km ESE of Erciş, Turkey",
-      "gamma": 0.73,
+      "gamma": 0.74,
       "centroid_lat": 38.8969,
       "centroid_lng": 43.7113,
       "target_min_mag": 5,
@@ -211,12 +211,12 @@
         "benioff_strain_7d": 31827.8,
         "strain_accel_ratio": 2.08,
         "mean_cluster_spread_km": 3.2,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 1,
           "accel": 0.632,
           "cluster": 0.624,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": 1797881746517,
@@ -261,17 +261,67 @@
         "benioff_strain_7d": 2371.4,
         "strain_accel_ratio": 7,
         "mean_cluster_spread_km": 0,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0.877,
           "accel": 1,
           "cluster": 0.2,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": 1797881746517,
       "watch_since_label": "WATCH Since 04:35 KST",
       "watch_since_full_kst": "2026-12-22 04:35:46 KST",
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "FZ-US-SAF",
+      "region_group": "GLOBAL",
+      "name": "California & Baja - San Andreas Fault System",
+      "name_ko": "California & Baja - San Andreas Fault System",
+      "name_jp": "カリフォルニア - サンアンドレアス断層系",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "3 km SE of Ontario, CA",
+      "gamma": 0.63,
+      "centroid_lat": 34.0015,
+      "centroid_lng": -118.1721,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5,
+      "est_mag_max": 5.9,
+      "telemetry": {
+        "events_7d": 19,
+        "events_24h": 1,
+        "hotspot_events_7d": 6,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 3.9,
+        "max_mag_24h": 3.1,
+        "hotspot_max_mag": 3.4,
+        "min_depth_km": 2.9,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 211.3,
+        "benioff_strain_7d": 954.9,
+        "strain_accel_ratio": 1.55,
+        "mean_cluster_spread_km": 62.9,
+        "noaa_kp_index": 0.33,
+        "components": {
+          "strain": 0.701,
+          "accel": 0.5,
+          "cluster": 0.811,
+          "kp": 0.044
+        }
+      },
+      "watch_crossed_at": null,
+      "watch_since_label": null,
+      "watch_since_full_kst": null,
       "threshold_crossed_at": null,
       "since_label": null,
       "since_full_kst": null
@@ -311,12 +361,12 @@
         "benioff_strain_7d": 46357.4,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": 89.1,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 1,
           "accel": 0,
           "cluster": 0.733,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -361,12 +411,12 @@
         "benioff_strain_7d": 213344.2,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": 5.5,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 1,
           "accel": 0,
           "cluster": 0.617,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -397,12 +447,12 @@
       "est_mag_min": 5.9,
       "est_mag_max": 6.8,
       "telemetry": {
-        "events_7d": 15,
-        "events_24h": 1,
+        "events_7d": 16,
+        "events_24h": 2,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.9,
-        "max_mag_24h": 4.6,
+        "max_mag_24h": 5,
         "hotspot_max_mag": 5.7,
         "min_depth_km": 10,
         "is_shallow_crustal": true,
@@ -411,12 +461,12 @@
         "benioff_strain_7d": 21654.9,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": 17.3,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 1,
           "accel": 0,
           "cluster": 0.581,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -437,7 +487,7 @@
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
       "hotspot_label": "3 km WNW of Nuing, Philippines",
-      "gamma": 0.52,
+      "gamma": 0.53,
       "centroid_lat": 5.5646,
       "centroid_lng": 125.4153,
       "target_min_mag": 5,
@@ -461,12 +511,62 @@
         "benioff_strain_7d": 8081.2,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": 11.3,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0.919,
           "accel": 0,
           "cluster": 0.599,
-          "kp": 0
+          "kp": 0.044
+        }
+      },
+      "watch_crossed_at": null,
+      "watch_since_label": null,
+      "watch_since_full_kst": null,
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "name": "New Zealand - Tonga & Kermadec Subduction Trench",
+      "name_ko": "New Zealand - Tonga & Kermadec Subduction Trench",
+      "name_jp": "ニュージーランド - トンガ・ケルマデック海溝",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "south of the Fiji Islands",
+      "gamma": 0.52,
+      "centroid_lat": -24.4037,
+      "centroid_lng": -179.8162,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5,
+      "est_mag_max": 5.9,
+      "telemetry": {
+        "events_7d": 17,
+        "events_24h": 1,
+        "hotspot_events_7d": 3,
+        "hotspot_events_24h": 0,
+        "max_mag_7d": 5.3,
+        "max_mag_24h": 4.7,
+        "hotspot_max_mag": 4.6,
+        "min_depth_km": 393.2,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 6868.6,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": 48.9,
+        "noaa_kp_index": 0.33,
+        "components": {
+          "strain": 0.903,
+          "accel": 0,
+          "cluster": 0.578,
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -511,112 +611,12 @@
         "benioff_strain_7d": 4050.2,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": 10.6,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0.88,
           "accel": 0,
           "cluster": 0.602,
-          "kp": 0
-        }
-      },
-      "watch_crossed_at": null,
-      "watch_since_label": null,
-      "watch_since_full_kst": null,
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "FZ-NZ-KERMADEC",
-      "region_group": "GLOBAL",
-      "name": "New Zealand - Tonga & Kermadec Subduction Trench",
-      "name_ko": "New Zealand - Tonga & Kermadec Subduction Trench",
-      "name_jp": "ニュージーランド - トンガ・ケルマデック海溝",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "south of the Fiji Islands",
-      "gamma": 0.51,
-      "centroid_lat": -24.4037,
-      "centroid_lng": -179.8162,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5,
-      "est_mag_max": 5.9,
-      "telemetry": {
-        "events_7d": 17,
-        "events_24h": 1,
-        "hotspot_events_7d": 3,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 5.3,
-        "max_mag_24h": 4.7,
-        "hotspot_max_mag": 4.6,
-        "min_depth_km": 393.2,
-        "is_shallow_crustal": false,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 6868.6,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 48.9,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.903,
-          "accel": 0,
-          "cluster": 0.578,
-          "kp": 0
-        }
-      },
-      "watch_crossed_at": null,
-      "watch_since_label": null,
-      "watch_since_full_kst": null,
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "FZ-US-SAF",
-      "region_group": "GLOBAL",
-      "name": "California & Baja - San Andreas Fault System",
-      "name_ko": "California & Baja - San Andreas Fault System",
-      "name_jp": "カリフォルニア - サンアンドレアス断層系",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "11 km SSW of Tres Pinos, CA",
-      "gamma": 0.49,
-      "centroid_lat": 36.0647,
-      "centroid_lng": -121.0641,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5,
-      "est_mag_max": 5.9,
-      "telemetry": {
-        "events_7d": 18,
-        "events_24h": 0,
-        "hotspot_events_7d": 5,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 3.9,
-        "max_mag_24h": 0,
-        "hotspot_max_mag": 3.9,
-        "min_depth_km": 3.6,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 1899.8,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 66.8,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.772,
-          "accel": 0,
-          "cluster": 0.708,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -637,7 +637,7 @@
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
       "hotspot_label": "60 km E of Madang, Papua New Guinea",
-      "gamma": 0.48,
+      "gamma": 0.49,
       "centroid_lat": -5.341,
       "centroid_lng": 146.5886,
       "target_min_mag": 5,
@@ -661,12 +661,12 @@
         "benioff_strain_7d": 5028.5,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": 44.9,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0.871,
           "accel": 0,
           "cluster": 0.499,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -711,12 +711,12 @@
         "benioff_strain_7d": 2818.4,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": 0,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0.92,
           "accel": 0,
           "cluster": 0.2,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -761,12 +761,12 @@
         "benioff_strain_7d": 2818.4,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": 0,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0.896,
           "accel": 0,
           "cluster": 0.2,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -811,12 +811,12 @@
         "benioff_strain_7d": 0,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": null,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0,
           "accel": 0,
           "cluster": 0,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -861,12 +861,12 @@
         "benioff_strain_7d": 0,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": null,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0,
           "accel": 0,
           "cluster": 0,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -911,12 +911,12 @@
         "benioff_strain_7d": 0,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": null,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0,
           "accel": 0,
           "cluster": 0,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -961,12 +961,12 @@
         "benioff_strain_7d": 0,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": null,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0,
           "accel": 0,
           "cluster": 0,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -1011,12 +1011,12 @@
         "benioff_strain_7d": 0,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": null,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0,
           "accel": 0,
           "cluster": 0,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -1061,12 +1061,12 @@
         "benioff_strain_7d": 0,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": null,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0,
           "accel": 0,
           "cluster": 0,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -1111,12 +1111,12 @@
         "benioff_strain_7d": 0,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": null,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0,
           "accel": 0,
           "cluster": 0,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -1161,12 +1161,12 @@
         "benioff_strain_7d": 0,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": null,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0,
           "accel": 0,
           "cluster": 0,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -1211,12 +1211,12 @@
         "benioff_strain_7d": 0,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": null,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0,
           "accel": 0,
           "cluster": 0,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "watch_crossed_at": null,
@@ -1258,7 +1258,7 @@
       "est_mag_max": 6.6,
       "est_magnitude": "M 5.7–6.6 (Target ≥ M5.0, 0–150km)",
       "initial_gamma": 0.87,
-      "current_gamma": 0.85,
+      "current_gamma": 0.86,
       "lead_window_hours": 72,
       "initial_telemetry": {
         "events_7d": 181,
@@ -1284,9 +1284,9 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 177,
+        "events_7d": 176,
         "events_24h": 12,
-        "hotspot_events_7d": 24,
+        "hotspot_events_7d": 23,
         "hotspot_events_24h": 4,
         "max_mag_7d": 5.7,
         "max_mag_24h": 5.5,
@@ -1295,15 +1295,15 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 15821,
-        "benioff_strain_7d": 25296.2,
-        "strain_accel_ratio": 4.38,
-        "mean_cluster_spread_km": 98.9,
-        "noaa_kp_index": 0,
+        "benioff_strain_7d": 23617.4,
+        "strain_accel_ratio": 4.69,
+        "mean_cluster_spread_km": 102.3,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 1,
           "accel": 1,
-          "cluster": 0.703,
-          "kp": 0
+          "cluster": 0.693,
+          "kp": 0.044
         }
       },
       "hskg_proof_hash": "09e62b50b6b62c51006f7554f5d07e6bf88373dc210c016702eca76de24a1bd8",
@@ -1401,12 +1401,12 @@
         "benioff_strain_7d": 7102.9,
         "strain_accel_ratio": 7,
         "mean_cluster_spread_km": 7.5,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0.906,
           "accel": 1,
           "cluster": 0.611,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "hskg_proof_hash": "527dc60e7d100bd252eb436b09e1f5e520b6e6c993d201592de4d1873de9ef0d",
@@ -1504,12 +1504,12 @@
         "benioff_strain_7d": 10664.5,
         "strain_accel_ratio": 4.39,
         "mean_cluster_spread_km": 63.5,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 1,
           "accel": 1,
           "cluster": 0.443,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "hskg_proof_hash": "dd44b4971613db2e0f59349d0fb9fc06670d50f01b61953fdd2456b0fb5764e5",
@@ -1607,12 +1607,12 @@
         "benioff_strain_7d": 2371.4,
         "strain_accel_ratio": 7,
         "mean_cluster_spread_km": 0,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0.877,
           "accel": 1,
           "cluster": 0.2,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "hskg_proof_hash": "c6b88d765e0aeb107eaf39fd2ad96be640ce8da8aa837a9adc189035ba2b7082",
@@ -1670,7 +1670,7 @@
       "est_mag_max": 6,
       "est_magnitude": "M 5.1–6.0 (Target ≥ M5.0, 0–150km)",
       "initial_gamma": 0.83,
-      "current_gamma": 0.51,
+      "current_gamma": 0.52,
       "lead_window_hours": 72,
       "initial_telemetry": {
         "events_7d": 17,
@@ -1710,12 +1710,12 @@
         "benioff_strain_7d": 6868.6,
         "strain_accel_ratio": 0,
         "mean_cluster_spread_km": 48.9,
-        "noaa_kp_index": 0,
+        "noaa_kp_index": 0.33,
         "components": {
           "strain": 0.903,
           "accel": 0,
           "cluster": 0.578,
-          "kp": 0
+          "kp": 0.044
         }
       },
       "hskg_proof_hash": "401f26b9f042a1432ac30e05cbe188a34c3b7c8d59b38aacb72fe99d63f7a610",
@@ -2904,6 +2904,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u7v7",
+      "zone_id": "FZ-ID-SUNDA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "111 km SW of Bandar Lampung, Indonesia",
+      "official_lat": -6.0516,
+      "official_lng": 104.4741,
+      "official_mag": 5,
+      "official_depth_km": 30.8,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797931813456,
+      "official_event_kst": "2026-12-22 18:30:13 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u7uc",
       "zone_id": "FZ-CL-ATACAMA",
       "region_group": "GLOBAL",
@@ -3507,23 +3524,6 @@
       "official_event_kst": "2026-12-20 06:31:19 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u7bi",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "181 km SSW of Severo-Kuril’sk, Russia",
-      "official_lat": 49.1678,
-      "official_lng": 155.1675,
-      "official_mag": 4.7,
-      "official_depth_km": 62,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1797713599061,
-      "official_event_kst": "2026-12-20 05:53:19 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -3549,6 +3549,29 @@
     "persistence_required_cycles": 2
   },
   "missed_events": [
+    {
+      "missed_id": "MISS-us7000u7v7",
+      "status": "MISSED_NO_PRECURSOR",
+      "zone_id": "FZ-ID-SUNDA",
+      "region_group": "GLOBAL",
+      "fault_zone": "Indonesia - Sunda Arc & Banda Sea Subduction",
+      "fault_zone_jp": "インドネシア - スンダ弧・バンダ海沈み込み帯",
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "deep_focus_exception": false,
+      "official_event_id": "us7000u7v7",
+      "official_source": "USGS / FDSN (M≥5.0, 0–150km)",
+      "official_place": "111 km SW of Bandar Lampung, Indonesia",
+      "official_lat": -6.0516,
+      "official_lng": 104.4741,
+      "official_mag": 5,
+      "official_depth_km": 30.8,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797931813456,
+      "official_event_kst": "2026-12-22 18:30:13 KST",
+      "recorded_at_utc": "2026-12-22T10:09:48.689Z"
+    },
     {
       "missed_id": "MISS-us7000u7qu",
       "status": "MISSED_NO_PRECURSOR",
@@ -4102,12 +4125,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 395,
-    "total_zone_cycles": 8996,
-    "alarmed_zone_cycles": 1893,
+    "cycles_completed": 396,
+    "total_zone_cycles": 9020,
+    "alarmed_zone_cycles": 1898,
     "tau_alarm_fraction": 0.2104,
-    "nu_miss_rate": 0.8462,
-    "binomial_p_value": 0.827521
+    "nu_miss_rate": 0.8519,
+    "binomial_p_value": 0.849781
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -4119,7 +4142,7 @@
     },
     "recall_gate": {
       "target": "≥ 60% (Global M≥5.0 / JP M≥3.5 / KR M≥3.0)",
-      "current": 15.4,
+      "current": 14.8,
       "pass": false
     },
     "lead_time_gate": {
@@ -4130,8 +4153,8 @@
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
       "tau": 0.2104,
-      "nu": 0.8462,
-      "p_value": 0.827521,
+      "nu": 0.8519,
+      "p_value": 0.849781,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
