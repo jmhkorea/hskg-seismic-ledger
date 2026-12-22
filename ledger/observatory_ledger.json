@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-22T00:23:58.516Z",
-  "last_cycle_kst": "2026-12-22 09:23:58 KST",
+  "last_cycle_utc": "2026-12-22T00:45:26.631Z",
+  "last_cycle_kst": "2026-12-22 09:45:26 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-22T00:19:00"
+    "time_tag_utc": "2026-12-22T00:42:00"
   },
-  "usgs_7d_event_count": 406,
+  "usgs_7d_event_count": 403,
   "scorecard": {
     "total_issued": 16,
     "active_count": 5,
@@ -439,7 +439,7 @@
       "hotspot_label": "Rat Islands, Aleutian Islands, Alaska",
       "gamma": 0.62,
       "centroid_lat": 51.985,
-      "centroid_lng": 177.9688,
+      "centroid_lng": 177.9749,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -447,9 +447,9 @@
       "est_mag_min": 5.9,
       "est_mag_max": 6.8,
       "telemetry": {
-        "events_7d": 199,
+        "events_7d": 196,
         "events_24h": 20,
-        "hotspot_events_7d": 49,
+        "hotspot_events_7d": 47,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.7,
         "max_mag_24h": 5.5,
@@ -458,14 +458,14 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 595.7,
-        "benioff_strain_7d": 37761,
+        "benioff_strain_7d": 37485.5,
         "strain_accel_ratio": 0.11,
-        "mean_cluster_spread_km": 88.7,
+        "mean_cluster_spread_km": 90.2,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
           "accel": 0.14,
-          "cluster": 0.734,
+          "cluster": 0.729,
           "kp": 0
         }
       },
@@ -3890,9 +3890,9 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 376,
-    "total_zone_cycles": 8540,
-    "alarmed_zone_cycles": 1809,
+    "cycles_completed": 377,
+    "total_zone_cycles": 8564,
+    "alarmed_zone_cycles": 1814,
     "tau_alarm_fraction": 0.2118,
     "nu_miss_rate": 0.8462,
     "binomial_p_value": 0.831795
