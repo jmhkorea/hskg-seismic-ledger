@@ -3,24 +3,24 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-22T04:11:10.068Z",
-  "last_cycle_kst": "2026-12-22 13:11:10 KST",
+  "last_cycle_utc": "2026-12-22T04:35:38.312Z",
+  "last_cycle_kst": "2026-12-22 13:35:38 KST",
   "live_noaa_kp": {
     "kp": 1.33,
-    "time_tag_utc": "2026-12-22T04:07:00"
+    "time_tag_utc": "2026-12-22T04:32:00"
   },
-  "usgs_7d_event_count": 389,
+  "usgs_7d_event_count": 390,
   "scorecard": {
     "total_issued": 16,
-    "active_count": 5,
+    "active_count": 4,
     "pending_persistence_count": 0,
     "verified_hits_count": 4,
-    "expired_count": 7,
+    "expired_count": 8,
     "missed_count": 22,
-    "resolved_forecasts_count": 11,
+    "resolved_forecasts_count": 12,
     "total_in_zone_targets_count": 26,
-    "precision_pct": 36.4,
-    "resolved_hit_rate_pct": 36.4,
+    "precision_pct": 33.3,
+    "resolved_hit_rate_pct": 33.3,
     "recall_pct": 15.4,
     "avg_lead_time_hours": 34.33,
     "median_lead_time_hours": 34.15
@@ -97,12 +97,12 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 10,
-        "events_24h": 2,
+        "events_7d": 11,
+        "events_24h": 3,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 2,
         "max_mag_7d": 4.5,
-        "max_mag_24h": 4.2,
+        "max_mag_24h": 4.5,
         "hotspot_max_mag": 4.2,
         "min_depth_km": 10,
         "is_shallow_crustal": true,
@@ -1637,107 +1637,6 @@
           "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-CO-ANDES-1797656949907.ots"
         }
       }
-    },
-    {
-      "alert_id": "HSKG-OBS-FZ-US-SAF-1797654931742",
-      "zone_id": "FZ-US-SAF",
-      "region_group": "GLOBAL",
-      "priority_zone": false,
-      "fault_zone": "California & Baja - San Andreas Fault System",
-      "fault_zone_jp": "カリフォルニア - サンアンドレアス断層系",
-      "target_label": "Hotspot near 9 km ESE of Lopez Point, CA (6 eq/7d · 3 eq/24h · Max M3.9 · SHALLOW 3.6km)",
-      "status": "PRECURSOR_ISSUED",
-      "stream": "ACTIVE_PRECURSOR_STREAM",
-      "scenario_tag": "LIVE",
-      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
-      "trigger_tier": "CRITICAL",
-      "sustained_cycles": 2,
-      "precursor_detected_at": 1797654931742,
-      "precursor_detected_kst": "2026-12-19 13:35:31 KST",
-      "predicted_lat": 36.2348,
-      "predicted_lng": -121.3616,
-      "predicted_radius_km": 150,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "is_shallow_crustal": true,
-      "min_depth_km": 3.6,
-      "est_mag_min": 5,
-      "est_mag_max": 5.9,
-      "est_magnitude": "M 5.0–5.9 (Target ≥ M5.0, 0–150km)",
-      "initial_gamma": 0.8,
-      "current_gamma": 0.51,
-      "lead_window_hours": 72,
-      "initial_telemetry": {
-        "events_7d": 22,
-        "events_24h": 6,
-        "hotspot_events_7d": 6,
-        "hotspot_events_24h": 3,
-        "max_mag_7d": 3.9,
-        "max_mag_24h": 3.9,
-        "hotspot_max_mag": 3.9,
-        "min_depth_km": 3.6,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 1042.3,
-        "benioff_strain_7d": 1444.7,
-        "strain_accel_ratio": 5.05,
-        "mean_cluster_spread_km": 58.4,
-        "noaa_kp_index": 1,
-        "components": {
-          "strain": 0.744,
-          "accel": 1,
-          "cluster": 0.825,
-          "kp": 0.133
-        }
-      },
-      "latest_telemetry": {
-        "events_7d": 18,
-        "events_24h": 1,
-        "hotspot_events_7d": 5,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 3.9,
-        "max_mag_24h": 2.5,
-        "hotspot_max_mag": 3.9,
-        "min_depth_km": 3.6,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 1899.8,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 66.8,
-        "noaa_kp_index": 1.33,
-        "components": {
-          "strain": 0.772,
-          "accel": 0,
-          "cluster": 0.708,
-          "kp": 0.177
-        }
-      },
-      "hskg_proof_hash": "1a3c737e3aaa614735e9aa439f95eed77e05cd0b1201b2d5b9dc427b5960bfaa",
-      "proof_hash_short": "0x1a3c737e…60bfaa",
-      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-FZ-US-SAF-1797654931742|California & Baja - San Andreas Fault System|1797654931742|36.2348,-121.3616|R<=150km|target>=M5.0|depth=0-150km|est=M5.0-5.9|gamma=0.8000",
-      "notarization": {
-        "sha256_hex": "1a3c737e3aaa614735e9aa439f95eed77e05cd0b1201b2d5b9dc427b5960bfaa",
-        "notarized_at_utc": "2026-12-19T04:35:33.384Z",
-        "digicert_rfc3161": {
-          "status": "GRANTED",
-          "tsa_provider": "DigiCert RFC 3161 TSA",
-          "tsa_utc_iso": "2026-12-19T04:35:32Z",
-          "tsa_utc_ms": 1797654932000,
-          "tsa_kst": "2026-12-19 13:35:32 KST",
-          "tsr_bytes": 5996,
-          "tsr_sha256": "969bf9928688d43fc83b0219c1c476ccf311be8c41b134784dee8fb994694c3c",
-          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-US-SAF-1797654931742.tsr"
-        },
-        "opentimestamps_btc": {
-          "status": "ANCHORED_BTC_CALENDAR",
-          "calendar": "https://a.pool.opentimestamps.org",
-          "ots_bytes": 207,
-          "ots_sha256": "7f9c78d690117cd6747117e84ed6dde330ecd562c90f6dc00c87ee72e96f8f31",
-          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-US-SAF-1797654931742.ots"
-        }
-      }
     }
   ],
   "verified_hits": [
@@ -1983,6 +1882,110 @@
     }
   ],
   "expired_forecasts": [
+    {
+      "alert_id": "HSKG-OBS-FZ-US-SAF-1797654931742",
+      "zone_id": "FZ-US-SAF",
+      "region_group": "GLOBAL",
+      "priority_zone": false,
+      "fault_zone": "California & Baja - San Andreas Fault System",
+      "fault_zone_jp": "カリフォルニア - サンアンドレアス断層系",
+      "target_label": "Hotspot near 9 km ESE of Lopez Point, CA (6 eq/7d · 3 eq/24h · Max M3.9 · SHALLOW 3.6km)",
+      "status": "EXPIRED_72H",
+      "stream": "ACTIVE_PRECURSOR_STREAM",
+      "scenario_tag": "LIVE",
+      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
+      "trigger_tier": "CRITICAL",
+      "sustained_cycles": 2,
+      "precursor_detected_at": 1797654931742,
+      "precursor_detected_kst": "2026-12-19 13:35:31 KST",
+      "predicted_lat": 36.2348,
+      "predicted_lng": -121.3616,
+      "predicted_radius_km": 150,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "is_shallow_crustal": true,
+      "min_depth_km": 3.6,
+      "est_mag_min": 5,
+      "est_mag_max": 5.9,
+      "est_magnitude": "M 5.0–5.9 (Target ≥ M5.0, 0–150km)",
+      "initial_gamma": 0.8,
+      "current_gamma": 0.51,
+      "lead_window_hours": 72,
+      "initial_telemetry": {
+        "events_7d": 22,
+        "events_24h": 6,
+        "hotspot_events_7d": 6,
+        "hotspot_events_24h": 3,
+        "max_mag_7d": 3.9,
+        "max_mag_24h": 3.9,
+        "hotspot_max_mag": 3.9,
+        "min_depth_km": 3.6,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 1042.3,
+        "benioff_strain_7d": 1444.7,
+        "strain_accel_ratio": 5.05,
+        "mean_cluster_spread_km": 58.4,
+        "noaa_kp_index": 1,
+        "components": {
+          "strain": 0.744,
+          "accel": 1,
+          "cluster": 0.825,
+          "kp": 0.133
+        }
+      },
+      "latest_telemetry": {
+        "events_7d": 18,
+        "events_24h": 1,
+        "hotspot_events_7d": 5,
+        "hotspot_events_24h": 0,
+        "max_mag_7d": 3.9,
+        "max_mag_24h": 2.5,
+        "hotspot_max_mag": 3.9,
+        "min_depth_km": 3.6,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 1899.8,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": 66.8,
+        "noaa_kp_index": 1.33,
+        "components": {
+          "strain": 0.772,
+          "accel": 0,
+          "cluster": 0.708,
+          "kp": 0.177
+        }
+      },
+      "hskg_proof_hash": "1a3c737e3aaa614735e9aa439f95eed77e05cd0b1201b2d5b9dc427b5960bfaa",
+      "proof_hash_short": "0x1a3c737e…60bfaa",
+      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-FZ-US-SAF-1797654931742|California & Baja - San Andreas Fault System|1797654931742|36.2348,-121.3616|R<=150km|target>=M5.0|depth=0-150km|est=M5.0-5.9|gamma=0.8000",
+      "notarization": {
+        "sha256_hex": "1a3c737e3aaa614735e9aa439f95eed77e05cd0b1201b2d5b9dc427b5960bfaa",
+        "notarized_at_utc": "2026-12-19T04:35:33.384Z",
+        "digicert_rfc3161": {
+          "status": "GRANTED",
+          "tsa_provider": "DigiCert RFC 3161 TSA",
+          "tsa_utc_iso": "2026-12-19T04:35:32Z",
+          "tsa_utc_ms": 1797654932000,
+          "tsa_kst": "2026-12-19 13:35:32 KST",
+          "tsr_bytes": 5996,
+          "tsr_sha256": "969bf9928688d43fc83b0219c1c476ccf311be8c41b134784dee8fb994694c3c",
+          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-US-SAF-1797654931742.tsr"
+        },
+        "opentimestamps_btc": {
+          "status": "ANCHORED_BTC_CALENDAR",
+          "calendar": "https://a.pool.opentimestamps.org",
+          "ots_bytes": 207,
+          "ots_sha256": "7f9c78d690117cd6747117e84ed6dde330ecd562c90f6dc00c87ee72e96f8f31",
+          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-US-SAF-1797654931742.ots"
+        }
+      },
+      "expired_reason": "No real USGS/JMA M>=5.0 (depth 0-150km) within 150km over 72h",
+      "expired_at_utc": "2026-12-22T04:35:38.312Z",
+      "expired_at_kst": "2026-12-22 13:35:38 KST"
+    },
     {
       "alert_id": "HSKG-OBS-JP-01-1797639770955",
       "zone_id": "JP-01",
@@ -2709,6 +2712,23 @@
       "verification_status": "POST_EVENT_SYNC"
     },
     {
+      "official_event_id": "us7000u7tr",
+      "zone_id": "FZ-CL-ATACAMA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "53 km WSW of Carahue, Chile",
+      "official_lat": -38.8972,
+      "official_lng": -73.7341,
+      "official_mag": 4.5,
+      "official_depth_km": 32.1,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797906041181,
+      "official_event_kst": "2026-12-22 11:20:41 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u7tf",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -3295,23 +3315,6 @@
       "official_event_kst": "2026-12-20 03:29:59 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u7af",
-      "zone_id": "FZ-NZ-KERMADEC",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "294 km E of Levuka, Fiji",
-      "official_lat": -18.1089,
-      "official_lng": -177.9005,
-      "official_mag": 4.9,
-      "official_depth_km": 525.2,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1797691413467,
-      "official_event_kst": "2026-12-19 23:43:33 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -3890,19 +3893,19 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 384,
-    "total_zone_cycles": 8732,
-    "alarmed_zone_cycles": 1849,
-    "tau_alarm_fraction": 0.2117,
+    "cycles_completed": 385,
+    "total_zone_cycles": 8756,
+    "alarmed_zone_cycles": 1853,
+    "tau_alarm_fraction": 0.2116,
     "nu_miss_rate": 0.8462,
-    "binomial_p_value": 0.831492
+    "binomial_p_value": 0.831189
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
-    "resolved_samples": 11,
+    "resolved_samples": 12,
     "precision_gate": {
       "target": "≥ 70% (N ≥ 30)",
-      "current": 36.4,
+      "current": 33.3,
       "pass": false
     },
     "recall_gate": {
@@ -3917,9 +3920,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2117,
+      "tau": 0.2116,
       "nu": 0.8462,
-      "p_value": 0.831492,
+      "p_value": 0.831189,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
