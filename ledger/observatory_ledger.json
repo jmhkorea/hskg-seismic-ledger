@@ -3,24 +3,24 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-23T00:23:54.151Z",
-  "last_cycle_kst": "2026-12-23 09:23:54 KST",
+  "last_cycle_utc": "2026-12-23T00:46:15.258Z",
+  "last_cycle_kst": "2026-12-23 09:46:15 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-23T00:18:00"
+    "time_tag_utc": "2026-12-23T00:41:00"
   },
-  "usgs_7d_event_count": 357,
+  "usgs_7d_event_count": 356,
   "scorecard": {
     "total_issued": 19,
-    "active_count": 5,
+    "active_count": 4,
     "pending_persistence_count": 0,
     "verified_hits_count": 4,
-    "expired_count": 10,
+    "expired_count": 11,
     "missed_count": 24,
-    "resolved_forecasts_count": 14,
+    "resolved_forecasts_count": 15,
     "total_in_zone_targets_count": 28,
-    "precision_pct": 28.6,
-    "resolved_hit_rate_pct": 28.6,
+    "precision_pct": 26.7,
+    "resolved_hit_rate_pct": 26.7,
     "recall_pct": 14.3,
     "avg_lead_time_hours": 34.33,
     "median_lead_time_hours": 34.15
@@ -297,7 +297,7 @@
       "est_mag_min": 5.9,
       "est_mag_max": 6.8,
       "telemetry": {
-        "events_7d": 159,
+        "events_7d": 158,
         "events_24h": 8,
         "hotspot_events_7d": 29,
         "hotspot_events_24h": 1,
@@ -1387,7 +1387,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 159,
+        "events_7d": 158,
         "events_24h": 8,
         "hotspot_events_7d": 29,
         "hotspot_events_24h": 1,
@@ -1639,109 +1639,6 @@
           "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-JP-05-1797883803441.ots"
         }
       }
-    },
-    {
-      "alert_id": "HSKG-OBS-JP-02-1797727465449",
-      "zone_id": "JP-02",
-      "region_group": "JAPAN",
-      "priority_zone": false,
-      "fault_zone": "JP-02: Sanriku & Tohoku Offshore",
-      "fault_zone_jp": "JP-02: 三陸・東北沖（宮城・岩手沖）",
-      "target_label": "Hotspot near 102 km NE of Kuji, Japan (2 eq/7d · 1 eq/24h · Max M4.4)",
-      "status": "PRECURSOR_ISSUED",
-      "stream": "ACTIVE_PRECURSOR_STREAM",
-      "scenario_tag": "LIVE",
-      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
-      "trigger_tier": "CRITICAL",
-      "sustained_cycles": 2,
-      "watch_started_at": 1797726263869,
-      "watch_started_kst": "2026-12-20 09:24:23 KST",
-      "precursor_detected_at": 1797727465449,
-      "precursor_detected_kst": "2026-12-20 09:44:25 KST",
-      "predicted_lat": 40.9039,
-      "predicted_lng": 142.1717,
-      "predicted_radius_km": 150,
-      "target_min_mag": 3.5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "is_shallow_crustal": false,
-      "min_depth_km": 53.1,
-      "est_mag_min": 4.6,
-      "est_mag_max": 5.8,
-      "est_magnitude": "M 4.6–5.8 (Target ≥ M3.5, 0–150km)",
-      "initial_gamma": 0.78,
-      "current_gamma": 0.5,
-      "lead_window_hours": 72,
-      "initial_telemetry": {
-        "events_7d": 3,
-        "events_24h": 1,
-        "hotspot_events_7d": 2,
-        "hotspot_events_24h": 1,
-        "max_mag_7d": 4.7,
-        "max_mag_24h": 4.4,
-        "hotspot_max_mag": 4.4,
-        "min_depth_km": 53.1,
-        "is_shallow_crustal": false,
-        "shallow_threshold_km": 40,
-        "benioff_strain_24h": 1995.3,
-        "benioff_strain_7d": 3674.1,
-        "strain_accel_ratio": 3.8,
-        "mean_cluster_spread_km": 43.5,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.926,
-          "accel": 1,
-          "cluster": 0.503,
-          "kp": 0
-        }
-      },
-      "latest_telemetry": {
-        "events_7d": 3,
-        "events_24h": 0,
-        "hotspot_events_7d": 2,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 4.5,
-        "max_mag_24h": 0,
-        "hotspot_max_mag": 4.4,
-        "min_depth_km": 53.1,
-        "is_shallow_crustal": false,
-        "shallow_threshold_km": 40,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 3674.1,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 43.5,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.926,
-          "accel": 0,
-          "cluster": 0.503,
-          "kp": 0
-        }
-      },
-      "hskg_proof_hash": "c6b88d765e0aeb107eaf39fd2ad96be640ce8da8aa837a9adc189035ba2b7082",
-      "proof_hash_short": "0xc6b88d76…2b7082",
-      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-JP-02-1797727465449|JP-02: Sanriku & Tohoku Offshore|1797727465449|40.9039,142.1717|R<=150km|target>=M3.5|depth=0-150km|est=M4.6-5.8|gamma=0.7800",
-      "notarization": {
-        "sha256_hex": "c6b88d765e0aeb107eaf39fd2ad96be640ce8da8aa837a9adc189035ba2b7082",
-        "notarized_at_utc": "2026-12-20T00:44:26.636Z",
-        "digicert_rfc3161": {
-          "status": "GRANTED",
-          "tsa_provider": "DigiCert RFC 3161 TSA",
-          "tsa_utc_iso": "2026-12-20T00:44:25Z",
-          "tsa_utc_ms": 1797727465000,
-          "tsa_kst": "2026-12-20 09:44:25 KST",
-          "tsr_bytes": 5995,
-          "tsr_sha256": "34c2c0fa08253ac927a778d0b41b84063bd7345f0bc7546321bd3438ce15c4e4",
-          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-JP-02-1797727465449.tsr"
-        },
-        "opentimestamps_btc": {
-          "status": "ANCHORED_BTC_CALENDAR",
-          "calendar": "https://a.pool.opentimestamps.org",
-          "ots_bytes": 207,
-          "ots_sha256": "0e4a4039e5c204b92f69849865c9c3cb607725fa41ac94956fa5f83776e28b87",
-          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-JP-02-1797727465449.ots"
-        }
-      }
     }
   ],
   "verified_hits": [
@@ -1987,6 +1884,112 @@
     }
   ],
   "expired_forecasts": [
+    {
+      "alert_id": "HSKG-OBS-JP-02-1797727465449",
+      "zone_id": "JP-02",
+      "region_group": "JAPAN",
+      "priority_zone": false,
+      "fault_zone": "JP-02: Sanriku & Tohoku Offshore",
+      "fault_zone_jp": "JP-02: 三陸・東北沖（宮城・岩手沖）",
+      "target_label": "Hotspot near 102 km NE of Kuji, Japan (2 eq/7d · 1 eq/24h · Max M4.4)",
+      "status": "EXPIRED_72H",
+      "stream": "ACTIVE_PRECURSOR_STREAM",
+      "scenario_tag": "LIVE",
+      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
+      "trigger_tier": "CRITICAL",
+      "sustained_cycles": 2,
+      "watch_started_at": 1797726263869,
+      "watch_started_kst": "2026-12-20 09:24:23 KST",
+      "precursor_detected_at": 1797727465449,
+      "precursor_detected_kst": "2026-12-20 09:44:25 KST",
+      "predicted_lat": 40.9039,
+      "predicted_lng": 142.1717,
+      "predicted_radius_km": 150,
+      "target_min_mag": 3.5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "is_shallow_crustal": false,
+      "min_depth_km": 53.1,
+      "est_mag_min": 4.6,
+      "est_mag_max": 5.8,
+      "est_magnitude": "M 4.6–5.8 (Target ≥ M3.5, 0–150km)",
+      "initial_gamma": 0.78,
+      "current_gamma": 0.5,
+      "lead_window_hours": 72,
+      "initial_telemetry": {
+        "events_7d": 3,
+        "events_24h": 1,
+        "hotspot_events_7d": 2,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 4.7,
+        "max_mag_24h": 4.4,
+        "hotspot_max_mag": 4.4,
+        "min_depth_km": 53.1,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 40,
+        "benioff_strain_24h": 1995.3,
+        "benioff_strain_7d": 3674.1,
+        "strain_accel_ratio": 3.8,
+        "mean_cluster_spread_km": 43.5,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.926,
+          "accel": 1,
+          "cluster": 0.503,
+          "kp": 0
+        }
+      },
+      "latest_telemetry": {
+        "events_7d": 3,
+        "events_24h": 0,
+        "hotspot_events_7d": 2,
+        "hotspot_events_24h": 0,
+        "max_mag_7d": 4.5,
+        "max_mag_24h": 0,
+        "hotspot_max_mag": 4.4,
+        "min_depth_km": 53.1,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 40,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 3674.1,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": 43.5,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.926,
+          "accel": 0,
+          "cluster": 0.503,
+          "kp": 0
+        }
+      },
+      "hskg_proof_hash": "c6b88d765e0aeb107eaf39fd2ad96be640ce8da8aa837a9adc189035ba2b7082",
+      "proof_hash_short": "0xc6b88d76…2b7082",
+      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-JP-02-1797727465449|JP-02: Sanriku & Tohoku Offshore|1797727465449|40.9039,142.1717|R<=150km|target>=M3.5|depth=0-150km|est=M4.6-5.8|gamma=0.7800",
+      "notarization": {
+        "sha256_hex": "c6b88d765e0aeb107eaf39fd2ad96be640ce8da8aa837a9adc189035ba2b7082",
+        "notarized_at_utc": "2026-12-20T00:44:26.636Z",
+        "digicert_rfc3161": {
+          "status": "GRANTED",
+          "tsa_provider": "DigiCert RFC 3161 TSA",
+          "tsa_utc_iso": "2026-12-20T00:44:25Z",
+          "tsa_utc_ms": 1797727465000,
+          "tsa_kst": "2026-12-20 09:44:25 KST",
+          "tsr_bytes": 5995,
+          "tsr_sha256": "34c2c0fa08253ac927a778d0b41b84063bd7345f0bc7546321bd3438ce15c4e4",
+          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-JP-02-1797727465449.tsr"
+        },
+        "opentimestamps_btc": {
+          "status": "ANCHORED_BTC_CALENDAR",
+          "calendar": "https://a.pool.opentimestamps.org",
+          "ots_bytes": 207,
+          "ots_sha256": "0e4a4039e5c204b92f69849865c9c3cb607725fa41ac94956fa5f83776e28b87",
+          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-JP-02-1797727465449.ots"
+        }
+      },
+      "expired_reason": "No real USGS/JMA M>=3.5 (depth 0-150km) within 150km over 72h",
+      "expired_at_utc": "2026-12-23T00:46:15.258Z",
+      "expired_at_kst": "2026-12-23 09:46:15 KST"
+    },
     {
       "alert_id": "HSKG-OBS-FZ-NZ-KERMADEC-1797712489873",
       "zone_id": "FZ-NZ-KERMADEC",
@@ -4254,19 +4257,19 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 424,
-    "total_zone_cycles": 9692,
-    "alarmed_zone_cycles": 2036,
-    "tau_alarm_fraction": 0.2101,
+    "cycles_completed": 425,
+    "total_zone_cycles": 9716,
+    "alarmed_zone_cycles": 2040,
+    "tau_alarm_fraction": 0.21,
     "nu_miss_rate": 0.8571,
-    "binomial_p_value": 0.868763
+    "binomial_p_value": 0.868498
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
-    "resolved_samples": 14,
+    "resolved_samples": 15,
     "precision_gate": {
       "target": "≥ 70% (N ≥ 30)",
-      "current": 28.6,
+      "current": 26.7,
       "pass": false
     },
     "recall_gate": {
@@ -4281,9 +4284,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2101,
+      "tau": 0.21,
       "nu": 0.8571,
-      "p_value": 0.868763,
+      "p_value": 0.868498,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -4328,12 +4331,12 @@
     "critical_threshold": 0.78,
     "target_min_mag": 3.5,
     "shallow_depth_km": 40,
-    "active_count": 2,
+    "active_count": 1,
     "pending_count": 0,
     "verified_hits_count": 1,
-    "expired_count": 1,
+    "expired_count": 2,
     "missed_count": 9,
-    "precision_pct": 50,
+    "precision_pct": 33.3,
     "recall_pct": 10,
     "mean_lead_time_hours": 6.01,
     "median_lead_time_hours": 6.01,
