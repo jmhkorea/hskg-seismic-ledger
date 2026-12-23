@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-23T07:10:41.032Z",
-  "last_cycle_kst": "2026-12-23 16:10:41 KST",
+  "last_cycle_utc": "2026-12-23T07:35:40.785Z",
+  "last_cycle_kst": "2026-12-23 16:35:40 KST",
   "live_noaa_kp": {
     "kp": 1,
-    "time_tag_utc": "2026-12-23T07:05:00"
+    "time_tag_utc": "2026-12-23T07:30:00"
   },
   "usgs_7d_event_count": 345,
   "scorecard": {
@@ -47,8 +47,8 @@
       "est_mag_min": 5.4,
       "est_mag_max": 6.3,
       "telemetry": {
-        "events_7d": 16,
-        "events_24h": 2,
+        "events_7d": 17,
+        "events_24h": 3,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.2,
@@ -1284,8 +1284,8 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 16,
-        "events_24h": 2,
+        "events_7d": 17,
+        "events_24h": 3,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.2,
@@ -3013,6 +3013,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u81e",
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "south of the Fiji Islands",
+      "official_lat": -23.7772,
+      "official_lng": 179.9064,
+      "official_mag": 4.9,
+      "official_depth_km": 521.8,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1798009852179,
+      "official_event_kst": "2026-12-23 16:10:52 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u80r",
       "zone_id": "JP-05",
       "region_group": "JAPAN",
@@ -3614,23 +3631,6 @@
       "jma_meta": null,
       "official_event_time": 1797757005246,
       "official_event_kst": "2026-12-20 17:56:45 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u7e5",
-      "zone_id": "FZ-ID-SUNDA",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "146 km WSW of Ternate, Indonesia",
-      "official_lat": 0.5122,
-      "official_lng": 126.098,
-      "official_mag": 4.9,
-      "official_depth_km": 35,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797754615179,
-      "official_event_kst": "2026-12-20 17:16:55 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     }
@@ -4257,12 +4257,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 438,
-    "total_zone_cycles": 10028,
-    "alarmed_zone_cycles": 2092,
-    "tau_alarm_fraction": 0.2086,
+    "cycles_completed": 439,
+    "total_zone_cycles": 10052,
+    "alarmed_zone_cycles": 2096,
+    "tau_alarm_fraction": 0.2085,
     "nu_miss_rate": 0.8571,
-    "binomial_p_value": 0.864749
+    "binomial_p_value": 0.864478
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -4284,9 +4284,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2086,
+      "tau": 0.2085,
       "nu": 0.8571,
-      "p_value": 0.864749,
+      "p_value": 0.864478,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
