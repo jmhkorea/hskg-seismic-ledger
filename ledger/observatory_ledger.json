@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-23T05:10:31.460Z",
-  "last_cycle_kst": "2026-12-23 14:10:31 KST",
+  "last_cycle_utc": "2026-12-23T05:36:04.603Z",
+  "last_cycle_kst": "2026-12-23 14:36:04 KST",
   "live_noaa_kp": {
     "kp": 0.33,
-    "time_tag_utc": "2026-12-23T05:05:00"
+    "time_tag_utc": "2026-12-23T05:31:00"
   },
-  "usgs_7d_event_count": 344,
+  "usgs_7d_event_count": 346,
   "scorecard": {
     "total_issued": 19,
     "active_count": 4,
@@ -347,8 +347,8 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 11,
-        "events_24h": 1,
+        "events_7d": 12,
+        "events_24h": 2,
         "hotspot_events_7d": 7,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.5,
@@ -497,8 +497,8 @@
       "est_mag_min": 5.9,
       "est_mag_max": 6.8,
       "telemetry": {
-        "events_7d": 151,
-        "events_24h": 9,
+        "events_7d": 152,
+        "events_24h": 10,
         "hotspot_events_7d": 29,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.7,
@@ -1387,8 +1387,8 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 151,
-        "events_24h": 9,
+        "events_7d": 152,
+        "events_24h": 10,
         "hotspot_events_7d": 29,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.7,
@@ -3030,6 +3030,23 @@
       "verification_status": "POST_EVENT_SYNC"
     },
     {
+      "official_event_id": "us7000u804",
+      "zone_id": "FZ-CO-ANDES",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "7 km SE of El Cacao, Panama",
+      "official_lat": 7.406,
+      "official_lng": -80.3572,
+      "official_mag": 4.7,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1797986713918,
+      "official_event_kst": "2026-12-23 09:45:13 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u7zv",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -3614,23 +3631,6 @@
       "jma_meta": null,
       "official_event_time": 1797754615179,
       "official_event_kst": "2026-12-20 17:16:55 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u7e2",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "southeast of Easter Island",
-      "official_lat": -36.1957,
-      "official_lng": -100.3591,
-      "official_mag": 4.9,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1797753670839,
-      "official_event_kst": "2026-12-20 17:01:10 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     }
@@ -4257,12 +4257,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 434,
-    "total_zone_cycles": 9932,
-    "alarmed_zone_cycles": 2076,
-    "tau_alarm_fraction": 0.209,
+    "cycles_completed": 435,
+    "total_zone_cycles": 9956,
+    "alarmed_zone_cycles": 2080,
+    "tau_alarm_fraction": 0.2089,
     "nu_miss_rate": 0.8571,
-    "binomial_p_value": 0.865829
+    "binomial_p_value": 0.865559
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -4284,9 +4284,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.209,
+      "tau": 0.2089,
       "nu": 0.8571,
-      "p_value": 0.865829,
+      "p_value": 0.865559,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
