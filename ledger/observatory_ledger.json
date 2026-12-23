@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-23T22:35:39.390Z",
-  "last_cycle_kst": "2026-12-24 07:35:39 KST",
+  "last_cycle_utc": "2026-12-23T23:09:00.628Z",
+  "last_cycle_kst": "2026-12-24 08:09:00 KST",
   "live_noaa_kp": {
     "kp": 2.33,
-    "time_tag_utc": "2026-12-23T22:32:00"
+    "time_tag_utc": "2026-12-23T23:04:00"
   },
   "usgs_7d_event_count": 368,
   "scorecard": {
@@ -16,12 +16,12 @@
     "pending_persistence_count": 0,
     "verified_hits_count": 4,
     "expired_count": 11,
-    "missed_count": 25,
+    "missed_count": 26,
     "resolved_forecasts_count": 15,
-    "total_in_zone_targets_count": 29,
+    "total_in_zone_targets_count": 30,
     "precision_pct": 26.7,
     "resolved_hit_rate_pct": 26.7,
-    "recall_pct": 13.8,
+    "recall_pct": 13.3,
     "avg_lead_time_hours": 34.33,
     "median_lead_time_hours": 34.15
   },
@@ -47,12 +47,12 @@
       "est_mag_min": 5.1,
       "est_mag_max": 6,
       "telemetry": {
-        "events_7d": 18,
-        "events_24h": 3,
+        "events_7d": 19,
+        "events_24h": 4,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.2,
-        "max_mag_24h": 4.9,
+        "max_mag_24h": 5,
         "hotspot_max_mag": 4.9,
         "min_depth_km": 393.2,
         "is_shallow_crustal": false,
@@ -297,7 +297,7 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 170,
+        "events_7d": 169,
         "events_24h": 20,
         "hotspot_events_7d": 26,
         "hotspot_events_24h": 6,
@@ -1490,12 +1490,12 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 18,
-        "events_24h": 3,
+        "events_7d": 19,
+        "events_24h": 4,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.2,
-        "max_mag_24h": 4.9,
+        "max_mag_24h": 5,
         "hotspot_max_mag": 4.9,
         "min_depth_km": 393.2,
         "is_shallow_crustal": false,
@@ -1593,7 +1593,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 170,
+        "events_7d": 169,
         "events_24h": 20,
         "hotspot_events_7d": 26,
         "hotspot_events_24h": 6,
@@ -3219,6 +3219,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u87h",
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "27 km NNW of Port-Olry, Vanuatu",
+      "official_lat": -14.8093,
+      "official_lng": 166.9776,
+      "official_mag": 5,
+      "official_depth_km": 86.7,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1798064451743,
+      "official_event_kst": "2026-12-24 07:20:51 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u87a",
       "zone_id": "FZ-NZ-KERMADEC",
       "region_group": "GLOBAL",
@@ -3813,32 +3830,6 @@
       "official_event_kst": "2026-12-21 16:23:11 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u7k7",
-      "zone_id": "JP-04",
-      "region_group": "JAPAN",
-      "official_source": "USGS / JMA / FDSN",
-      "official_place": "15 km S of Ōarai, Japan",
-      "official_lat": 36.1702,
-      "official_lng": 140.5808,
-      "official_mag": 4.6,
-      "official_depth_km": 40.2,
-      "is_shallow_crustal": false,
-      "jma_meta": {
-        "jma_id": "20261221155403",
-        "jma_place_jp": "",
-        "jma_place_en": "",
-        "jma_mag": null,
-        "jma_max_shindo": "3",
-        "jma_depth_km": null,
-        "jma_origin_iso": "2026-12-21T15:54:00+09:00",
-        "matched_live": true
-      },
-      "official_event_time": 1797836046166,
-      "official_event_kst": "2026-12-21 15:54:06 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -3864,6 +3855,29 @@
     "persistence_required_cycles": 2
   },
   "missed_events": [
+    {
+      "missed_id": "MISS-us7000u87h",
+      "status": "MISSED_NO_PRECURSOR",
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "fault_zone": "New Zealand - Tonga & Kermadec Subduction Trench",
+      "fault_zone_jp": "ニュージーランド - トンガ・ケルマデック海溝",
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "deep_focus_exception": false,
+      "official_event_id": "us7000u87h",
+      "official_source": "USGS / FDSN (M≥5.0, 0–150km)",
+      "official_place": "27 km NNW of Port-Olry, Vanuatu",
+      "official_lat": -14.8093,
+      "official_lng": 166.9776,
+      "official_mag": 5,
+      "official_depth_km": 86.7,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1798064451743,
+      "official_event_kst": "2026-12-24 07:20:51 KST",
+      "recorded_at_utc": "2026-12-23T23:09:00.628Z"
+    },
     {
       "missed_id": "MISS-us7000u85u",
       "status": "MISSED_NO_PRECURSOR",
@@ -4486,12 +4500,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 469,
-    "total_zone_cycles": 10772,
-    "alarmed_zone_cycles": 2245,
-    "tau_alarm_fraction": 0.2084,
-    "nu_miss_rate": 0.8621,
-    "binomial_p_value": 0.882136
+    "cycles_completed": 470,
+    "total_zone_cycles": 10796,
+    "alarmed_zone_cycles": 2251,
+    "tau_alarm_fraction": 0.2085,
+    "nu_miss_rate": 0.8667,
+    "binomial_p_value": 0.898195
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -4503,7 +4517,7 @@
     },
     "recall_gate": {
       "target": "≥ 60% (Global M≥5.0 / JP M≥3.5 / KR M≥3.0)",
-      "current": 13.8,
+      "current": 13.3,
       "pass": false
     },
     "lead_time_gate": {
@@ -4513,9 +4527,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2084,
-      "nu": 0.8621,
-      "p_value": 0.882136,
+      "tau": 0.2085,
+      "nu": 0.8667,
+      "p_value": 0.898195,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
