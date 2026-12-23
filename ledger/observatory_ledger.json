@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-23T22:08:56.867Z",
-  "last_cycle_kst": "2026-12-24 07:08:56 KST",
+  "last_cycle_utc": "2026-12-23T22:35:39.390Z",
+  "last_cycle_kst": "2026-12-24 07:35:39 KST",
   "live_noaa_kp": {
     "kp": 2.33,
-    "time_tag_utc": "2026-12-23T22:02:00"
+    "time_tag_utc": "2026-12-23T22:32:00"
   },
-  "usgs_7d_event_count": 369,
+  "usgs_7d_event_count": 368,
   "scorecard": {
     "total_issued": 21,
     "active_count": 6,
@@ -47,8 +47,8 @@
       "est_mag_min": 5.1,
       "est_mag_max": 6,
       "telemetry": {
-        "events_7d": 17,
-        "events_24h": 2,
+        "events_7d": 18,
+        "events_24h": 3,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.2,
@@ -288,8 +288,8 @@
       "shallow_threshold_km": 35,
       "hotspot_label": "11 km ESE of Talkeetna, Alaska",
       "gamma": 0.75,
-      "centroid_lat": 62.4339,
-      "centroid_lng": -150.3163,
+      "centroid_lat": 62.4404,
+      "centroid_lng": -150.2825,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -297,25 +297,25 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 171,
+        "events_7d": 170,
         "events_24h": 20,
-        "hotspot_events_7d": 27,
+        "hotspot_events_7d": 26,
         "hotspot_events_24h": 6,
         "max_mag_7d": 5.5,
-        "max_mag_24h": 4.5,
+        "max_mag_24h": 4.3,
         "hotspot_max_mag": 3.9,
         "min_depth_km": 0.5,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 631.5,
-        "benioff_strain_7d": 5118.9,
-        "strain_accel_ratio": 0.86,
-        "mean_cluster_spread_km": 86,
+        "benioff_strain_7d": 4820.4,
+        "strain_accel_ratio": 0.92,
+        "mean_cluster_spread_km": 88,
         "noaa_kp_index": 2.33,
         "components": {
-          "strain": 0.873,
-          "accel": 0.666,
-          "cluster": 0.742,
+          "strain": 0.867,
+          "accel": 0.679,
+          "cluster": 0.736,
           "kp": 0.311
         }
       },
@@ -1490,8 +1490,8 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 17,
-        "events_24h": 2,
+        "events_7d": 18,
+        "events_24h": 3,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.2,
@@ -1593,25 +1593,25 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 171,
+        "events_7d": 170,
         "events_24h": 20,
-        "hotspot_events_7d": 27,
+        "hotspot_events_7d": 26,
         "hotspot_events_24h": 6,
         "max_mag_7d": 5.5,
-        "max_mag_24h": 4.5,
+        "max_mag_24h": 4.3,
         "hotspot_max_mag": 3.9,
         "min_depth_km": 0.5,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 631.5,
-        "benioff_strain_7d": 5118.9,
-        "strain_accel_ratio": 0.86,
-        "mean_cluster_spread_km": 86,
+        "benioff_strain_7d": 4820.4,
+        "strain_accel_ratio": 0.92,
+        "mean_cluster_spread_km": 88,
         "noaa_kp_index": 2.33,
         "components": {
-          "strain": 0.873,
-          "accel": 0.666,
-          "cluster": 0.742,
+          "strain": 0.867,
+          "accel": 0.679,
+          "cluster": 0.736,
           "kp": 0.311
         }
       },
@@ -3219,19 +3219,19 @@
   ],
   "recent_unmatched_m45_sync": [
     {
-      "official_event_id": "aka2026zjdtlb",
-      "zone_id": "FZ-US-ALASKA",
+      "official_event_id": "us7000u87a",
+      "zone_id": "FZ-NZ-KERMADEC",
       "region_group": "GLOBAL",
       "official_source": "USGS LIVE",
-      "official_place": "96 km S of Adak, Alaska",
-      "official_lat": 51.019,
-      "official_lng": -176.394,
-      "official_mag": 4.5,
-      "official_depth_km": 14.4,
+      "official_place": "Kermadec Islands, New Zealand",
+      "official_lat": -30.1158,
+      "official_lng": -178.4153,
+      "official_mag": 4.8,
+      "official_depth_km": 10,
       "is_shallow_crustal": true,
       "jma_meta": null,
-      "official_event_time": 1798059509083,
-      "official_event_kst": "2026-12-24 05:58:29 KST",
+      "official_event_time": 1798063123595,
+      "official_event_kst": "2026-12-24 06:58:43 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     },
@@ -4486,12 +4486,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 468,
-    "total_zone_cycles": 10748,
-    "alarmed_zone_cycles": 2239,
-    "tau_alarm_fraction": 0.2083,
+    "cycles_completed": 469,
+    "total_zone_cycles": 10772,
+    "alarmed_zone_cycles": 2245,
+    "tau_alarm_fraction": 0.2084,
     "nu_miss_rate": 0.8621,
-    "binomial_p_value": 0.881886
+    "binomial_p_value": 0.882136
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -4513,9 +4513,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2083,
+      "tau": 0.2084,
       "nu": 0.8621,
-      "p_value": 0.881886,
+      "p_value": 0.882136,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -4551,7 +4551,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-24T06:50:00+09:00",
+    "latest_origin_at": "2026-12-24T07:23:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
