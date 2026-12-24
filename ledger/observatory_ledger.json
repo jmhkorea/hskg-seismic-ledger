@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-24T18:35:36.417Z",
-  "last_cycle_kst": "2026-12-25 03:35:36 KST",
+  "last_cycle_utc": "2026-12-24T19:07:56.463Z",
+  "last_cycle_kst": "2026-12-25 04:07:56 KST",
   "live_noaa_kp": {
     "kp": 5,
-    "time_tag_utc": "2026-12-24T18:32:00"
+    "time_tag_utc": "2026-12-24T19:05:00"
   },
-  "usgs_7d_event_count": 354,
+  "usgs_7d_event_count": 353,
   "scorecard": {
     "total_issued": 23,
     "active_count": 7,
@@ -4797,12 +4797,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 509,
-    "total_zone_cycles": 11732,
-    "alarmed_zone_cycles": 2512,
-    "tau_alarm_fraction": 0.2141,
+    "cycles_completed": 510,
+    "total_zone_cycles": 11756,
+    "alarmed_zone_cycles": 2519,
+    "tau_alarm_fraction": 0.2143,
     "nu_miss_rate": 0.8611,
-    "binomial_p_value": 0.909943
+    "binomial_p_value": 0.910394
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -4824,9 +4824,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2141,
+      "tau": 0.2143,
       "nu": 0.8611,
-      "p_value": 0.909943,
+      "p_value": 0.910394,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
