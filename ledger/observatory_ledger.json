@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-25T09:35:52.166Z",
-  "last_cycle_kst": "2026-12-25 18:35:52 KST",
+  "last_cycle_utc": "2026-12-25T10:09:37.814Z",
+  "last_cycle_kst": "2026-12-25 19:09:37 KST",
   "live_noaa_kp": {
     "kp": 1.33,
-    "time_tag_utc": "2026-12-25T09:33:00"
+    "time_tag_utc": "2026-12-25T10:05:00"
   },
-  "usgs_7d_event_count": 348,
+  "usgs_7d_event_count": 356,
   "scorecard": {
     "total_issued": 23,
     "active_count": 4,
@@ -427,6 +427,56 @@
       "since_full_kst": null
     },
     {
+      "zone_id": "FZ-US-ALASKA",
+      "region_group": "GLOBAL",
+      "name": "Alaska - Aleutian Subduction Trench",
+      "name_ko": "Alaska - Aleutian Subduction Trench",
+      "name_jp": "アラスカ・アリューシャン海溝",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "37 km SSW of Adak, Alaska",
+      "gamma": 0.6,
+      "centroid_lat": 51.7841,
+      "centroid_lng": -175.6437,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5.7,
+      "est_mag_max": 6.6,
+      "telemetry": {
+        "events_7d": 149,
+        "events_24h": 13,
+        "hotspot_events_7d": 24,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 5.5,
+        "max_mag_24h": 4.3,
+        "hotspot_max_mag": 5.5,
+        "min_depth_km": 1.6,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 251.2,
+        "benioff_strain_7d": 23085.4,
+        "strain_accel_ratio": 0.08,
+        "mean_cluster_spread_km": 136,
+        "noaa_kp_index": 1.33,
+        "components": {
+          "strain": 1,
+          "accel": 0.132,
+          "cluster": 0.592,
+          "kp": 0.177
+        }
+      },
+      "watch_crossed_at": null,
+      "watch_since_label": null,
+      "watch_since_full_kst": null,
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
       "zone_id": "FZ-ID-SUNDA",
       "region_group": "GLOBAL",
       "name": "Indonesia - Sunda Arc & Banda Sea Subduction",
@@ -566,56 +616,6 @@
           "strain": 1,
           "accel": 0,
           "cluster": 0.624,
-          "kp": 0.177
-        }
-      },
-      "watch_crossed_at": null,
-      "watch_since_label": null,
-      "watch_since_full_kst": null,
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "FZ-US-ALASKA",
-      "region_group": "GLOBAL",
-      "name": "Alaska - Aleutian Subduction Trench",
-      "name_ko": "Alaska - Aleutian Subduction Trench",
-      "name_jp": "アラスカ・アリューシャン海溝",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "37 km SSW of Adak, Alaska",
-      "gamma": 0.56,
-      "centroid_lat": 51.8255,
-      "centroid_lng": -175.6068,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5.7,
-      "est_mag_max": 6.6,
-      "telemetry": {
-        "events_7d": 140,
-        "events_24h": 5,
-        "hotspot_events_7d": 22,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 5.5,
-        "max_mag_24h": 4,
-        "hotspot_max_mag": 5.5,
-        "min_depth_km": 1.6,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 21992.8,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 141.9,
-        "noaa_kp_index": 1.33,
-        "components": {
-          "strain": 1,
-          "accel": 0,
-          "cluster": 0.574,
           "kp": 0.177
         }
       },
@@ -4893,12 +4893,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 539,
-    "total_zone_cycles": 12452,
-    "alarmed_zone_cycles": 2686,
-    "tau_alarm_fraction": 0.2157,
+    "cycles_completed": 540,
+    "total_zone_cycles": 12476,
+    "alarmed_zone_cycles": 2690,
+    "tau_alarm_fraction": 0.2156,
     "nu_miss_rate": 0.8718,
-    "binomial_p_value": 0.944127
+    "binomial_p_value": 0.943966
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -4920,9 +4920,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2157,
+      "tau": 0.2156,
       "nu": 0.8718,
-      "p_value": 0.944127,
+      "p_value": 0.943966,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
