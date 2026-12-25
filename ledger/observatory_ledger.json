@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-25T13:35:40.930Z",
-  "last_cycle_kst": "2026-12-25 22:35:40 KST",
+  "last_cycle_utc": "2026-12-25T14:09:34.608Z",
+  "last_cycle_kst": "2026-12-25 23:09:34 KST",
   "live_noaa_kp": {
     "kp": 2.33,
-    "time_tag_utc": "2026-12-25T13:32:00"
+    "time_tag_utc": "2026-12-25T14:05:00"
   },
-  "usgs_7d_event_count": 355,
+  "usgs_7d_event_count": 354,
   "scorecard": {
     "total_issued": 23,
     "active_count": 4,
@@ -98,7 +98,7 @@
       "est_mag_max": 6.2,
       "telemetry": {
         "events_7d": 9,
-        "events_24h": 3,
+        "events_24h": 2,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.1,
@@ -288,8 +288,8 @@
       "shallow_threshold_km": 35,
       "hotspot_label": "16 km NW of Pinnacles, CA",
       "gamma": 0.66,
-      "centroid_lat": 36.9198,
-      "centroid_lng": -121.3277,
+      "centroid_lat": 36.9438,
+      "centroid_lng": -121.3239,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -297,9 +297,9 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 27,
+        "events_7d": 26,
         "events_24h": 2,
-        "hotspot_events_7d": 11,
+        "hotspot_events_7d": 10,
         "hotspot_events_24h": 1,
         "max_mag_7d": 3.8,
         "max_mag_24h": 3.6,
@@ -308,14 +308,14 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 501.2,
-        "benioff_strain_7d": 2966.2,
-        "strain_accel_ratio": 1.18,
-        "mean_cluster_spread_km": 86.7,
+        "benioff_strain_7d": 2891.2,
+        "strain_accel_ratio": 1.21,
+        "mean_cluster_spread_km": 84.8,
         "noaa_kp_index": 2.33,
         "components": {
-          "strain": 0.817,
-          "accel": 0.408,
-          "cluster": 0.74,
+          "strain": 0.814,
+          "accel": 0.416,
+          "cluster": 0.746,
           "kp": 0.311
         }
       },
@@ -436,10 +436,10 @@
       "watch_threshold": 0.75,
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
-      "hotspot_label": "11 km ESE of Talkeetna, Alaska",
-      "gamma": 0.6,
-      "centroid_lat": 62.445,
-      "centroid_lng": -150.2821,
+      "hotspot_label": "9 km SSE of Susitna North, Alaska",
+      "gamma": 0.59,
+      "centroid_lat": 62.2424,
+      "centroid_lng": -150.0602,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -449,7 +449,7 @@
       "telemetry": {
         "events_7d": 154,
         "events_24h": 11,
-        "hotspot_events_7d": 27,
+        "hotspot_events_7d": 28,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.5,
         "max_mag_24h": 4.3,
@@ -458,14 +458,14 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 89.1,
-        "benioff_strain_7d": 4074.4,
-        "strain_accel_ratio": 0.15,
-        "mean_cluster_spread_km": 87.4,
+        "benioff_strain_7d": 3883.7,
+        "strain_accel_ratio": 0.16,
+        "mean_cluster_spread_km": 92.5,
         "noaa_kp_index": 2.33,
         "components": {
-          "strain": 0.849,
-          "accel": 0.151,
-          "cluster": 0.738,
+          "strain": 0.845,
+          "accel": 0.153,
+          "cluster": 0.723,
           "kp": 0.311
         }
       },
@@ -1285,7 +1285,7 @@
       },
       "latest_telemetry": {
         "events_7d": 9,
-        "events_24h": 3,
+        "events_24h": 2,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.1,
@@ -1490,9 +1490,9 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 27,
+        "events_7d": 26,
         "events_24h": 2,
-        "hotspot_events_7d": 11,
+        "hotspot_events_7d": 10,
         "hotspot_events_24h": 1,
         "max_mag_7d": 3.8,
         "max_mag_24h": 3.6,
@@ -1501,14 +1501,14 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 501.2,
-        "benioff_strain_7d": 2966.2,
-        "strain_accel_ratio": 1.18,
-        "mean_cluster_spread_km": 86.7,
+        "benioff_strain_7d": 2891.2,
+        "strain_accel_ratio": 1.21,
+        "mean_cluster_spread_km": 84.8,
         "noaa_kp_index": 2.33,
         "components": {
-          "strain": 0.817,
-          "accel": 0.408,
-          "cluster": 0.74,
+          "strain": 0.814,
+          "accel": 0.416,
+          "cluster": 0.746,
           "kp": 0.311
         }
       },
@@ -4893,12 +4893,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 547,
-    "total_zone_cycles": 12644,
-    "alarmed_zone_cycles": 2718,
-    "tau_alarm_fraction": 0.215,
+    "cycles_completed": 548,
+    "total_zone_cycles": 12668,
+    "alarmed_zone_cycles": 2722,
+    "tau_alarm_fraction": 0.2149,
     "nu_miss_rate": 0.8718,
-    "binomial_p_value": 0.94299
+    "binomial_p_value": 0.942826
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -4920,9 +4920,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.215,
+      "tau": 0.2149,
       "nu": 0.8718,
-      "p_value": 0.94299,
+      "p_value": 0.942826,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
