@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-26T07:09:57.889Z",
-  "last_cycle_kst": "2026-12-26 16:09:57 KST",
+  "last_cycle_utc": "2026-12-26T07:35:33.965Z",
+  "last_cycle_kst": "2026-12-26 16:35:33 KST",
   "live_noaa_kp": {
     "kp": 1,
-    "time_tag_utc": "2026-12-26T07:06:00"
+    "time_tag_utc": "2026-12-26T07:31:00"
   },
-  "usgs_7d_event_count": 371,
+  "usgs_7d_event_count": 372,
   "scorecard": {
     "total_issued": 24,
     "active_count": 4,
@@ -48,7 +48,7 @@
       "est_mag_max": 5.9,
       "telemetry": {
         "events_7d": 179,
-        "events_24h": 25,
+        "events_24h": 24,
         "hotspot_events_7d": 19,
         "hotspot_events_24h": 4,
         "max_mag_7d": 5.5,
@@ -75,6 +75,56 @@
       "threshold_crossed_at": 1798241736732,
       "since_label": "Since 08:35 KST",
       "since_full_kst": "2026-12-26 08:35:36 KST"
+    },
+    {
+      "zone_id": "FZ-PG-MELANESIA",
+      "region_group": "GLOBAL",
+      "name": "Papua New Guinea & Solomon Islands Arc",
+      "name_ko": "Papua New Guinea & Solomon Islands Arc",
+      "name_jp": "パプアニューギニア・ソロモン諸島弧",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "183 km SE of Gizo, Solomon Islands",
+      "gamma": 0.81,
+      "centroid_lat": -9.068,
+      "centroid_lng": 158.1128,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.25,
+      "est_mag_min": 5.3,
+      "est_mag_max": 6.2,
+      "telemetry": {
+        "events_7d": 10,
+        "events_24h": 2,
+        "hotspot_events_7d": 2,
+        "hotspot_events_24h": 2,
+        "max_mag_7d": 5.1,
+        "max_mag_24h": 5.1,
+        "hotspot_max_mag": 5.1,
+        "min_depth_km": 10,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 9501.8,
+        "benioff_strain_7d": 9501.8,
+        "strain_accel_ratio": 7,
+        "mean_cluster_spread_km": 18.5,
+        "noaa_kp_index": 1,
+        "components": {
+          "strain": 0.936,
+          "accel": 1,
+          "cluster": 0.578,
+          "kp": 0.133
+        }
+      },
+      "watch_crossed_at": 1798270533965,
+      "watch_since_label": "WATCH Since 16:35 KST",
+      "watch_since_full_kst": "2026-12-26 16:35:33 KST",
+      "threshold_crossed_at": 1798270533965,
+      "since_label": "Since 16:35 KST",
+      "since_full_kst": "2026-12-26 16:35:33 KST"
     },
     {
       "zone_id": "JP-09",
@@ -466,56 +516,6 @@
           "strain": 1,
           "accel": 0,
           "cluster": 0.624,
-          "kp": 0.133
-        }
-      },
-      "watch_crossed_at": null,
-      "watch_since_label": null,
-      "watch_since_full_kst": null,
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
-      "zone_id": "FZ-PG-MELANESIA",
-      "region_group": "GLOBAL",
-      "name": "Papua New Guinea & Solomon Islands Arc",
-      "name_ko": "Papua New Guinea & Solomon Islands Arc",
-      "name_jp": "パプアニューギニア・ソロモン諸島弧",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "130 km S of Kokopo, Papua New Guinea",
-      "gamma": 0.56,
-      "centroid_lat": -5.5969,
-      "centroid_lng": 152.1256,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.25,
-      "est_mag_min": 5.3,
-      "est_mag_max": 6.2,
-      "telemetry": {
-        "events_7d": 9,
-        "events_24h": 1,
-        "hotspot_events_7d": 3,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 5.1,
-        "max_mag_24h": 5.1,
-        "hotspot_max_mag": 5.1,
-        "min_depth_km": 10,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 15738.3,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 41.4,
-        "noaa_kp_index": 1,
-        "components": {
-          "strain": 0.988,
-          "accel": 0,
-          "cluster": 0.601,
           "kp": 0.133
         }
       },
@@ -1285,7 +1285,7 @@
       },
       "latest_telemetry": {
         "events_7d": 179,
-        "events_24h": 25,
+        "events_24h": 24,
         "hotspot_events_7d": 19,
         "hotspot_events_24h": 4,
         "max_mag_7d": 5.5,
@@ -1361,7 +1361,7 @@
       "est_mag_max": 6.2,
       "est_magnitude": "M 5.3–6.2 (Target ≥ M5.0, 0–150km)",
       "initial_gamma": 0.86,
-      "current_gamma": 0.56,
+      "current_gamma": 0.81,
       "lead_window_hours": 72,
       "initial_telemetry": {
         "events_7d": 9,
@@ -1387,25 +1387,25 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 9,
-        "events_24h": 1,
-        "hotspot_events_7d": 3,
-        "hotspot_events_24h": 0,
+        "events_7d": 10,
+        "events_24h": 2,
+        "hotspot_events_7d": 2,
+        "hotspot_events_24h": 2,
         "max_mag_7d": 5.1,
         "max_mag_24h": 5.1,
         "hotspot_max_mag": 5.1,
         "min_depth_km": 10,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 15738.3,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 41.4,
+        "benioff_strain_24h": 9501.8,
+        "benioff_strain_7d": 9501.8,
+        "strain_accel_ratio": 7,
+        "mean_cluster_spread_km": 18.5,
         "noaa_kp_index": 1,
         "components": {
-          "strain": 0.988,
-          "accel": 0,
-          "cluster": 0.601,
+          "strain": 0.936,
+          "accel": 1,
+          "cluster": 0.578,
           "kp": 0.133
         }
       },
@@ -3498,6 +3498,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u8ly",
+      "zone_id": "FZ-PG-MELANESIA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "183 km SE of Gizo, Solomon Islands",
+      "official_lat": -9.2832,
+      "official_lng": 158.0181,
+      "official_mag": 4.6,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1798261502791,
+      "official_event_kst": "2026-12-26 14:05:02 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u8l1",
       "zone_id": "JP-09",
       "region_group": "JAPAN",
@@ -4108,23 +4125,6 @@
       "jma_meta": null,
       "official_event_time": 1798027126677,
       "official_event_kst": "2026-12-23 20:58:46 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u820",
-      "zone_id": "FZ-CL-ATACAMA",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "99 km E of La Tirana, Chile",
-      "official_lat": -20.3034,
-      "official_lng": -68.7062,
-      "official_mag": 4.6,
-      "official_depth_km": 122.8,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1798017072351,
-      "official_event_kst": "2026-12-23 18:11:12 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     }
@@ -5063,12 +5063,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 582,
-    "total_zone_cycles": 13484,
-    "alarmed_zone_cycles": 2858,
-    "tau_alarm_fraction": 0.212,
+    "cycles_completed": 583,
+    "total_zone_cycles": 13508,
+    "alarmed_zone_cycles": 2862,
+    "tau_alarm_fraction": 0.2119,
     "nu_miss_rate": 0.878,
-    "binomial_p_value": 0.953677
+    "binomial_p_value": 0.953535
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -5090,9 +5090,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.212,
+      "tau": 0.2119,
       "nu": 0.878,
-      "p_value": 0.953677,
+      "p_value": 0.953535,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
