@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-26T21:07:40.827Z",
-  "last_cycle_kst": "2026-12-27 06:07:40 KST",
+  "last_cycle_utc": "2026-12-26T21:35:14.320Z",
+  "last_cycle_kst": "2026-12-27 06:35:14 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-26T21:03:00"
+    "time_tag_utc": "2026-12-26T21:30:00"
   },
-  "usgs_7d_event_count": 355,
+  "usgs_7d_event_count": 356,
   "scorecard": {
     "total_issued": 24,
     "active_count": 3,
@@ -86,10 +86,10 @@
       "watch_threshold": 0.75,
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
-      "hotspot_label": "199 km N of Palu, Indonesia",
+      "hotspot_label": "190 km SSE of Baubau, Indonesia",
       "gamma": 0.73,
-      "centroid_lat": 0.8933,
-      "centroid_lng": 119.93,
+      "centroid_lat": -6.9537,
+      "centroid_lng": 123.4662,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -97,15 +97,15 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 14,
-        "events_24h": 2,
+        "events_7d": 15,
+        "events_24h": 3,
         "hotspot_events_7d": 1,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.5,
         "max_mag_24h": 5.5,
         "hotspot_max_mag": 5.5,
-        "min_depth_km": 35,
-        "is_shallow_crustal": true,
+        "min_depth_km": 639.4,
+        "is_shallow_crustal": false,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 13335.2,
         "benioff_strain_7d": 13335.2,
@@ -397,8 +397,8 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 169,
-        "events_24h": 9,
+        "events_7d": 170,
+        "events_24h": 10,
         "hotspot_events_7d": 23,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.5,
@@ -548,11 +548,11 @@
       "est_mag_max": 6.3,
       "telemetry": {
         "events_7d": 14,
-        "events_24h": 1,
+        "events_24h": 0,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.2,
-        "max_mag_24h": 4.4,
+        "max_mag_24h": 0,
         "hotspot_max_mag": 5.2,
         "min_depth_km": 10,
         "is_shallow_crustal": true,
@@ -897,7 +897,7 @@
       "est_mag_min": 4.7,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 2,
+        "events_7d": 1,
         "events_24h": 0,
         "hotspot_events_7d": 1,
         "hotspot_events_24h": 0,
@@ -1284,8 +1284,8 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 169,
-        "events_24h": 9,
+        "events_7d": 170,
+        "events_24h": 10,
         "hotspot_events_7d": 23,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.5,
@@ -3501,6 +3501,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u8pf",
+      "zone_id": "FZ-ID-SUNDA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "190 km SSE of Baubau, Indonesia",
+      "official_lat": -6.9537,
+      "official_lng": 123.4662,
+      "official_mag": 5.5,
+      "official_depth_km": 639.4,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1798319317510,
+      "official_event_kst": "2026-12-27 06:08:37 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u8nl",
       "zone_id": "FZ-CL-ATACAMA",
       "region_group": "GLOBAL",
@@ -4111,23 +4128,6 @@
       "jma_meta": null,
       "official_event_time": 1798041424809,
       "official_event_kst": "2026-12-24 00:57:04 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u837",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "Southwest Indian Ridge",
-      "official_lat": -31.2604,
-      "official_lng": 58.4561,
-      "official_mag": 5,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1798036702906,
-      "official_event_kst": "2026-12-23 23:38:22 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     }
@@ -5112,12 +5112,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 610,
-    "total_zone_cycles": 14156,
-    "alarmed_zone_cycles": 2947,
-    "tau_alarm_fraction": 0.2082,
+    "cycles_completed": 611,
+    "total_zone_cycles": 14180,
+    "alarmed_zone_cycles": 2950,
+    "tau_alarm_fraction": 0.208,
     "nu_miss_rate": 0.8837,
-    "binomial_p_value": 0.96115
+    "binomial_p_value": 0.960895
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -5139,9 +5139,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2082,
+      "tau": 0.208,
       "nu": 0.8837,
-      "p_value": 0.96115,
+      "p_value": 0.960895,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -5177,7 +5177,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-26T16:44:00+09:00",
+    "latest_origin_at": "2026-12-27T06:06:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
