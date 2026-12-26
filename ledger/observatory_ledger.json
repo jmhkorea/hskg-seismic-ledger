@@ -3,25 +3,25 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-26T03:10:57.136Z",
-  "last_cycle_kst": "2026-12-26 12:10:57 KST",
+  "last_cycle_utc": "2026-12-26T03:36:07.781Z",
+  "last_cycle_kst": "2026-12-26 12:36:07 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-26T03:06:00"
+    "time_tag_utc": "2026-12-26T03:32:00"
   },
-  "usgs_7d_event_count": 366,
+  "usgs_7d_event_count": 368,
   "scorecard": {
     "total_issued": 24,
     "active_count": 4,
     "pending_persistence_count": 0,
     "verified_hits_count": 5,
     "expired_count": 15,
-    "missed_count": 35,
+    "missed_count": 36,
     "resolved_forecasts_count": 20,
-    "total_in_zone_targets_count": 40,
+    "total_in_zone_targets_count": 41,
     "precision_pct": 25,
     "resolved_hit_rate_pct": 25,
-    "recall_pct": 12.5,
+    "recall_pct": 12.2,
     "avg_lead_time_hours": 31.23,
     "median_lead_time_hours": 18.85
   },
@@ -48,7 +48,7 @@
       "est_mag_max": 5.9,
       "telemetry": {
         "events_7d": 171,
-        "events_24h": 23,
+        "events_24h": 22,
         "hotspot_events_7d": 19,
         "hotspot_events_24h": 5,
         "max_mag_7d": 5.5,
@@ -125,6 +125,56 @@
       "threshold_crossed_at": 1798236515863,
       "since_label": "Since 07:08 KST",
       "since_full_kst": "2026-12-26 07:08:35 KST"
+    },
+    {
+      "zone_id": "JP-09",
+      "region_group": "JAPAN",
+      "name": "JP-09: Kyushu & Hyuga-nada",
+      "name_ko": "JP-09: 규슈·휴가나다 해역",
+      "name_jp": "JP-09: 九州・日向灘",
+      "priority_zone": false,
+      "watch_threshold": 0.72,
+      "auto_issue_threshold": 0.78,
+      "shallow_threshold_km": 40,
+      "hotspot_label": "23 km SE of Kushima, Japan",
+      "gamma": 0.71,
+      "centroid_lat": 31.3369,
+      "centroid_lng": 131.4107,
+      "target_min_mag": 3.5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 3.85,
+      "est_mag_min": 4.8,
+      "est_mag_max": 6,
+      "telemetry": {
+        "events_7d": 1,
+        "events_24h": 1,
+        "hotspot_events_7d": 1,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 4.6,
+        "max_mag_24h": 4.6,
+        "hotspot_max_mag": 4.6,
+        "min_depth_km": 48.7,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 40,
+        "benioff_strain_24h": 2818.4,
+        "benioff_strain_7d": 2818.4,
+        "strain_accel_ratio": 7,
+        "mean_cluster_spread_km": 0,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.896,
+          "accel": 1,
+          "cluster": 0.2,
+          "kp": 0
+        }
+      },
+      "watch_crossed_at": null,
+      "watch_since_label": null,
+      "watch_since_full_kst": null,
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
     },
     {
       "zone_id": "JP-10",
@@ -297,8 +347,8 @@
       "est_mag_min": 5.9,
       "est_mag_max": 6.8,
       "telemetry": {
-        "events_7d": 14,
-        "events_24h": 2,
+        "events_7d": 15,
+        "events_24h": 3,
         "hotspot_events_7d": 6,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.7,
@@ -1027,56 +1077,6 @@
       "since_full_kst": null
     },
     {
-      "zone_id": "JP-09",
-      "region_group": "JAPAN",
-      "name": "JP-09: Kyushu & Hyuga-nada",
-      "name_ko": "JP-09: 규슈·휴가나다 해역",
-      "name_jp": "JP-09: 九州・日向灘",
-      "priority_zone": false,
-      "watch_threshold": 0.72,
-      "auto_issue_threshold": 0.78,
-      "shallow_threshold_km": 40,
-      "hotspot_label": "JP-09: Kyushu & Hyuga-nada",
-      "gamma": 0.06,
-      "centroid_lat": 32.1,
-      "centroid_lng": 131.6,
-      "target_min_mag": 3.5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 3.85,
-      "est_mag_min": 3.5,
-      "est_mag_max": 4.7,
-      "telemetry": {
-        "events_7d": 0,
-        "events_24h": 0,
-        "hotspot_events_7d": 0,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 0,
-        "max_mag_24h": 0,
-        "hotspot_max_mag": 0,
-        "min_depth_km": null,
-        "is_shallow_crustal": false,
-        "shallow_threshold_km": 40,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 0,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": null,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0,
-          "accel": 0,
-          "cluster": 0,
-          "kp": 0
-        }
-      },
-      "watch_crossed_at": null,
-      "watch_since_label": null,
-      "watch_since_full_kst": null,
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
       "zone_id": "FZ-KR-PENINSULA",
       "region_group": "KOREA",
       "name": "Korea - Korean Peninsula & East/South Sea Faults",
@@ -1285,7 +1285,7 @@
       },
       "latest_telemetry": {
         "events_7d": 171,
-        "events_24h": 23,
+        "events_24h": 22,
         "hotspot_events_7d": 19,
         "hotspot_events_24h": 5,
         "max_mag_7d": 5.5,
@@ -3498,6 +3498,32 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u8l1",
+      "zone_id": "JP-09",
+      "region_group": "JAPAN",
+      "official_source": "USGS / JMA / FDSN",
+      "official_place": "23 km SE of Kushima, Japan",
+      "official_lat": 31.3369,
+      "official_lng": 131.4107,
+      "official_mag": 4.6,
+      "official_depth_km": 48.7,
+      "is_shallow_crustal": false,
+      "jma_meta": {
+        "jma_id": "20261226105400",
+        "jma_place_jp": "大隅半島東方沖",
+        "jma_place_en": "Off the east Coast of Osumi Peninsula",
+        "jma_mag": 4.2,
+        "jma_max_shindo": "2",
+        "jma_depth_km": 20,
+        "jma_origin_iso": "2026-12-26T10:54:00+09:00",
+        "matched_live": true
+      },
+      "official_event_time": 1798250036838,
+      "official_event_kst": "2026-12-26 10:53:56 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u8jv",
       "zone_id": "FZ-ID-SUNDA",
       "region_group": "GLOBAL",
@@ -4101,23 +4127,6 @@
       "official_event_kst": "2026-12-23 18:11:12 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u81e",
-      "zone_id": "FZ-NZ-KERMADEC",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "south of the Fiji Islands",
-      "official_lat": -23.7772,
-      "official_lng": 179.9064,
-      "official_mag": 4.9,
-      "official_depth_km": 521.8,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1798009852179,
-      "official_event_kst": "2026-12-23 16:10:52 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -4143,6 +4152,38 @@
     "persistence_required_cycles": 2
   },
   "missed_events": [
+    {
+      "missed_id": "MISS-us7000u8l1",
+      "status": "MISSED_NO_PRECURSOR",
+      "zone_id": "JP-09",
+      "region_group": "JAPAN",
+      "fault_zone": "JP-09: Kyushu & Hyuga-nada",
+      "fault_zone_jp": "JP-09: 九州・日向灘",
+      "target_min_mag": 3.5,
+      "target_max_depth_km": 150,
+      "deep_focus_exception": false,
+      "official_event_id": "us7000u8l1",
+      "official_source": "USGS / JMA / FDSN (JP M≥3.5, 0–150km)",
+      "official_place": "23 km SE of Kushima, Japan",
+      "official_lat": 31.3369,
+      "official_lng": 131.4107,
+      "official_mag": 4.6,
+      "official_depth_km": 48.7,
+      "is_shallow_crustal": false,
+      "jma_meta": {
+        "jma_id": "20261226105400",
+        "jma_place_jp": "大隅半島東方沖",
+        "jma_place_en": "Off the east Coast of Osumi Peninsula",
+        "jma_mag": 4.2,
+        "jma_max_shindo": "2",
+        "jma_depth_km": 20,
+        "jma_origin_iso": "2026-12-26T10:54:00+09:00",
+        "matched_live": true
+      },
+      "official_event_time": 1798250036838,
+      "official_event_kst": "2026-12-26 10:53:56 KST",
+      "recorded_at_utc": "2026-12-26T03:36:07.781Z"
+    },
     {
       "missed_id": "MISS-us7000u8jv",
       "status": "MISSED_NO_PRECURSOR",
@@ -5022,12 +5063,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 574,
-    "total_zone_cycles": 13292,
-    "alarmed_zone_cycles": 2826,
-    "tau_alarm_fraction": 0.2126,
-    "nu_miss_rate": 0.875,
-    "binomial_p_value": 0.947252
+    "cycles_completed": 575,
+    "total_zone_cycles": 13316,
+    "alarmed_zone_cycles": 2830,
+    "tau_alarm_fraction": 0.2125,
+    "nu_miss_rate": 0.878,
+    "binomial_p_value": 0.954385
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -5039,7 +5080,7 @@
     },
     "recall_gate": {
       "target": "≥ 60% (Global M≥5.0 / JP M≥3.5 / KR M≥3.0)",
-      "current": 12.5,
+      "current": 12.2,
       "pass": false
     },
     "lead_time_gate": {
@@ -5049,9 +5090,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2126,
-      "nu": 0.875,
-      "p_value": 0.947252,
+      "tau": 0.2125,
+      "nu": 0.878,
+      "p_value": 0.954385,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -5087,7 +5128,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-26T10:54:00+09:00",
+    "latest_origin_at": "2026-12-26T12:30:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
@@ -5100,16 +5141,16 @@
     "pending_count": 0,
     "verified_hits_count": 1,
     "expired_count": 3,
-    "missed_count": 13,
+    "missed_count": 14,
     "precision_pct": 25,
-    "recall_pct": 7.1,
+    "recall_pct": 6.7,
     "mean_lead_time_hours": 6.01,
     "median_lead_time_hours": 6.01,
     "peak_zone": {
-      "zone_id": "JP-10",
-      "name": "JP-10: Ryukyu Trench & Okinawa",
-      "name_jp": "JP-10: 琉球海溝・沖縄・宮古島近海",
-      "gamma": 0.69
+      "zone_id": "JP-09",
+      "name": "JP-09: Kyushu & Hyuga-nada",
+      "name_jp": "JP-09: 九州・日向灘",
+      "gamma": 0.71
     },
     "priority_zones": [
       {
