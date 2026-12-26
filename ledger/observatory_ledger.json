@@ -3,24 +3,24 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-26T09:35:22.364Z",
-  "last_cycle_kst": "2026-12-26 18:35:22 KST",
+  "last_cycle_utc": "2026-12-26T10:08:34.832Z",
+  "last_cycle_kst": "2026-12-26 19:08:34 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-26T09:30:00"
+    "time_tag_utc": "2026-12-26T10:04:00"
   },
   "usgs_7d_event_count": 371,
   "scorecard": {
     "total_issued": 24,
-    "active_count": 4,
+    "active_count": 3,
     "pending_persistence_count": 0,
     "verified_hits_count": 5,
-    "expired_count": 15,
+    "expired_count": 16,
     "missed_count": 37,
-    "resolved_forecasts_count": 20,
+    "resolved_forecasts_count": 21,
     "total_in_zone_targets_count": 42,
-    "precision_pct": 25,
-    "resolved_hit_rate_pct": 25,
+    "precision_pct": 23.8,
+    "resolved_hit_rate_pct": 23.8,
     "recall_pct": 11.9,
     "avg_lead_time_hours": 31.23,
     "median_lead_time_hours": 18.85
@@ -48,7 +48,7 @@
       "est_mag_max": 5.9,
       "telemetry": {
         "events_7d": 178,
-        "events_24h": 22,
+        "events_24h": 21,
         "hotspot_events_7d": 19,
         "hotspot_events_24h": 4,
         "max_mag_7d": 5.5,
@@ -1285,7 +1285,7 @@
       },
       "latest_telemetry": {
         "events_7d": 178,
-        "events_24h": 22,
+        "events_24h": 21,
         "hotspot_events_7d": 19,
         "hotspot_events_24h": 4,
         "max_mag_7d": 5.5,
@@ -1534,109 +1534,6 @@
           "ots_bytes": 137,
           "ots_sha256": "d296fc371a542bb84dcc5e443a62d3d49db5a3efafc4cec887985795b9a15edc",
           "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-JP-04-1798089017213.ots"
-        }
-      }
-    },
-    {
-      "alert_id": "HSKG-OBS-FZ-US-SAF-1798018540867",
-      "zone_id": "FZ-US-SAF",
-      "region_group": "GLOBAL",
-      "priority_zone": false,
-      "fault_zone": "California & Baja - San Andreas Fault System",
-      "fault_zone_jp": "カリフォルニア - サンアンドレアス断層系",
-      "target_label": "Hotspot near 16 km NW of Pinnacles, CA (9 eq/7d · 4 eq/24h · Max M3.9 · SHALLOW 3.6km)",
-      "status": "PRECURSOR_ISSUED",
-      "stream": "ACTIVE_PRECURSOR_STREAM",
-      "scenario_tag": "LIVE",
-      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
-      "trigger_tier": "CRITICAL",
-      "sustained_cycles": 2,
-      "watch_started_at": 1797991987799,
-      "watch_started_kst": "2026-12-23 11:13:07 KST",
-      "precursor_detected_at": 1798018540867,
-      "precursor_detected_kst": "2026-12-23 18:35:40 KST",
-      "predicted_lat": 36.6192,
-      "predicted_lng": -121.3462,
-      "predicted_radius_km": 150,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "is_shallow_crustal": true,
-      "min_depth_km": 3.6,
-      "est_mag_min": 5,
-      "est_mag_max": 5.9,
-      "est_magnitude": "M 5.0–5.9 (Target ≥ M5.0, 0–150km)",
-      "initial_gamma": 0.8,
-      "current_gamma": 0.67,
-      "lead_window_hours": 72,
-      "initial_telemetry": {
-        "events_7d": 24,
-        "events_24h": 7,
-        "hotspot_events_7d": 9,
-        "hotspot_events_24h": 4,
-        "max_mag_7d": 3.9,
-        "max_mag_24h": 3.7,
-        "hotspot_max_mag": 3.9,
-        "min_depth_km": 3.6,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 1002.1,
-        "benioff_strain_7d": 2901.9,
-        "strain_accel_ratio": 2.42,
-        "mean_cluster_spread_km": 83.6,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.815,
-          "accel": 1,
-          "cluster": 0.749,
-          "kp": 0
-        }
-      },
-      "latest_telemetry": {
-        "events_7d": 25,
-        "events_24h": 2,
-        "hotspot_events_7d": 11,
-        "hotspot_events_24h": 2,
-        "max_mag_7d": 3.8,
-        "max_mag_24h": 3.5,
-        "hotspot_max_mag": 3.8,
-        "min_depth_km": 1.4,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 571.3,
-        "benioff_strain_7d": 3336.6,
-        "strain_accel_ratio": 1.2,
-        "mean_cluster_spread_km": 90.3,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 0.829,
-          "accel": 0.525,
-          "cluster": 0.729,
-          "kp": 0
-        }
-      },
-      "hskg_proof_hash": "feb9d1c383cb247bfcb0cc75b2310fffd9cbdbb3a8fa2bc2f15623be4d5ae835",
-      "proof_hash_short": "0xfeb9d1c3…5ae835",
-      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-FZ-US-SAF-1798018540867|California & Baja - San Andreas Fault System|1798018540867|36.6192,-121.3462|R<=150km|target>=M5.0|depth=0-150km|est=M5.0-5.9|gamma=0.8000",
-      "notarization": {
-        "sha256_hex": "feb9d1c383cb247bfcb0cc75b2310fffd9cbdbb3a8fa2bc2f15623be4d5ae835",
-        "notarized_at_utc": "2026-12-23T09:35:41.832Z",
-        "digicert_rfc3161": {
-          "status": "GRANTED",
-          "tsa_provider": "DigiCert RFC 3161 TSA",
-          "tsa_utc_iso": "2026-12-23T09:35:41Z",
-          "tsa_utc_ms": 1798018541000,
-          "tsa_kst": "2026-12-23 18:35:41 KST",
-          "tsr_bytes": 5996,
-          "tsr_sha256": "c782bacca1e42a0bfb8b0aa7ac922ed6f54b0d34090b2f58cd7b35d9ed1a56a6",
-          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-US-SAF-1798018540867.tsr"
-        },
-        "opentimestamps_btc": {
-          "status": "ANCHORED_BTC_CALENDAR",
-          "calendar": "https://a.pool.opentimestamps.org",
-          "ots_bytes": 242,
-          "ots_sha256": "87b7629e33aaaec0c4bb3d144bcdc5eb7bf77a7e141781471e1a86e8a2c142fa",
-          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-US-SAF-1798018540867.ots"
         }
       }
     }
@@ -1945,6 +1842,112 @@
     }
   ],
   "expired_forecasts": [
+    {
+      "alert_id": "HSKG-OBS-FZ-US-SAF-1798018540867",
+      "zone_id": "FZ-US-SAF",
+      "region_group": "GLOBAL",
+      "priority_zone": false,
+      "fault_zone": "California & Baja - San Andreas Fault System",
+      "fault_zone_jp": "カリフォルニア - サンアンドレアス断層系",
+      "target_label": "Hotspot near 16 km NW of Pinnacles, CA (9 eq/7d · 4 eq/24h · Max M3.9 · SHALLOW 3.6km)",
+      "status": "EXPIRED_72H",
+      "stream": "ACTIVE_PRECURSOR_STREAM",
+      "scenario_tag": "LIVE",
+      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
+      "trigger_tier": "CRITICAL",
+      "sustained_cycles": 2,
+      "watch_started_at": 1797991987799,
+      "watch_started_kst": "2026-12-23 11:13:07 KST",
+      "precursor_detected_at": 1798018540867,
+      "precursor_detected_kst": "2026-12-23 18:35:40 KST",
+      "predicted_lat": 36.6192,
+      "predicted_lng": -121.3462,
+      "predicted_radius_km": 150,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "is_shallow_crustal": true,
+      "min_depth_km": 3.6,
+      "est_mag_min": 5,
+      "est_mag_max": 5.9,
+      "est_magnitude": "M 5.0–5.9 (Target ≥ M5.0, 0–150km)",
+      "initial_gamma": 0.8,
+      "current_gamma": 0.67,
+      "lead_window_hours": 72,
+      "initial_telemetry": {
+        "events_7d": 24,
+        "events_24h": 7,
+        "hotspot_events_7d": 9,
+        "hotspot_events_24h": 4,
+        "max_mag_7d": 3.9,
+        "max_mag_24h": 3.7,
+        "hotspot_max_mag": 3.9,
+        "min_depth_km": 3.6,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 1002.1,
+        "benioff_strain_7d": 2901.9,
+        "strain_accel_ratio": 2.42,
+        "mean_cluster_spread_km": 83.6,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.815,
+          "accel": 1,
+          "cluster": 0.749,
+          "kp": 0
+        }
+      },
+      "latest_telemetry": {
+        "events_7d": 25,
+        "events_24h": 2,
+        "hotspot_events_7d": 11,
+        "hotspot_events_24h": 2,
+        "max_mag_7d": 3.8,
+        "max_mag_24h": 3.5,
+        "hotspot_max_mag": 3.8,
+        "min_depth_km": 1.4,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 571.3,
+        "benioff_strain_7d": 3336.6,
+        "strain_accel_ratio": 1.2,
+        "mean_cluster_spread_km": 90.3,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 0.829,
+          "accel": 0.525,
+          "cluster": 0.729,
+          "kp": 0
+        }
+      },
+      "hskg_proof_hash": "feb9d1c383cb247bfcb0cc75b2310fffd9cbdbb3a8fa2bc2f15623be4d5ae835",
+      "proof_hash_short": "0xfeb9d1c3…5ae835",
+      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-FZ-US-SAF-1798018540867|California & Baja - San Andreas Fault System|1798018540867|36.6192,-121.3462|R<=150km|target>=M5.0|depth=0-150km|est=M5.0-5.9|gamma=0.8000",
+      "notarization": {
+        "sha256_hex": "feb9d1c383cb247bfcb0cc75b2310fffd9cbdbb3a8fa2bc2f15623be4d5ae835",
+        "notarized_at_utc": "2026-12-23T09:35:41.832Z",
+        "digicert_rfc3161": {
+          "status": "GRANTED",
+          "tsa_provider": "DigiCert RFC 3161 TSA",
+          "tsa_utc_iso": "2026-12-23T09:35:41Z",
+          "tsa_utc_ms": 1798018541000,
+          "tsa_kst": "2026-12-23 18:35:41 KST",
+          "tsr_bytes": 5996,
+          "tsr_sha256": "c782bacca1e42a0bfb8b0aa7ac922ed6f54b0d34090b2f58cd7b35d9ed1a56a6",
+          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-US-SAF-1798018540867.tsr"
+        },
+        "opentimestamps_btc": {
+          "status": "ANCHORED_BTC_CALENDAR",
+          "calendar": "https://a.pool.opentimestamps.org",
+          "ots_bytes": 242,
+          "ots_sha256": "87b7629e33aaaec0c4bb3d144bcdc5eb7bf77a7e141781471e1a86e8a2c142fa",
+          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-US-SAF-1798018540867.ots"
+        }
+      },
+      "expired_reason": "No real USGS/JMA M>=5.0 (depth 0-150km) within 150km over 72h",
+      "expired_at_utc": "2026-12-26T10:08:34.832Z",
+      "expired_at_kst": "2026-12-26 19:08:34 KST"
+    },
     {
       "alert_id": "HSKG-OBS-FZ-NZ-KERMADEC-1797975334291",
       "zone_id": "FZ-NZ-KERMADEC",
@@ -5086,19 +5089,19 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 587,
-    "total_zone_cycles": 13604,
-    "alarmed_zone_cycles": 2878,
-    "tau_alarm_fraction": 0.2116,
+    "cycles_completed": 588,
+    "total_zone_cycles": 13628,
+    "alarmed_zone_cycles": 2881,
+    "tau_alarm_fraction": 0.2114,
     "nu_miss_rate": 0.881,
-    "binomial_p_value": 0.959601
+    "binomial_p_value": 0.959342
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
-    "resolved_samples": 20,
+    "resolved_samples": 21,
     "precision_gate": {
       "target": "≥ 70% (N ≥ 30)",
-      "current": 25,
+      "current": 23.8,
       "pass": false
     },
     "recall_gate": {
@@ -5113,9 +5116,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2116,
+      "tau": 0.2114,
       "nu": 0.881,
-      "p_value": 0.959601,
+      "p_value": 0.959342,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
