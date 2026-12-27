@@ -3,25 +3,25 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-27T04:11:20.014Z",
-  "last_cycle_kst": "2026-12-27 13:11:20 KST",
+  "last_cycle_utc": "2026-12-27T04:36:01.982Z",
+  "last_cycle_kst": "2026-12-27 13:36:01 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-27T04:06:00"
+    "time_tag_utc": "2026-12-27T04:31:00"
   },
-  "usgs_7d_event_count": 355,
+  "usgs_7d_event_count": 357,
   "scorecard": {
     "total_issued": 25,
     "active_count": 4,
     "pending_persistence_count": 0,
     "verified_hits_count": 5,
     "expired_count": 16,
-    "missed_count": 39,
+    "missed_count": 40,
     "resolved_forecasts_count": 21,
-    "total_in_zone_targets_count": 44,
+    "total_in_zone_targets_count": 45,
     "precision_pct": 23.8,
     "resolved_hit_rate_pct": 23.8,
-    "recall_pct": 11.4,
+    "recall_pct": 11.1,
     "avg_lead_time_hours": 31.23,
     "median_lead_time_hours": 18.85
   },
@@ -197,8 +197,8 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 16,
-        "events_24h": 1,
+        "events_7d": 17,
+        "events_24h": 2,
         "hotspot_events_7d": 1,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.5,
@@ -3604,6 +3604,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u8rs",
+      "zone_id": "FZ-ID-SUNDA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "124 km WNW of Ambon, Indonesia",
+      "official_lat": -3.1129,
+      "official_lng": 127.2231,
+      "official_mag": 5.4,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1798344188377,
+      "official_event_kst": "2026-12-27 13:03:08 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u8rj",
       "zone_id": "FZ-CL-ATACAMA",
       "region_group": "GLOBAL",
@@ -4207,32 +4224,6 @@
       "official_event_kst": "2026-12-24 11:04:11 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u88z",
-      "zone_id": "JP-07",
-      "region_group": "JAPAN",
-      "official_source": "USGS / JMA / FDSN",
-      "official_place": "9 km WNW of Ōzu, Japan",
-      "official_lat": 33.5463,
-      "official_lng": 132.461,
-      "official_mag": 4.5,
-      "official_depth_km": 48.3,
-      "is_shallow_crustal": false,
-      "jma_meta": {
-        "jma_id": "20261224105551",
-        "jma_place_jp": "愛媛県南予",
-        "jma_place_en": "Nanyo,  Ehime Prefecture",
-        "jma_mag": 4,
-        "jma_max_shindo": "2",
-        "jma_depth_km": 40,
-        "jma_origin_iso": "2026-12-24T10:55:00+09:00",
-        "matched_live": true
-      },
-      "official_event_time": 1798077345185,
-      "official_event_kst": "2026-12-24 10:55:45 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -4258,6 +4249,29 @@
     "persistence_required_cycles": 2
   },
   "missed_events": [
+    {
+      "missed_id": "MISS-us7000u8rs",
+      "status": "MISSED_NO_PRECURSOR",
+      "zone_id": "FZ-ID-SUNDA",
+      "region_group": "GLOBAL",
+      "fault_zone": "Indonesia - Sunda Arc & Banda Sea Subduction",
+      "fault_zone_jp": "インドネシア - スンダ弧・バンダ海沈み込み帯",
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "deep_focus_exception": false,
+      "official_event_id": "us7000u8rs",
+      "official_source": "USGS / FDSN (M≥5.0, 0–150km)",
+      "official_place": "124 km WNW of Ambon, Indonesia",
+      "official_lat": -3.1129,
+      "official_lng": 127.2231,
+      "official_mag": 5.4,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1798344188377,
+      "official_event_kst": "2026-12-27 13:03:08 KST",
+      "recorded_at_utc": "2026-12-27T04:36:01.982Z"
+    },
     {
       "missed_id": "MISS-us7000u8ra",
       "status": "MISSED_NO_PRECURSOR",
@@ -5238,12 +5252,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 624,
-    "total_zone_cycles": 14492,
-    "alarmed_zone_cycles": 2995,
-    "tau_alarm_fraction": 0.2067,
-    "nu_miss_rate": 0.8864,
-    "binomial_p_value": 0.964777
+    "cycles_completed": 625,
+    "total_zone_cycles": 14516,
+    "alarmed_zone_cycles": 2999,
+    "tau_alarm_fraction": 0.2066,
+    "nu_miss_rate": 0.8889,
+    "binomial_p_value": 0.969535
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -5255,7 +5269,7 @@
     },
     "recall_gate": {
       "target": "≥ 60% (Global M≥5.0 / JP M≥3.5 / KR M≥3.0)",
-      "current": 11.4,
+      "current": 11.1,
       "pass": false
     },
     "lead_time_gate": {
@@ -5265,9 +5279,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2067,
-      "nu": 0.8864,
-      "p_value": 0.964777,
+      "tau": 0.2066,
+      "nu": 0.8889,
+      "p_value": 0.969535,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -5303,7 +5317,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-27T11:53:00+09:00",
+    "latest_origin_at": "2026-12-27T13:23:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
