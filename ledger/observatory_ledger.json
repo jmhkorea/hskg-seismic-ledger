@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-27T15:08:01.012Z",
-  "last_cycle_kst": "2026-12-28 00:08:01 KST",
+  "last_cycle_utc": "2026-12-27T15:35:21.909Z",
+  "last_cycle_kst": "2026-12-28 00:35:21 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-27T15:03:00"
+    "time_tag_utc": "2026-12-27T15:32:00"
   },
-  "usgs_7d_event_count": 366,
+  "usgs_7d_event_count": 363,
   "scorecard": {
     "total_issued": 25,
     "active_count": 3,
@@ -188,8 +188,8 @@
       "shallow_threshold_km": 35,
       "hotspot_label": "37 km SSW of Adak, Alaska",
       "gamma": 0.71,
-      "centroid_lat": 51.8081,
-      "centroid_lng": -175.5517,
+      "centroid_lat": 51.8083,
+      "centroid_lng": -175.5083,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -197,9 +197,9 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 173,
-        "events_24h": 15,
-        "hotspot_events_7d": 27,
+        "events_7d": 172,
+        "events_24h": 16,
+        "hotspot_events_7d": 25,
         "hotspot_events_24h": 4,
         "max_mag_7d": 5.5,
         "max_mag_24h": 3.5,
@@ -208,14 +208,14 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 572.1,
-        "benioff_strain_7d": 22409.4,
+        "benioff_strain_7d": 22123.1,
         "strain_accel_ratio": 0.18,
-        "mean_cluster_spread_km": 108.9,
+        "mean_cluster_spread_km": 100.7,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
           "accel": 0.495,
-          "cluster": 0.673,
+          "cluster": 0.698,
           "kp": 0
         }
       },
@@ -288,8 +288,8 @@
       "shallow_threshold_km": 35,
       "hotspot_label": "16 km NW of Pinnacles, CA",
       "gamma": 0.62,
-      "centroid_lat": 37.4098,
-      "centroid_lng": -121.7166,
+      "centroid_lat": 37.4482,
+      "centroid_lng": -121.7357,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -297,9 +297,9 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 25,
+        "events_7d": 24,
         "events_24h": 2,
-        "hotspot_events_7d": 13,
+        "hotspot_events_7d": 12,
         "hotspot_events_24h": 2,
         "max_mag_7d": 3.7,
         "max_mag_24h": 2.6,
@@ -308,14 +308,14 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 164.1,
-        "benioff_strain_7d": 2918.7,
-        "strain_accel_ratio": 0.39,
-        "mean_cluster_spread_km": 64.7,
+        "benioff_strain_7d": 2769,
+        "strain_accel_ratio": 0.41,
+        "mean_cluster_spread_km": 60.7,
         "noaa_kp_index": 0,
         "components": {
-          "strain": 0.815,
-          "accel": 0.323,
-          "cluster": 0.806,
+          "strain": 0.81,
+          "accel": 0.329,
+          "cluster": 0.818,
           "kp": 0
         }
       },
@@ -1387,9 +1387,9 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 173,
-        "events_24h": 15,
-        "hotspot_events_7d": 27,
+        "events_7d": 172,
+        "events_24h": 16,
+        "hotspot_events_7d": 25,
         "hotspot_events_24h": 4,
         "max_mag_7d": 5.5,
         "max_mag_24h": 3.5,
@@ -1398,14 +1398,14 @@
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 572.1,
-        "benioff_strain_7d": 22409.4,
+        "benioff_strain_7d": 22123.1,
         "strain_accel_ratio": 0.18,
-        "mean_cluster_spread_km": 108.9,
+        "mean_cluster_spread_km": 100.7,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
           "accel": 0.495,
-          "cluster": 0.673,
+          "cluster": 0.698,
           "kp": 0
         }
       },
@@ -5246,12 +5246,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 646,
-    "total_zone_cycles": 15020,
-    "alarmed_zone_cycles": 3063,
-    "tau_alarm_fraction": 0.2039,
+    "cycles_completed": 647,
+    "total_zone_cycles": 15044,
+    "alarmed_zone_cycles": 3066,
+    "tau_alarm_fraction": 0.2038,
     "nu_miss_rate": 0.8889,
-    "binomial_p_value": 0.966544
+    "binomial_p_value": 0.966428
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -5273,9 +5273,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2039,
+      "tau": 0.2038,
       "nu": 0.8889,
-      "p_value": 0.966544,
+      "p_value": 0.966428,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
