@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-27T12:12:46.990Z",
-  "last_cycle_kst": "2026-12-27 21:12:46 KST",
+  "last_cycle_utc": "2026-12-27T12:36:28.572Z",
+  "last_cycle_kst": "2026-12-27 21:36:28 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-27T12:09:00"
+    "time_tag_utc": "2026-12-27T12:33:00"
   },
-  "usgs_7d_event_count": 356,
+  "usgs_7d_event_count": 358,
   "scorecard": {
     "total_issued": 25,
     "active_count": 3,
@@ -97,8 +97,8 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 17,
-        "events_24h": 4,
+        "events_7d": 18,
+        "events_24h": 5,
         "hotspot_events_7d": 4,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5,
@@ -197,7 +197,7 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 166,
+        "events_7d": 165,
         "events_24h": 9,
         "hotspot_events_7d": 24,
         "hotspot_events_24h": 2,
@@ -1387,7 +1387,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 166,
+        "events_7d": 165,
         "events_24h": 9,
         "hotspot_events_7d": 24,
         "hotspot_events_24h": 2,
@@ -3624,6 +3624,23 @@
       "verification_status": "POST_EVENT_SYNC"
     },
     {
+      "official_event_id": "us7000u8tg",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "Reykjanes Ridge",
+      "official_lat": 57.8537,
+      "official_lng": -32.8488,
+      "official_mag": 4.7,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1798370868593,
+      "official_event_kst": "2026-12-27 20:27:48 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u8sg",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -4067,6 +4084,23 @@
       "verification_status": "POST_EVENT_SYNC"
     },
     {
+      "official_event_id": "us7000u8tn",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "Pacific-Antarctic Ridge",
+      "official_lat": -56.3245,
+      "official_lng": -142.2511,
+      "official_mag": 4.7,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1798145886801,
+      "official_event_kst": "2026-12-25 05:58:06 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u8cg",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -4182,40 +4216,6 @@
       "jma_meta": null,
       "official_event_time": 1798116457365,
       "official_event_kst": "2026-12-24 21:47:37 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u8ac",
-      "zone_id": "FZ-CL-ATACAMA",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "83 km ENE of Puerto Ocopa, Peru",
-      "official_lat": -10.7401,
-      "official_lng": -73.6635,
-      "official_mag": 4.5,
-      "official_depth_km": 121.3,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1798098046161,
-      "official_event_kst": "2026-12-24 16:40:46 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u8a6",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "13 km SSW of Santiago Tepextla, Mexico",
-      "official_lat": 16.228,
-      "official_lng": -98.5026,
-      "official_mag": 4.7,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1798095837071,
-      "official_event_kst": "2026-12-24 16:03:57 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     }
@@ -5246,12 +5246,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 640,
-    "total_zone_cycles": 14876,
-    "alarmed_zone_cycles": 3045,
-    "tau_alarm_fraction": 0.2047,
+    "cycles_completed": 641,
+    "total_zone_cycles": 14900,
+    "alarmed_zone_cycles": 3048,
+    "tau_alarm_fraction": 0.2046,
     "nu_miss_rate": 0.8889,
-    "binomial_p_value": 0.967456
+    "binomial_p_value": 0.967343
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -5273,9 +5273,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2047,
+      "tau": 0.2046,
       "nu": 0.8889,
-      "p_value": 0.967456,
+      "p_value": 0.967343,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
