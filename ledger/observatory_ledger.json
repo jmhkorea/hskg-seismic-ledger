@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-27T12:36:28.572Z",
-  "last_cycle_kst": "2026-12-27 21:36:28 KST",
+  "last_cycle_utc": "2026-12-27T13:08:30.605Z",
+  "last_cycle_kst": "2026-12-27 22:08:30 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-27T12:33:00"
+    "time_tag_utc": "2026-12-27T13:05:00"
   },
-  "usgs_7d_event_count": 358,
+  "usgs_7d_event_count": 361,
   "scorecard": {
     "total_issued": 25,
     "active_count": 3,
@@ -186,10 +186,10 @@
       "watch_threshold": 0.75,
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
-      "hotspot_label": "37 km SSW of Adak, Alaska",
-      "gamma": 0.64,
-      "centroid_lat": 51.8188,
-      "centroid_lng": -175.5358,
+      "hotspot_label": "110 km SW of Atka, Alaska",
+      "gamma": 0.65,
+      "centroid_lat": 51.8164,
+      "centroid_lng": -175.3725,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -197,25 +197,25 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 165,
+        "events_7d": 167,
         "events_24h": 9,
-        "hotspot_events_7d": 24,
+        "hotspot_events_7d": 22,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.5,
-        "max_mag_24h": 3.1,
+        "max_mag_24h": 3.3,
         "hotspot_max_mag": 5.5,
         "min_depth_km": 1.6,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 300.5,
-        "benioff_strain_7d": 21988.1,
-        "strain_accel_ratio": 0.1,
-        "mean_cluster_spread_km": 107.6,
+        "benioff_strain_7d": 22174.5,
+        "strain_accel_ratio": 0.09,
+        "mean_cluster_spread_km": 96.3,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
           "accel": 0.249,
-          "cluster": 0.677,
+          "cluster": 0.711,
           "kp": 0
         }
       },
@@ -647,7 +647,7 @@
       "est_mag_min": 5.5,
       "est_mag_max": 6.4,
       "telemetry": {
-        "events_7d": 2,
+        "events_7d": 1,
         "events_24h": 0,
         "hotspot_events_7d": 1,
         "hotspot_events_24h": 0,
@@ -1361,7 +1361,7 @@
       "est_mag_max": 5.9,
       "est_magnitude": "M 5.0–5.9 (Target ≥ M5.0, 0–150km)",
       "initial_gamma": 0.83,
-      "current_gamma": 0.64,
+      "current_gamma": 0.65,
       "lead_window_hours": 72,
       "initial_telemetry": {
         "events_7d": 167,
@@ -1387,25 +1387,25 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 165,
+        "events_7d": 167,
         "events_24h": 9,
-        "hotspot_events_7d": 24,
+        "hotspot_events_7d": 22,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.5,
-        "max_mag_24h": 3.1,
+        "max_mag_24h": 3.3,
         "hotspot_max_mag": 5.5,
         "min_depth_km": 1.6,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
         "benioff_strain_24h": 300.5,
-        "benioff_strain_7d": 21988.1,
-        "strain_accel_ratio": 0.1,
-        "mean_cluster_spread_km": 107.6,
+        "benioff_strain_7d": 22174.5,
+        "strain_accel_ratio": 0.09,
+        "mean_cluster_spread_km": 96.3,
         "noaa_kp_index": 0,
         "components": {
           "strain": 1,
           "accel": 0.249,
-          "cluster": 0.677,
+          "cluster": 0.711,
           "kp": 0
         }
       },
@@ -3973,6 +3973,23 @@
       "verification_status": "POST_EVENT_SYNC"
     },
     {
+      "official_event_id": "us7000u8tw",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "Southwest Indian Ridge",
+      "official_lat": -31.2039,
+      "official_lng": 58.5633,
+      "official_mag": 4.6,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1798208109656,
+      "official_event_kst": "2026-12-25 23:15:09 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u8gw",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -4199,23 +4216,6 @@
       "jma_meta": null,
       "official_event_time": 1798122159831,
       "official_event_kst": "2026-12-24 23:22:39 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u8b6",
-      "zone_id": "FZ-NZ-KERMADEC",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "south of the Fiji Islands",
-      "official_lat": -25.8638,
-      "official_lng": 179.2782,
-      "official_mag": 5,
-      "official_depth_km": 530.8,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1798116457365,
-      "official_event_kst": "2026-12-24 21:47:37 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     }
@@ -5246,12 +5246,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 641,
-    "total_zone_cycles": 14900,
-    "alarmed_zone_cycles": 3048,
-    "tau_alarm_fraction": 0.2046,
+    "cycles_completed": 642,
+    "total_zone_cycles": 14924,
+    "alarmed_zone_cycles": 3051,
+    "tau_alarm_fraction": 0.2044,
     "nu_miss_rate": 0.8889,
-    "binomial_p_value": 0.967343
+    "binomial_p_value": 0.967117
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -5273,9 +5273,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2046,
+      "tau": 0.2044,
       "nu": 0.8889,
-      "p_value": 0.967343,
+      "p_value": 0.967117,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
