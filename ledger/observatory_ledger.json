@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-28T14:11:00.526Z",
-  "last_cycle_kst": "2026-12-28 23:11:00 KST",
+  "last_cycle_utc": "2026-12-28T14:35:36.423Z",
+  "last_cycle_kst": "2026-12-28 23:35:36 KST",
   "live_noaa_kp": {
     "kp": 1,
-    "time_tag_utc": "2026-12-28T14:07:00"
+    "time_tag_utc": "2026-12-28T14:32:00"
   },
   "usgs_7d_event_count": 369,
   "scorecard": {
@@ -88,8 +88,8 @@
       "shallow_threshold_km": 35,
       "hotspot_label": "234 km WSW of Kavieng, Papua New Guinea",
       "gamma": 0.84,
-      "centroid_lat": -3.4106,
-      "centroid_lng": 148.7914,
+      "centroid_lat": -3.4026,
+      "centroid_lng": 148.7822,
       "target_min_mag": 5,
       "target_max_depth_km": 150,
       "is_intraplate": false,
@@ -107,8 +107,8 @@
         "min_depth_km": 10,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
-        "benioff_strain_24h": 44774.4,
-        "benioff_strain_7d": 44774.4,
+        "benioff_strain_24h": 41223.7,
+        "benioff_strain_7d": 41223.7,
         "strain_accel_ratio": 7,
         "mean_cluster_spread_km": 15.8,
         "noaa_kp_index": 1,
@@ -297,7 +297,7 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 171,
+        "events_7d": 170,
         "events_24h": 14,
         "hotspot_events_7d": 27,
         "hotspot_events_24h": 1,
@@ -1500,8 +1500,8 @@
         "min_depth_km": 10,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
-        "benioff_strain_24h": 44774.4,
-        "benioff_strain_7d": 44774.4,
+        "benioff_strain_24h": 41223.7,
+        "benioff_strain_7d": 41223.7,
         "strain_accel_ratio": 7,
         "mean_cluster_spread_km": 15.8,
         "noaa_kp_index": 1,
@@ -1799,7 +1799,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 171,
+        "events_7d": 170,
         "events_24h": 14,
         "hotspot_events_7d": 27,
         "hotspot_events_24h": 1,
@@ -4243,7 +4243,7 @@
       "official_place": "234 km WSW of Kavieng, Papua New Guinea",
       "official_lat": -3.5039,
       "official_lng": 148.8987,
-      "official_mag": 5.8,
+      "official_mag": 5.7,
       "official_depth_km": 10,
       "is_shallow_crustal": true,
       "jma_meta": null,
@@ -5805,12 +5805,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 692,
-    "total_zone_cycles": 16124,
-    "alarmed_zone_cycles": 3270,
-    "tau_alarm_fraction": 0.2028,
+    "cycles_completed": 693,
+    "total_zone_cycles": 16148,
+    "alarmed_zone_cycles": 3276,
+    "tau_alarm_fraction": 0.2029,
     "nu_miss_rate": 0.88,
-    "binomial_p_value": 0.956433
+    "binomial_p_value": 0.956585
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -5832,9 +5832,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2028,
+      "tau": 0.2029,
       "nu": 0.88,
-      "p_value": 0.956433,
+      "p_value": 0.956585,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
