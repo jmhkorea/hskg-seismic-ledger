@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-28T03:38:51.394Z",
-  "last_cycle_kst": "2026-12-28 12:38:51 KST",
+  "last_cycle_utc": "2026-12-28T04:13:17.069Z",
+  "last_cycle_kst": "2026-12-28 13:13:17 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-28T03:36:00"
+    "time_tag_utc": "2026-12-28T04:09:00"
   },
-  "usgs_7d_event_count": 382,
+  "usgs_7d_event_count": 379,
   "scorecard": {
     "total_issued": 28,
     "active_count": 5,
@@ -98,11 +98,11 @@
       "est_mag_max": 5.9,
       "telemetry": {
         "events_7d": 17,
-        "events_24h": 3,
+        "events_24h": 2,
         "hotspot_events_7d": 5,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.5,
-        "max_mag_24h": 5.4,
+        "max_mag_24h": 4.7,
         "hotspot_max_mag": 4.7,
         "min_depth_km": 51.7,
         "is_shallow_crustal": false,
@@ -147,7 +147,7 @@
       "est_mag_min": 6,
       "est_mag_max": 6.9,
       "telemetry": {
-        "events_7d": 9,
+        "events_7d": 8,
         "events_24h": 2,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 2,
@@ -237,7 +237,7 @@
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
       "hotspot_label": "16 km NW of Pinnacles, CA",
-      "gamma": 0.73,
+      "gamma": 0.68,
       "centroid_lat": 37.4741,
       "centroid_lng": -121.7522,
       "target_min_mag": 5,
@@ -248,23 +248,23 @@
       "est_mag_max": 5.9,
       "telemetry": {
         "events_7d": 28,
-        "events_24h": 6,
+        "events_24h": 5,
         "hotspot_events_7d": 14,
-        "hotspot_events_24h": 4,
+        "hotspot_events_24h": 3,
         "max_mag_7d": 3.7,
         "max_mag_24h": 3.4,
         "hotspot_max_mag": 3.7,
         "min_depth_km": 1.4,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
-        "benioff_strain_24h": 388.7,
+        "benioff_strain_24h": 313.7,
         "benioff_strain_7d": 2993.7,
-        "strain_accel_ratio": 0.91,
+        "strain_accel_ratio": 0.73,
         "mean_cluster_spread_km": 56.3,
         "noaa_kp_index": 0,
         "components": {
           "strain": 0.818,
-          "accel": 0.677,
+          "accel": 0.521,
           "cluster": 0.831,
           "kp": 0
         }
@@ -297,7 +297,7 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 179,
+        "events_7d": 177,
         "events_24h": 9,
         "hotspot_events_7d": 29,
         "hotspot_events_24h": 1,
@@ -548,7 +548,7 @@
       "est_mag_max": 5.9,
       "telemetry": {
         "events_7d": 18,
-        "events_24h": 2,
+        "events_24h": 3,
         "hotspot_events_7d": 4,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5,
@@ -1387,7 +1387,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 9,
+        "events_7d": 8,
         "events_24h": 2,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 2,
@@ -1491,11 +1491,11 @@
       },
       "latest_telemetry": {
         "events_7d": 17,
-        "events_24h": 3,
+        "events_24h": 2,
         "hotspot_events_7d": 5,
         "hotspot_events_24h": 2,
         "max_mag_7d": 5.5,
-        "max_mag_24h": 5.4,
+        "max_mag_24h": 4.7,
         "hotspot_max_mag": 4.7,
         "min_depth_km": 51.7,
         "is_shallow_crustal": false,
@@ -1696,7 +1696,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 179,
+        "events_7d": 177,
         "events_24h": 9,
         "hotspot_events_7d": 29,
         "hotspot_events_24h": 1,
@@ -5618,9 +5618,9 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 671,
-    "total_zone_cycles": 15620,
-    "alarmed_zone_cycles": 3153,
+    "cycles_completed": 672,
+    "total_zone_cycles": 15644,
+    "alarmed_zone_cycles": 3158,
     "tau_alarm_fraction": 0.2019,
     "nu_miss_rate": 0.8958,
     "binomial_p_value": 0.976876
