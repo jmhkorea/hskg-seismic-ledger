@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-28T12:14:15.699Z",
-  "last_cycle_kst": "2026-12-28 21:14:15 KST",
+  "last_cycle_utc": "2026-12-28T12:39:09.658Z",
+  "last_cycle_kst": "2026-12-28 21:39:09 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-28T12:10:00"
+    "time_tag_utc": "2026-12-28T12:36:00"
   },
   "usgs_7d_event_count": 372,
   "scorecard": {
@@ -177,56 +177,6 @@
       "since_full_kst": "2026-12-28 16:36:18 KST"
     },
     {
-      "zone_id": "FZ-AS-HIMALAYA",
-      "region_group": "GLOBAL",
-      "name": "Himalaya, Tibet & Hindu Kush Collision Belt",
-      "name_ko": "Himalaya, Tibet & Hindu Kush Collision Belt",
-      "name_jp": "ヒマラヤ・チベット・ヒンドゥークシュ衝突帯",
-      "priority_zone": false,
-      "watch_threshold": 0.75,
-      "auto_issue_threshold": 0.8,
-      "shallow_threshold_km": 35,
-      "hotspot_label": "47 km NNE of Chamba, India",
-      "gamma": 0.77,
-      "centroid_lat": 32.692,
-      "centroid_lng": 76.383,
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 4.1,
-      "est_mag_min": 5.2,
-      "est_mag_max": 6.1,
-      "telemetry": {
-        "events_7d": 8,
-        "events_24h": 2,
-        "hotspot_events_7d": 3,
-        "hotspot_events_24h": 1,
-        "max_mag_7d": 5,
-        "max_mag_24h": 5,
-        "hotspot_max_mag": 5,
-        "min_depth_km": 10,
-        "is_shallow_crustal": true,
-        "shallow_threshold_km": 35,
-        "benioff_strain_24h": 4731.5,
-        "benioff_strain_7d": 13173.3,
-        "strain_accel_ratio": 2.51,
-        "mean_cluster_spread_km": 30.1,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 1,
-          "accel": 0.741,
-          "cluster": 0.635,
-          "kp": 0
-        }
-      },
-      "watch_crossed_at": 1798378512280,
-      "watch_since_label": "WATCH Since 22:35 KST",
-      "watch_since_full_kst": "2026-12-27 22:35:12 KST",
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
       "zone_id": "FZ-ID-SUNDA",
       "region_group": "GLOBAL",
       "name": "Indonesia - Sunda Arc & Banda Sea Subduction",
@@ -366,6 +316,56 @@
           "strain": 1,
           "accel": 0.188,
           "cluster": 0.693,
+          "kp": 0
+        }
+      },
+      "watch_crossed_at": null,
+      "watch_since_label": null,
+      "watch_since_full_kst": null,
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "FZ-AS-HIMALAYA",
+      "region_group": "GLOBAL",
+      "name": "Himalaya, Tibet & Hindu Kush Collision Belt",
+      "name_ko": "Himalaya, Tibet & Hindu Kush Collision Belt",
+      "name_jp": "ヒマラヤ・チベット・ヒンドゥークシュ衝突帯",
+      "priority_zone": false,
+      "watch_threshold": 0.75,
+      "auto_issue_threshold": 0.8,
+      "shallow_threshold_km": 35,
+      "hotspot_label": "47 km NNE of Chamba, India",
+      "gamma": 0.56,
+      "centroid_lat": 32.692,
+      "centroid_lng": 76.383,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 4.1,
+      "est_mag_min": 5.2,
+      "est_mag_max": 6.1,
+      "telemetry": {
+        "events_7d": 8,
+        "events_24h": 1,
+        "hotspot_events_7d": 3,
+        "hotspot_events_24h": 0,
+        "max_mag_7d": 5,
+        "max_mag_24h": 5,
+        "hotspot_max_mag": 5,
+        "min_depth_km": 10,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 13173.3,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": 30.1,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 1,
+          "accel": 0,
+          "cluster": 0.635,
           "kp": 0
         }
       },
@@ -5805,12 +5805,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 688,
-    "total_zone_cycles": 16028,
-    "alarmed_zone_cycles": 3246,
-    "tau_alarm_fraction": 0.2025,
+    "cycles_completed": 689,
+    "total_zone_cycles": 16052,
+    "alarmed_zone_cycles": 3252,
+    "tau_alarm_fraction": 0.2026,
     "nu_miss_rate": 0.88,
-    "binomial_p_value": 0.955973
+    "binomial_p_value": 0.956127
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -5832,9 +5832,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2025,
+      "tau": 0.2026,
       "nu": 0.88,
-      "p_value": 0.955973,
+      "p_value": 0.956127,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
