@@ -3,17 +3,17 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-28T07:36:18.474Z",
-  "last_cycle_kst": "2026-12-28 16:36:18 KST",
+  "last_cycle_utc": "2026-12-28T08:14:40.666Z",
+  "last_cycle_kst": "2026-12-28 17:14:40 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-28T07:32:00"
+    "time_tag_utc": "2026-12-28T08:11:00"
   },
-  "usgs_7d_event_count": 369,
+  "usgs_7d_event_count": 368,
   "scorecard": {
-    "total_issued": 28,
-    "active_count": 5,
-    "pending_persistence_count": 1,
+    "total_issued": 29,
+    "active_count": 6,
+    "pending_persistence_count": 0,
     "verified_hits_count": 5,
     "expired_count": 18,
     "missed_count": 43,
@@ -147,7 +147,7 @@
       "est_mag_min": 5.8,
       "est_mag_max": 6.7,
       "telemetry": {
-        "events_7d": 13,
+        "events_7d": 12,
         "events_24h": 2,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 1,
@@ -347,7 +347,7 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 169,
+        "events_7d": 168,
         "events_24h": 9,
         "hotspot_events_7d": 27,
         "hotspot_events_24h": 1,
@@ -497,8 +497,8 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 18,
-        "events_24h": 3,
+        "events_7d": 19,
+        "events_24h": 4,
         "hotspot_events_7d": 4,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5,
@@ -1229,6 +1229,109 @@
   ],
   "active_precursors": [
     {
+      "alert_id": "HSKG-OBS-FZ-NZ-KERMADEC-1798445680666",
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "priority_zone": false,
+      "fault_zone": "New Zealand - Tonga & Kermadec Subduction Trench",
+      "fault_zone_jp": "ニュージーランド - トンガ・ケルマデック海溝",
+      "target_label": "Hotspot near 295 km E of Levuka, Fiji (2 eq/7d · 1 eq/24h · Max M5.6)",
+      "status": "PRECURSOR_ISSUED",
+      "stream": "ACTIVE_PRECURSOR_STREAM",
+      "scenario_tag": "LIVE",
+      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
+      "trigger_tier": "CRITICAL",
+      "sustained_cycles": 2,
+      "watch_started_at": 1798443378474,
+      "watch_started_kst": "2026-12-28 16:36:18 KST",
+      "precursor_detected_at": 1798445680666,
+      "precursor_detected_kst": "2026-12-28 17:14:40 KST",
+      "predicted_lat": -17.9865,
+      "predicted_lng": -177.9652,
+      "predicted_radius_km": 150,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "is_shallow_crustal": false,
+      "min_depth_km": 598.8,
+      "est_mag_min": 5.8,
+      "est_mag_max": 6.7,
+      "est_magnitude": "M 5.8–6.7 (Target ≥ M5.0, 0–150km)",
+      "initial_gamma": 0.82,
+      "current_gamma": 0.82,
+      "lead_window_hours": 72,
+      "initial_telemetry": {
+        "events_7d": 12,
+        "events_24h": 2,
+        "hotspot_events_7d": 2,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 5.6,
+        "max_mag_24h": 5.6,
+        "hotspot_max_mag": 5.6,
+        "min_depth_km": 598.8,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 15848.9,
+        "benioff_strain_7d": 17844.2,
+        "strain_accel_ratio": 6.22,
+        "mean_cluster_spread_km": 32.9,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 1,
+          "accel": 1,
+          "cluster": 0.535,
+          "kp": 0
+        }
+      },
+      "latest_telemetry": {
+        "events_7d": 12,
+        "events_24h": 2,
+        "hotspot_events_7d": 2,
+        "hotspot_events_24h": 1,
+        "max_mag_7d": 5.6,
+        "max_mag_24h": 5.6,
+        "hotspot_max_mag": 5.6,
+        "min_depth_km": 598.8,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 15848.9,
+        "benioff_strain_7d": 17844.2,
+        "strain_accel_ratio": 6.22,
+        "mean_cluster_spread_km": 32.9,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 1,
+          "accel": 1,
+          "cluster": 0.535,
+          "kp": 0
+        }
+      },
+      "hskg_proof_hash": "797d3a5cc53ca6d496931ca1e5c2578213d32fa8f4b0a07a62881b66606a9558",
+      "proof_hash_short": "0x797d3a5c…6a9558",
+      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-FZ-NZ-KERMADEC-1798445680666|New Zealand - Tonga & Kermadec Subduction Trench|1798445680666|-17.9865,-177.9652|R<=150km|target>=M5.0|depth=0-150km|est=M5.8-6.7|gamma=0.8200",
+      "notarization": {
+        "sha256_hex": "797d3a5cc53ca6d496931ca1e5c2578213d32fa8f4b0a07a62881b66606a9558",
+        "notarized_at_utc": "2026-12-28T08:14:42.218Z",
+        "digicert_rfc3161": {
+          "status": "GRANTED",
+          "tsa_provider": "DigiCert RFC 3161 TSA",
+          "tsa_utc_iso": "2026-12-28T08:14:40Z",
+          "tsa_utc_ms": 1798445680000,
+          "tsa_kst": "2026-12-28 17:14:40 KST",
+          "tsr_bytes": 5995,
+          "tsr_sha256": "9157741c9256d76d4dae915324a94f3cf94956b84fef6836c1f6e4b52375fb22",
+          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-NZ-KERMADEC-1798445680666.tsr"
+        },
+        "opentimestamps_btc": {
+          "status": "ANCHORED_BTC_CALENDAR",
+          "calendar": "https://a.pool.opentimestamps.org",
+          "ots_bytes": 172,
+          "ots_sha256": "77428365163409abe5841d6e30551029ae50c6967425c28e15e9ba18f441b05c",
+          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-NZ-KERMADEC-1798445680666.ots"
+        }
+      }
+    },
+    {
       "alert_id": "HSKG-OBS-FZ-TR-EAF-1798412907495",
       "zone_id": "FZ-TR-EAF",
       "region_group": "GLOBAL",
@@ -1696,7 +1799,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 169,
+        "events_7d": 168,
         "events_24h": 9,
         "hotspot_events_7d": 27,
         "hotspot_events_24h": 1,
@@ -3919,6 +4022,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u8z2",
+      "zone_id": "FZ-CL-ATACAMA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "27 km NNW of Coquimbo, Chile",
+      "official_lat": -29.7404,
+      "official_lng": -71.4942,
+      "official_mag": 4.5,
+      "official_depth_km": 50.4,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1798442465135,
+      "official_event_kst": "2026-12-28 16:21:05 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u8z1",
       "zone_id": "FZ-NZ-KERMADEC",
       "region_group": "GLOBAL",
@@ -4502,23 +4622,6 @@
       "jma_meta": null,
       "official_event_time": 1798210002817,
       "official_event_kst": "2026-12-25 23:46:42 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u8tw",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "Southwest Indian Ridge",
-      "official_lat": -31.2039,
-      "official_lng": 58.5633,
-      "official_mag": 4.6,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1798208109656,
-      "official_event_kst": "2026-12-25 23:15:09 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     }
@@ -5616,33 +5719,14 @@
       "recorded_at_utc": "2026-12-14T05:26:15.750Z"
     }
   ],
-  "pending_persistence": {
-    "FZ-NZ-KERMADEC": {
-      "zone_id": "FZ-NZ-KERMADEC",
-      "region_group": "GLOBAL",
-      "name": "New Zealand - Tonga & Kermadec Subduction Trench",
-      "name_jp": "ニュージーランド - トンガ・ケルマデック海溝",
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "first_crossed_at": 1798443378474,
-      "first_crossed_kst": "2026-12-28 16:36:18 KST",
-      "sustained_cycles": 1,
-      "required_cycles": 2,
-      "last_gamma": 0.82,
-      "auto_issue_threshold": 0.8,
-      "centroid_lat": -17.9865,
-      "centroid_lng": -177.9652,
-      "is_shallow_crustal": false,
-      "min_depth_km": 598.8
-    }
-  },
+  "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 679,
-    "total_zone_cycles": 15812,
-    "alarmed_zone_cycles": 3193,
-    "tau_alarm_fraction": 0.2019,
+    "cycles_completed": 680,
+    "total_zone_cycles": 15836,
+    "alarmed_zone_cycles": 3199,
+    "tau_alarm_fraction": 0.202,
     "nu_miss_rate": 0.8958,
-    "binomial_p_value": 0.976876
+    "binomial_p_value": 0.976964
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -5664,9 +5748,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2019,
+      "tau": 0.202,
       "nu": 0.8958,
-      "p_value": 0.976876,
+      "p_value": 0.976964,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
