@@ -3,17 +3,17 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-28T11:09:39.673Z",
-  "last_cycle_kst": "2026-12-28 20:09:39 KST",
+  "last_cycle_utc": "2026-12-28T11:35:49.831Z",
+  "last_cycle_kst": "2026-12-28 20:35:49 KST",
   "live_noaa_kp": {
     "kp": 1,
-    "time_tag_utc": "2026-12-28T11:06:00"
+    "time_tag_utc": "2026-12-28T11:32:00"
   },
-  "usgs_7d_event_count": 368,
+  "usgs_7d_event_count": 369,
   "scorecard": {
-    "total_issued": 29,
-    "active_count": 5,
-    "pending_persistence_count": 1,
+    "total_issued": 30,
+    "active_count": 6,
+    "pending_persistence_count": 0,
     "verified_hits_count": 6,
     "expired_count": 18,
     "missed_count": 43,
@@ -347,8 +347,8 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 167,
-        "events_24h": 9,
+        "events_7d": 168,
+        "events_24h": 10,
         "hotspot_events_7d": 27,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.5,
@@ -1229,6 +1229,109 @@
   ],
   "active_precursors": [
     {
+      "alert_id": "HSKG-OBS-FZ-TR-EAF-1798457749831",
+      "zone_id": "FZ-TR-EAF",
+      "region_group": "GLOBAL",
+      "priority_zone": false,
+      "fault_zone": "Turkey & East Mediterranean Fault Zone",
+      "fault_zone_jp": "トルコ・東地中海断層帯",
+      "target_label": "Hotspot near 37 km WNW of Fry, Greece (5 eq/7d · 5 eq/24h · Max M5.3 · SHALLOW 10km)",
+      "status": "PRECURSOR_ISSUED",
+      "stream": "ACTIVE_PRECURSOR_STREAM",
+      "scenario_tag": "LIVE",
+      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
+      "trigger_tier": "CRITICAL",
+      "sustained_cycles": 2,
+      "watch_started_at": 1798410940606,
+      "watch_started_kst": "2026-12-28 07:35:40 KST",
+      "precursor_detected_at": 1798457749831,
+      "precursor_detected_kst": "2026-12-28 20:35:49 KST",
+      "predicted_lat": 35.5826,
+      "predicted_lng": 26.5632,
+      "predicted_radius_km": 150,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "is_shallow_crustal": true,
+      "min_depth_km": 10,
+      "est_mag_min": 5.5,
+      "est_mag_max": 6.4,
+      "est_magnitude": "M 5.5–6.4 (Target ≥ M5.0, 0–150km)",
+      "initial_gamma": 0.91,
+      "current_gamma": 0.91,
+      "lead_window_hours": 72,
+      "initial_telemetry": {
+        "events_7d": 6,
+        "events_24h": 5,
+        "hotspot_events_7d": 5,
+        "hotspot_events_24h": 5,
+        "max_mag_7d": 5.3,
+        "max_mag_24h": 5.3,
+        "hotspot_max_mag": 5.3,
+        "min_depth_km": 10,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 26205.9,
+        "benioff_strain_7d": 26205.9,
+        "strain_accel_ratio": 7,
+        "mean_cluster_spread_km": 7.4,
+        "noaa_kp_index": 1,
+        "components": {
+          "strain": 1,
+          "accel": 1,
+          "cluster": 0.886,
+          "kp": 0.133
+        }
+      },
+      "latest_telemetry": {
+        "events_7d": 6,
+        "events_24h": 5,
+        "hotspot_events_7d": 5,
+        "hotspot_events_24h": 5,
+        "max_mag_7d": 5.3,
+        "max_mag_24h": 5.3,
+        "hotspot_max_mag": 5.3,
+        "min_depth_km": 10,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 26205.9,
+        "benioff_strain_7d": 26205.9,
+        "strain_accel_ratio": 7,
+        "mean_cluster_spread_km": 7.4,
+        "noaa_kp_index": 1,
+        "components": {
+          "strain": 1,
+          "accel": 1,
+          "cluster": 0.886,
+          "kp": 0.133
+        }
+      },
+      "hskg_proof_hash": "f36956fc1937cbb4e91317ac1d0182fd53ed817683447867fee7fdc3ce6ee9e4",
+      "proof_hash_short": "0xf36956fc…6ee9e4",
+      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-FZ-TR-EAF-1798457749831|Turkey & East Mediterranean Fault Zone|1798457749831|35.5826,26.5632|R<=150km|target>=M5.0|depth=0-150km|est=M5.5-6.4|gamma=0.9100",
+      "notarization": {
+        "sha256_hex": "f36956fc1937cbb4e91317ac1d0182fd53ed817683447867fee7fdc3ce6ee9e4",
+        "notarized_at_utc": "2026-12-28T11:35:51.714Z",
+        "digicert_rfc3161": {
+          "status": "GRANTED",
+          "tsa_provider": "DigiCert RFC 3161 TSA",
+          "tsa_utc_iso": "2026-12-28T11:35:50Z",
+          "tsa_utc_ms": 1798457750000,
+          "tsa_kst": "2026-12-28 20:35:50 KST",
+          "tsr_bytes": 5995,
+          "tsr_sha256": "f2f82604f25db71256c70942ab9f2102bd5b106e5e81da5cca950156854c396d",
+          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-TR-EAF-1798457749831.tsr"
+        },
+        "opentimestamps_btc": {
+          "status": "ANCHORED_BTC_CALENDAR",
+          "calendar": "https://a.pool.opentimestamps.org",
+          "ots_bytes": 207,
+          "ots_sha256": "1d7ed79bc43ab464626266f1d608151d1c6e42473868adc10ce5e377c1bff323",
+          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-TR-EAF-1798457749831.ots"
+        }
+      }
+    },
+    {
       "alert_id": "HSKG-OBS-FZ-NZ-KERMADEC-1798445680666",
       "zone_id": "FZ-NZ-KERMADEC",
       "region_group": "GLOBAL",
@@ -1696,8 +1799,8 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 167,
-        "events_24h": 9,
+        "events_7d": 168,
+        "events_24h": 10,
         "hotspot_events_7d": 27,
         "hotspot_events_24h": 1,
         "max_mag_7d": 5.5,
@@ -5677,30 +5780,11 @@
       "recorded_at_utc": "2026-12-14T05:26:15.750Z"
     }
   ],
-  "pending_persistence": {
-    "FZ-TR-EAF": {
-      "zone_id": "FZ-TR-EAF",
-      "region_group": "GLOBAL",
-      "name": "Turkey & East Mediterranean Fault Zone",
-      "name_jp": "トルコ・東地中海断層帯",
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "first_crossed_at": 1798456179673,
-      "first_crossed_kst": "2026-12-28 20:09:39 KST",
-      "sustained_cycles": 1,
-      "required_cycles": 2,
-      "last_gamma": 0.91,
-      "auto_issue_threshold": 0.8,
-      "centroid_lat": 35.5826,
-      "centroid_lng": 26.5632,
-      "is_shallow_crustal": true,
-      "min_depth_km": 10
-    }
-  },
+  "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 686,
-    "total_zone_cycles": 15980,
-    "alarmed_zone_cycles": 3234,
+    "cycles_completed": 687,
+    "total_zone_cycles": 16004,
+    "alarmed_zone_cycles": 3240,
     "tau_alarm_fraction": 0.2024,
     "nu_miss_rate": 0.8776,
     "binomial_p_value": 0.949565
