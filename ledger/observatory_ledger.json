@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-28T00:50:08.021Z",
-  "last_cycle_kst": "2026-12-28 09:50:08 KST",
+  "last_cycle_utc": "2026-12-28T01:10:50.145Z",
+  "last_cycle_kst": "2026-12-28 10:10:50 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-28T00:46:00"
+    "time_tag_utc": "2026-12-28T01:06:00"
   },
-  "usgs_7d_event_count": 381,
+  "usgs_7d_event_count": 379,
   "scorecard": {
     "total_issued": 28,
     "active_count": 5,
@@ -397,7 +397,7 @@
       "est_mag_min": 5.7,
       "est_mag_max": 6.6,
       "telemetry": {
-        "events_7d": 179,
+        "events_7d": 178,
         "events_24h": 5,
         "hotspot_events_7d": 29,
         "hotspot_events_24h": 0,
@@ -1696,7 +1696,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 179,
+        "events_7d": 178,
         "events_24h": 5,
         "hotspot_events_7d": 29,
         "hotspot_events_24h": 0,
@@ -3940,15 +3940,15 @@
       "zone_id": "FZ-AS-HIMALAYA",
       "region_group": "GLOBAL",
       "official_source": "USGS LIVE",
-      "official_place": "30 km SW of Ashkāsham, Afghanistan",
-      "official_lat": 36.5121,
-      "official_lng": 71.2692,
+      "official_place": "31 km SW of Ashkāsham, Afghanistan",
+      "official_lat": 36.5095,
+      "official_lng": 71.2612,
       "official_mag": 5,
-      "official_depth_km": 232.1,
+      "official_depth_km": 223.9,
       "is_shallow_crustal": false,
       "jma_meta": null,
-      "official_event_time": 1798409499725,
-      "official_event_kst": "2026-12-28 07:11:39 KST",
+      "official_event_time": 1798409498834,
+      "official_event_kst": "2026-12-28 07:11:38 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     },
@@ -5618,9 +5618,9 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 665,
-    "total_zone_cycles": 15476,
-    "alarmed_zone_cycles": 3123,
+    "cycles_completed": 666,
+    "total_zone_cycles": 15500,
+    "alarmed_zone_cycles": 3128,
     "tau_alarm_fraction": 0.2018,
     "nu_miss_rate": 0.8958,
     "binomial_p_value": 0.976789
