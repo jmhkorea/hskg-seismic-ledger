@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-28T06:50:49.755Z",
-  "last_cycle_kst": "2026-12-28 15:50:49 KST",
+  "last_cycle_utc": "2026-12-28T07:12:53.867Z",
+  "last_cycle_kst": "2026-12-28 16:12:53 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-28T06:48:00"
+    "time_tag_utc": "2026-12-28T07:09:00"
   },
-  "usgs_7d_event_count": 369,
+  "usgs_7d_event_count": 368,
   "scorecard": {
     "total_issued": 28,
     "active_count": 5,
@@ -427,56 +427,6 @@
       "since_full_kst": null
     },
     {
-      "zone_id": "JP-04",
-      "region_group": "JAPAN",
-      "name": "JP-04: Kanto & Tokyo Metropolitan",
-      "name_ko": "JP-04: 간토·수도권 직하 (사가미 트로프)",
-      "name_jp": "JP-04: 関東・首都直下（相模トラフ）",
-      "priority_zone": true,
-      "watch_threshold": 0.72,
-      "auto_issue_threshold": 0.78,
-      "shallow_threshold_km": 40,
-      "hotspot_label": "2 km S of Yamato, Japan",
-      "gamma": 0.52,
-      "centroid_lat": 35.7465,
-      "centroid_lng": 139.9189,
-      "target_min_mag": 3.5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 3.75,
-      "est_mag_min": 5,
-      "est_mag_max": 6.2,
-      "telemetry": {
-        "events_7d": 3,
-        "events_24h": 0,
-        "hotspot_events_7d": 2,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 5.1,
-        "max_mag_24h": 0,
-        "hotspot_max_mag": 4.8,
-        "min_depth_km": 40.2,
-        "is_shallow_crustal": false,
-        "shallow_threshold_km": 40,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 6799.5,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 64.9,
-        "noaa_kp_index": 0,
-        "components": {
-          "strain": 1,
-          "accel": 0,
-          "cluster": 0.439,
-          "kp": 0
-        }
-      },
-      "watch_crossed_at": null,
-      "watch_since_label": null,
-      "watch_since_full_kst": null,
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
       "zone_id": "FZ-NZ-KERMADEC",
       "region_group": "GLOBAL",
       "name": "New Zealand - Tonga & Kermadec Subduction Trench",
@@ -616,6 +566,56 @@
           "strain": 0.877,
           "accel": 0,
           "cluster": 0.545,
+          "kp": 0
+        }
+      },
+      "watch_crossed_at": null,
+      "watch_since_label": null,
+      "watch_since_full_kst": null,
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "JP-04",
+      "region_group": "JAPAN",
+      "name": "JP-04: Kanto & Tokyo Metropolitan",
+      "name_ko": "JP-04: 간토·수도권 직하 (사가미 트로프)",
+      "name_jp": "JP-04: 関東・首都直下（相模トラフ）",
+      "priority_zone": true,
+      "watch_threshold": 0.72,
+      "auto_issue_threshold": 0.78,
+      "shallow_threshold_km": 40,
+      "hotspot_label": "88 km SE of Shinmachi, Japan",
+      "gamma": 0.46,
+      "centroid_lat": 34.6553,
+      "centroid_lng": 141.0788,
+      "target_min_mag": 3.5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 3.75,
+      "est_mag_min": 5.3,
+      "est_mag_max": 6.5,
+      "telemetry": {
+        "events_7d": 2,
+        "events_24h": 0,
+        "hotspot_events_7d": 1,
+        "hotspot_events_24h": 0,
+        "max_mag_7d": 5.1,
+        "max_mag_24h": 0,
+        "hotspot_max_mag": 5.1,
+        "min_depth_km": 42.4,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 40,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 6683.4,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": 0,
+        "noaa_kp_index": 0,
+        "components": {
+          "strain": 1,
+          "accel": 0,
+          "cluster": 0.2,
           "kp": 0
         }
       },
@@ -5618,9 +5618,9 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 677,
-    "total_zone_cycles": 15764,
-    "alarmed_zone_cycles": 3183,
+    "cycles_completed": 678,
+    "total_zone_cycles": 15788,
+    "alarmed_zone_cycles": 3188,
     "tau_alarm_fraction": 0.2019,
     "nu_miss_rate": 0.8958,
     "binomial_p_value": 0.976876
@@ -5705,16 +5705,16 @@
       "zone_id": "JP-04",
       "name": "JP-04: Kanto & Tokyo Metropolitan",
       "name_jp": "JP-04: 関東・首都直下（相模トラフ）",
-      "gamma": 0.52
+      "gamma": 0.46
     },
     "priority_zones": [
       {
         "zone_id": "JP-04",
         "name": "JP-04: Kanto & Tokyo Metropolitan",
         "name_jp": "JP-04: 関東・首都直下（相模トラフ）",
-        "gamma": 0.52,
+        "gamma": 0.46,
         "is_shallow_crustal": false,
-        "min_depth_km": 40.2
+        "min_depth_km": 42.4
       },
       {
         "zone_id": "JP-06",
