@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-28T06:23:06.838Z",
-  "last_cycle_kst": "2026-12-28 15:23:06 KST",
+  "last_cycle_utc": "2026-12-28T06:50:49.755Z",
+  "last_cycle_kst": "2026-12-28 15:50:49 KST",
   "live_noaa_kp": {
     "kp": 0,
-    "time_tag_utc": "2026-12-28T06:20:00"
+    "time_tag_utc": "2026-12-28T06:48:00"
   },
-  "usgs_7d_event_count": 370,
+  "usgs_7d_event_count": 369,
   "scorecard": {
     "total_issued": 28,
     "active_count": 5,
@@ -147,7 +147,7 @@
       "est_mag_min": 5.2,
       "est_mag_max": 6.1,
       "telemetry": {
-        "events_7d": 9,
+        "events_7d": 8,
         "events_24h": 2,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 1,
@@ -5618,9 +5618,9 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 676,
-    "total_zone_cycles": 15740,
-    "alarmed_zone_cycles": 3178,
+    "cycles_completed": 677,
+    "total_zone_cycles": 15764,
+    "alarmed_zone_cycles": 3183,
     "tau_alarm_fraction": 0.2019,
     "nu_miss_rate": 0.8958,
     "binomial_p_value": 0.976876
@@ -5683,7 +5683,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2026-12-28T13:45:00+09:00",
+    "latest_origin_at": "2026-12-28T15:35:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
