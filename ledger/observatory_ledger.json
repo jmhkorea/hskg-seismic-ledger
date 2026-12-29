@@ -3,17 +3,17 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-29T05:14:47.362Z",
-  "last_cycle_kst": "2026-12-29 14:14:47 KST",
+  "last_cycle_utc": "2026-12-29T05:41:02.819Z",
+  "last_cycle_kst": "2026-12-29 14:41:02 KST",
   "live_noaa_kp": {
     "kp": 2.67,
-    "time_tag_utc": "2026-12-29T05:10:00"
+    "time_tag_utc": "2026-12-29T05:38:00"
   },
-  "usgs_7d_event_count": 367,
+  "usgs_7d_event_count": 368,
   "scorecard": {
-    "total_issued": 31,
-    "active_count": 6,
-    "pending_persistence_count": 1,
+    "total_issued": 32,
+    "active_count": 7,
+    "pending_persistence_count": 0,
     "verified_hits_count": 6,
     "expired_count": 19,
     "missed_count": 46,
@@ -147,8 +147,8 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 164,
-        "events_24h": 11,
+        "events_7d": 165,
+        "events_24h": 13,
         "hotspot_events_7d": 19,
         "hotspot_events_24h": 4,
         "max_mag_7d": 4.5,
@@ -1228,6 +1228,109 @@
     }
   ],
   "active_precursors": [
+    {
+      "alert_id": "HSKG-OBS-FZ-US-ALASKA-1798522862819",
+      "zone_id": "FZ-US-ALASKA",
+      "region_group": "GLOBAL",
+      "priority_zone": false,
+      "fault_zone": "Alaska - Aleutian Subduction Trench",
+      "fault_zone_jp": "アラスカ・アリューシャン海溝",
+      "target_label": "Hotspot near 62 km SE of Akutan, Alaska (19 eq/7d · 4 eq/24h · Max M4.1 · SHALLOW 4.6km)",
+      "status": "PRECURSOR_ISSUED",
+      "stream": "ACTIVE_PRECURSOR_STREAM",
+      "scenario_tag": "LIVE",
+      "trigger_mode": "AUTO_PERSISTENCE_GUARDED",
+      "trigger_tier": "CRITICAL",
+      "sustained_cycles": 2,
+      "watch_started_at": 1798516022750,
+      "watch_started_kst": "2026-12-29 12:47:02 KST",
+      "precursor_detected_at": 1798522862819,
+      "precursor_detected_kst": "2026-12-29 14:41:02 KST",
+      "predicted_lat": 53.4834,
+      "predicted_lng": -164.909,
+      "predicted_radius_km": 150,
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "is_shallow_crustal": true,
+      "min_depth_km": 4.6,
+      "est_mag_min": 5,
+      "est_mag_max": 5.9,
+      "est_magnitude": "M 5.0–5.9 (Target ≥ M5.0, 0–150km)",
+      "initial_gamma": 0.86,
+      "current_gamma": 0.86,
+      "lead_window_hours": 72,
+      "initial_telemetry": {
+        "events_7d": 165,
+        "events_24h": 13,
+        "hotspot_events_7d": 19,
+        "hotspot_events_24h": 4,
+        "max_mag_7d": 4.5,
+        "max_mag_24h": 4.5,
+        "hotspot_max_mag": 4.1,
+        "min_depth_km": 4.6,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 1727.3,
+        "benioff_strain_7d": 5384.6,
+        "strain_accel_ratio": 2.25,
+        "mean_cluster_spread_km": 62.1,
+        "noaa_kp_index": 2.67,
+        "components": {
+          "strain": 0.878,
+          "accel": 1,
+          "cluster": 0.814,
+          "kp": 0.356
+        }
+      },
+      "latest_telemetry": {
+        "events_7d": 165,
+        "events_24h": 13,
+        "hotspot_events_7d": 19,
+        "hotspot_events_24h": 4,
+        "max_mag_7d": 4.5,
+        "max_mag_24h": 4.5,
+        "hotspot_max_mag": 4.1,
+        "min_depth_km": 4.6,
+        "is_shallow_crustal": true,
+        "shallow_threshold_km": 35,
+        "benioff_strain_24h": 1727.3,
+        "benioff_strain_7d": 5384.6,
+        "strain_accel_ratio": 2.25,
+        "mean_cluster_spread_km": 62.1,
+        "noaa_kp_index": 2.67,
+        "components": {
+          "strain": 0.878,
+          "accel": 1,
+          "cluster": 0.814,
+          "kp": 0.356
+        }
+      },
+      "hskg_proof_hash": "5fd222be836bfa6b2b6189e422beed01354da27d824b403d1c780fdb87144071",
+      "proof_hash_short": "0x5fd222be…144071",
+      "proof_canonical_payload": "HSKG-4D-STC-PROOF-V2|HSKG-OBS-FZ-US-ALASKA-1798522862819|Alaska - Aleutian Subduction Trench|1798522862819|53.4834,-164.9090|R<=150km|target>=M5.0|depth=0-150km|est=M5.0-5.9|gamma=0.8600",
+      "notarization": {
+        "sha256_hex": "5fd222be836bfa6b2b6189e422beed01354da27d824b403d1c780fdb87144071",
+        "notarized_at_utc": "2026-12-29T05:41:04.256Z",
+        "digicert_rfc3161": {
+          "status": "GRANTED",
+          "tsa_provider": "DigiCert RFC 3161 TSA",
+          "tsa_utc_iso": "2026-12-29T05:41:03Z",
+          "tsa_utc_ms": 1798522863000,
+          "tsa_kst": "2026-12-29 14:41:03 KST",
+          "tsr_bytes": 5996,
+          "tsr_sha256": "7fb0b14b168356488a13560fdfa5895c37839a0f2c8beecfa967c016e77c250e",
+          "tsr_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-US-ALASKA-1798522862819.tsr"
+        },
+        "opentimestamps_btc": {
+          "status": "ANCHORED_BTC_CALENDAR",
+          "calendar": "https://a.pool.opentimestamps.org",
+          "ots_bytes": 207,
+          "ots_sha256": "a80da0b14f65039d9c43134f543877d9ac8337802c446f0a21c3071d2a6b4516",
+          "ots_file": "proofs/HSKG_PROOF_HSKG-OBS-FZ-US-ALASKA-1798522862819.ots"
+        }
+      }
+    },
     {
       "alert_id": "HSKG-OBS-FZ-AS-HIMALAYA-1798482957391",
       "zone_id": "FZ-AS-HIMALAYA",
@@ -5946,33 +6049,14 @@
       "recorded_at_utc": "2026-12-14T05:26:15.750Z"
     }
   ],
-  "pending_persistence": {
-    "FZ-US-ALASKA": {
-      "zone_id": "FZ-US-ALASKA",
-      "region_group": "GLOBAL",
-      "name": "Alaska - Aleutian Subduction Trench",
-      "name_jp": "アラスカ・アリューシャン海溝",
-      "target_min_mag": 5,
-      "target_max_depth_km": 150,
-      "first_crossed_at": 1798521287362,
-      "first_crossed_kst": "2026-12-29 14:14:47 KST",
-      "sustained_cycles": 1,
-      "required_cycles": 2,
-      "last_gamma": 0.86,
-      "auto_issue_threshold": 0.8,
-      "centroid_lat": 53.4834,
-      "centroid_lng": -164.909,
-      "is_shallow_crustal": true,
-      "min_depth_km": 4.6
-    }
-  },
+  "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 722,
-    "total_zone_cycles": 16844,
-    "alarmed_zone_cycles": 3457,
-    "tau_alarm_fraction": 0.2052,
+    "cycles_completed": 723,
+    "total_zone_cycles": 16868,
+    "alarmed_zone_cycles": 3464,
+    "tau_alarm_fraction": 0.2054,
     "nu_miss_rate": 0.8846,
-    "binomial_p_value": 0.969629
+    "binomial_p_value": 0.969857
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -5994,9 +6078,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2052,
+      "tau": 0.2054,
       "nu": 0.8846,
-      "p_value": 0.969629,
+      "p_value": 0.969857,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
