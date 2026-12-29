@@ -3,25 +3,25 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-29T17:09:15.323Z",
-  "last_cycle_kst": "2026-12-30 02:09:15 KST",
+  "last_cycle_utc": "2026-12-29T17:35:56.432Z",
+  "last_cycle_kst": "2026-12-30 02:35:56 KST",
   "live_noaa_kp": {
     "kp": 2.67,
-    "time_tag_utc": "2026-12-29T17:04:00"
+    "time_tag_utc": "2026-12-29T17:30:00"
   },
-  "usgs_7d_event_count": 363,
+  "usgs_7d_event_count": 364,
   "scorecard": {
     "total_issued": 32,
     "active_count": 7,
     "pending_persistence_count": 0,
     "verified_hits_count": 6,
     "expired_count": 19,
-    "missed_count": 49,
+    "missed_count": 50,
     "resolved_forecasts_count": 25,
-    "total_in_zone_targets_count": 55,
+    "total_in_zone_targets_count": 56,
     "precision_pct": 24,
     "resolved_hit_rate_pct": 24,
-    "recall_pct": 10.9,
+    "recall_pct": 10.7,
     "avg_lead_time_hours": 27.91,
     "median_lead_time_hours": 17.94
   },
@@ -497,12 +497,12 @@
       "est_mag_min": 6,
       "est_mag_max": 6.9,
       "telemetry": {
-        "events_7d": 8,
-        "events_24h": 0,
+        "events_7d": 9,
+        "events_24h": 1,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.8,
-        "max_mag_24h": 0,
+        "max_mag_24h": 5,
         "hotspot_max_mag": 5.8,
         "min_depth_km": 10,
         "is_shallow_crustal": true,
@@ -1696,12 +1696,12 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 8,
-        "events_24h": 0,
+        "events_7d": 9,
+        "events_24h": 1,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.8,
-        "max_mag_24h": 0,
+        "max_mag_24h": 5,
         "hotspot_max_mag": 5.8,
         "min_depth_km": 10,
         "is_shallow_crustal": true,
@@ -4292,6 +4292,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u983",
+      "zone_id": "FZ-PG-MELANESIA",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "103 km W of Lata, Solomon Islands",
+      "official_lat": -10.6589,
+      "official_lng": 164.8563,
+      "official_mag": 5,
+      "official_depth_km": 77.2,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1798563713715,
+      "official_event_kst": "2026-12-30 02:01:53 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u97x",
       "zone_id": "JP-05",
       "region_group": "JAPAN",
@@ -4877,23 +4894,6 @@
       "official_event_kst": "2026-12-27 13:03:08 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u8rj",
-      "zone_id": "FZ-CL-ATACAMA",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "30 km SE of Camiña, Chile",
-      "official_lat": -19.471,
-      "official_lng": -69.1896,
-      "official_mag": 4.7,
-      "official_depth_km": 113,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1798342102772,
-      "official_event_kst": "2026-12-27 12:28:22 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -4919,6 +4919,29 @@
     "persistence_required_cycles": 2
   },
   "missed_events": [
+    {
+      "missed_id": "MISS-us7000u983",
+      "status": "MISSED_NO_PRECURSOR",
+      "zone_id": "FZ-PG-MELANESIA",
+      "region_group": "GLOBAL",
+      "fault_zone": "Papua New Guinea & Solomon Islands Arc",
+      "fault_zone_jp": "パプアニューギニア・ソロモン諸島弧",
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "deep_focus_exception": false,
+      "official_event_id": "us7000u983",
+      "official_source": "USGS / FDSN (M≥5.0, 0–150km)",
+      "official_place": "103 km W of Lata, Solomon Islands",
+      "official_lat": -10.6589,
+      "official_lng": 164.8563,
+      "official_mag": 5,
+      "official_depth_km": 77.2,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1798563713715,
+      "official_event_kst": "2026-12-30 02:01:53 KST",
+      "recorded_at_utc": "2026-12-29T17:35:56.432Z"
+    },
     {
       "missed_id": "MISS-us7000u97x",
       "status": "MISSED_NO_PRECURSOR",
@@ -6138,12 +6161,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 746,
-    "total_zone_cycles": 17420,
-    "alarmed_zone_cycles": 3625,
-    "tau_alarm_fraction": 0.2081,
-    "nu_miss_rate": 0.8909,
-    "binomial_p_value": 0.982417
+    "cycles_completed": 747,
+    "total_zone_cycles": 17444,
+    "alarmed_zone_cycles": 3632,
+    "tau_alarm_fraction": 0.2082,
+    "nu_miss_rate": 0.8929,
+    "binomial_p_value": 0.984906
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -6155,7 +6178,7 @@
     },
     "recall_gate": {
       "target": "≥ 60% (Global M≥5.0 / JP M≥3.5 / KR M≥3.0)",
-      "current": 10.9,
+      "current": 10.7,
       "pass": false
     },
     "lead_time_gate": {
@@ -6165,9 +6188,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2081,
-      "nu": 0.8909,
-      "p_value": 0.982417,
+      "tau": 0.2082,
+      "nu": 0.8929,
+      "p_value": 0.984906,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
