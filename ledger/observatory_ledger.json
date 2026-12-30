@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-30T06:43:17.872Z",
-  "last_cycle_kst": "2026-12-30 15:43:17 KST",
+  "last_cycle_utc": "2026-12-30T07:10:32.333Z",
+  "last_cycle_kst": "2026-12-30 16:10:32 KST",
   "live_noaa_kp": {
     "kp": 2,
-    "time_tag_utc": "2026-12-30T06:38:00"
+    "time_tag_utc": "2026-12-30T07:05:00"
   },
-  "usgs_7d_event_count": 374,
+  "usgs_7d_event_count": 373,
   "scorecard": {
     "total_issued": 32,
     "active_count": 6,
@@ -147,7 +147,7 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 166,
+        "events_7d": 165,
         "events_24h": 16,
         "hotspot_events_7d": 23,
         "hotspot_events_24h": 2,
@@ -1284,7 +1284,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 166,
+        "events_7d": 165,
         "events_24h": 16,
         "hotspot_events_7d": 23,
         "hotspot_events_24h": 2,
@@ -6205,12 +6205,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 773,
-    "total_zone_cycles": 18068,
-    "alarmed_zone_cycles": 3804,
-    "tau_alarm_fraction": 0.2105,
+    "cycles_completed": 774,
+    "total_zone_cycles": 18092,
+    "alarmed_zone_cycles": 3810,
+    "tau_alarm_fraction": 0.2106,
     "nu_miss_rate": 0.8947,
-    "binomial_p_value": 0.98827
+    "binomial_p_value": 0.988322
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -6232,9 +6232,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2105,
+      "tau": 0.2106,
       "nu": 0.8947,
-      "p_value": 0.98827,
+      "p_value": 0.988322,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
