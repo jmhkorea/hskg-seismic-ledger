@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-30T04:36:06.289Z",
-  "last_cycle_kst": "2026-12-30 13:36:06 KST",
+  "last_cycle_utc": "2026-12-30T05:10:24.995Z",
+  "last_cycle_kst": "2026-12-30 14:10:24 KST",
   "live_noaa_kp": {
     "kp": 2.67,
-    "time_tag_utc": "2026-12-30T04:32:00"
+    "time_tag_utc": "2026-12-30T05:05:00"
   },
-  "usgs_7d_event_count": 374,
+  "usgs_7d_event_count": 376,
   "scorecard": {
     "total_issued": 32,
     "active_count": 6,
@@ -147,8 +147,8 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 166,
-        "events_24h": 16,
+        "events_7d": 167,
+        "events_24h": 17,
         "hotspot_events_7d": 23,
         "hotspot_events_24h": 2,
         "max_mag_7d": 4.5,
@@ -1284,8 +1284,8 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 166,
-        "events_24h": 16,
+        "events_7d": 167,
+        "events_24h": 17,
         "hotspot_events_7d": 23,
         "hotspot_events_24h": 2,
         "max_mag_7d": 4.5,
@@ -4295,6 +4295,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u9ay",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "88 km S of Lata, Solomon Islands",
+      "official_lat": -11.523,
+      "official_lng": 165.6935,
+      "official_mag": 5.1,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1798604567732,
+      "official_event_kst": "2026-12-30 13:22:47 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u9an",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -4887,23 +4904,6 @@
       "jma_meta": null,
       "official_event_time": 1798372042498,
       "official_event_kst": "2026-12-27 20:47:22 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u8tg",
-      "zone_id": null,
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "Reykjanes Ridge",
-      "official_lat": 57.8537,
-      "official_lng": -32.8488,
-      "official_mag": 4.7,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1798370868593,
-      "official_event_kst": "2026-12-27 20:27:48 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     }
@@ -6205,12 +6205,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 769,
-    "total_zone_cycles": 17972,
-    "alarmed_zone_cycles": 3780,
-    "tau_alarm_fraction": 0.2103,
+    "cycles_completed": 770,
+    "total_zone_cycles": 17996,
+    "alarmed_zone_cycles": 3786,
+    "tau_alarm_fraction": 0.2104,
     "nu_miss_rate": 0.8947,
-    "binomial_p_value": 0.988164
+    "binomial_p_value": 0.988217
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -6232,9 +6232,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2103,
+      "tau": 0.2104,
       "nu": 0.8947,
-      "p_value": 0.988164,
+      "p_value": 0.988217,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
