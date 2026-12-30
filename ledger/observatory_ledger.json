@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-30T19:08:14.280Z",
-  "last_cycle_kst": "2026-12-31 04:08:14 KST",
+  "last_cycle_utc": "2026-12-30T19:35:46.665Z",
+  "last_cycle_kst": "2026-12-31 04:35:46 KST",
   "live_noaa_kp": {
     "kp": 3,
-    "time_tag_utc": "2026-12-30T19:02:00"
+    "time_tag_utc": "2026-12-30T19:30:00"
   },
-  "usgs_7d_event_count": 365,
+  "usgs_7d_event_count": 368,
   "scorecard": {
     "total_issued": 34,
     "active_count": 8,
@@ -47,7 +47,7 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 159,
+        "events_7d": 162,
         "events_24h": 23,
         "hotspot_events_7d": 15,
         "hotspot_events_24h": 6,
@@ -597,12 +597,12 @@
       "est_mag_min": 5.8,
       "est_mag_max": 6.7,
       "telemetry": {
-        "events_7d": 10,
+        "events_7d": 11,
         "events_24h": 2,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.6,
-        "max_mag_24h": 4.3,
+        "max_mag_24h": 4.8,
         "hotspot_max_mag": 5.6,
         "min_depth_km": 598.8,
         "is_shallow_crustal": false,
@@ -1490,7 +1490,7 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 159,
+        "events_7d": 162,
         "events_24h": 23,
         "hotspot_events_7d": 15,
         "hotspot_events_24h": 6,
@@ -1799,12 +1799,12 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 10,
+        "events_7d": 11,
         "events_24h": 2,
         "hotspot_events_7d": 2,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.6,
-        "max_mag_24h": 4.3,
+        "max_mag_24h": 4.8,
         "hotspot_max_mag": 5.6,
         "min_depth_km": 598.8,
         "is_shallow_crustal": false,
@@ -4501,6 +4501,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u9ec",
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "232 km ENE of Neiafu, Tonga",
+      "official_lat": -17.577,
+      "official_lng": -172.0961,
+      "official_mag": 4.8,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1798654982959,
+      "official_event_kst": "2026-12-31 03:23:02 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u9df",
       "zone_id": "FZ-TR-EAF",
       "region_group": "GLOBAL",
@@ -5093,23 +5110,6 @@
       "jma_meta": null,
       "official_event_time": 1798407243242,
       "official_event_kst": "2026-12-28 06:34:03 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u8wj",
-      "zone_id": "FZ-PG-MELANESIA",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "216 km SE of Lorengau, Papua New Guinea",
-      "official_lat": -3.3242,
-      "official_lng": 148.7332,
-      "official_mag": 5.8,
-      "official_depth_km": 10,
-      "is_shallow_crustal": true,
-      "jma_meta": null,
-      "official_event_time": 1798406959461,
-      "official_event_kst": "2026-12-28 06:29:19 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     }
@@ -6434,12 +6434,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 798,
-    "total_zone_cycles": 18668,
-    "alarmed_zone_cycles": 3976,
-    "tau_alarm_fraction": 0.213,
+    "cycles_completed": 799,
+    "total_zone_cycles": 18692,
+    "alarmed_zone_cycles": 3984,
+    "tau_alarm_fraction": 0.2131,
     "nu_miss_rate": 0.8966,
-    "binomial_p_value": 0.991038
+    "binomial_p_value": 0.991079
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -6461,9 +6461,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.213,
+      "tau": 0.2131,
       "nu": 0.8966,
-      "p_value": 0.991038,
+      "p_value": 0.991079,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
