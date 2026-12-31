@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2026-12-31T22:35:24.577Z",
-  "last_cycle_kst": "2027-01-01 07:35:24 KST",
+  "last_cycle_utc": "2026-12-31T23:08:57.067Z",
+  "last_cycle_kst": "2027-01-01 08:08:57 KST",
   "live_noaa_kp": {
     "kp": 1.67,
-    "time_tag_utc": "2026-12-31T22:31:00"
+    "time_tag_utc": "2026-12-31T23:05:00"
   },
-  "usgs_7d_event_count": 404,
+  "usgs_7d_event_count": 401,
   "scorecard": {
     "total_issued": 34,
     "active_count": 3,
@@ -47,8 +47,8 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 206,
-        "events_24h": 41,
+        "events_7d": 203,
+        "events_24h": 39,
         "hotspot_events_7d": 24,
         "hotspot_events_24h": 8,
         "max_mag_7d": 4.5,
@@ -627,56 +627,6 @@
       "since_full_kst": null
     },
     {
-      "zone_id": "JP-04",
-      "region_group": "JAPAN",
-      "name": "JP-04: Kanto & Tokyo Metropolitan",
-      "name_ko": "JP-04: 간토·수도권 직하 (사가미 트로프)",
-      "name_jp": "JP-04: 関東・首都直下（相模トラフ）",
-      "priority_zone": true,
-      "watch_threshold": 0.72,
-      "auto_issue_threshold": 0.78,
-      "shallow_threshold_km": 40,
-      "hotspot_label": "2 km S of Yamato, Japan",
-      "gamma": 0.47,
-      "centroid_lat": 35.4465,
-      "centroid_lng": 139.4503,
-      "target_min_mag": 3.5,
-      "target_max_depth_km": 150,
-      "is_intraplate": false,
-      "strain_ref_log": 3.75,
-      "est_mag_min": 5,
-      "est_mag_max": 6.2,
-      "telemetry": {
-        "events_7d": 1,
-        "events_24h": 0,
-        "hotspot_events_7d": 1,
-        "hotspot_events_24h": 0,
-        "max_mag_7d": 4.8,
-        "max_mag_24h": 0,
-        "hotspot_max_mag": 4.8,
-        "min_depth_km": 106.9,
-        "is_shallow_crustal": false,
-        "shallow_threshold_km": 40,
-        "benioff_strain_24h": 0,
-        "benioff_strain_7d": 3981.1,
-        "strain_accel_ratio": 0,
-        "mean_cluster_spread_km": 0,
-        "noaa_kp_index": 1.67,
-        "components": {
-          "strain": 0.96,
-          "accel": 0,
-          "cluster": 0.2,
-          "kp": 0.223
-        }
-      },
-      "watch_crossed_at": null,
-      "watch_since_label": null,
-      "watch_since_full_kst": null,
-      "threshold_crossed_at": null,
-      "since_label": null,
-      "since_full_kst": null
-    },
-    {
       "zone_id": "FZ-PH-TRENCH",
       "region_group": "GLOBAL",
       "name": "Philippines - Philippine Trench & Mindanao Arc",
@@ -994,6 +944,56 @@
       "target_max_depth_km": 150,
       "is_intraplate": false,
       "strain_ref_log": 3.85,
+      "est_mag_min": 3.5,
+      "est_mag_max": 4.7,
+      "telemetry": {
+        "events_7d": 0,
+        "events_24h": 0,
+        "hotspot_events_7d": 0,
+        "hotspot_events_24h": 0,
+        "max_mag_7d": 0,
+        "max_mag_24h": 0,
+        "hotspot_max_mag": 0,
+        "min_depth_km": null,
+        "is_shallow_crustal": false,
+        "shallow_threshold_km": 40,
+        "benioff_strain_24h": 0,
+        "benioff_strain_7d": 0,
+        "strain_accel_ratio": 0,
+        "mean_cluster_spread_km": null,
+        "noaa_kp_index": 1.67,
+        "components": {
+          "strain": 0,
+          "accel": 0,
+          "cluster": 0,
+          "kp": 0.223
+        }
+      },
+      "watch_crossed_at": null,
+      "watch_since_label": null,
+      "watch_since_full_kst": null,
+      "threshold_crossed_at": null,
+      "since_label": null,
+      "since_full_kst": null
+    },
+    {
+      "zone_id": "JP-04",
+      "region_group": "JAPAN",
+      "name": "JP-04: Kanto & Tokyo Metropolitan",
+      "name_ko": "JP-04: 간토·수도권 직하 (사가미 트로프)",
+      "name_jp": "JP-04: 関東・首都直下（相模トラフ）",
+      "priority_zone": true,
+      "watch_threshold": 0.72,
+      "auto_issue_threshold": 0.78,
+      "shallow_threshold_km": 40,
+      "hotspot_label": "JP-04: Kanto & Tokyo Metropolitan",
+      "gamma": 0.08,
+      "centroid_lat": 35.5,
+      "centroid_lng": 139.85,
+      "target_min_mag": 3.5,
+      "target_max_depth_km": 150,
+      "is_intraplate": false,
+      "strain_ref_log": 3.75,
       "est_mag_min": 3.5,
       "est_mag_max": 4.7,
       "telemetry": {
@@ -1490,8 +1490,8 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 206,
-        "events_24h": 41,
+        "events_7d": 203,
+        "events_24h": 39,
         "hotspot_events_7d": 24,
         "hotspot_events_24h": 8,
         "max_mag_7d": 4.5,
@@ -6518,12 +6518,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 853,
-    "total_zone_cycles": 19988,
-    "alarmed_zone_cycles": 4258,
-    "tau_alarm_fraction": 0.213,
+    "cycles_completed": 854,
+    "total_zone_cycles": 20012,
+    "alarmed_zone_cycles": 4261,
+    "tau_alarm_fraction": 0.2129,
     "nu_miss_rate": 0.9016,
-    "binomial_p_value": 0.994447
+    "binomial_p_value": 0.994419
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -6545,9 +6545,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.213,
+      "tau": 0.2129,
       "nu": 0.9016,
-      "p_value": 0.994447,
+      "p_value": 0.994419,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
@@ -6583,7 +6583,7 @@
   "live_jma_feed": {
     "status": "ONLINE",
     "count": 120,
-    "latest_origin_at": "2027-01-01T07:19:00+09:00",
+    "latest_origin_at": "2027-01-01T07:52:00+09:00",
     "source": "JMA Bosai Official JSON (jma.go.jp)"
   },
   "japan_track_record": {
@@ -6612,9 +6612,9 @@
         "zone_id": "JP-04",
         "name": "JP-04: Kanto & Tokyo Metropolitan",
         "name_jp": "JP-04: 関東・首都直下（相模トラフ）",
-        "gamma": 0.47,
+        "gamma": 0.08,
         "is_shallow_crustal": false,
-        "min_depth_km": 106.9
+        "min_depth_km": null
       },
       {
         "zone_id": "JP-06",
