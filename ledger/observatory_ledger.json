@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2027-01-01T20:09:19.240Z",
-  "last_cycle_kst": "2027-01-02 05:09:19 KST",
+  "last_cycle_utc": "2027-01-01T20:35:35.353Z",
+  "last_cycle_kst": "2027-01-02 05:35:35 KST",
   "live_noaa_kp": {
     "kp": 3.33,
-    "time_tag_utc": "2027-01-01T20:06:00"
+    "time_tag_utc": "2027-01-01T20:31:00"
   },
-  "usgs_7d_event_count": 359,
+  "usgs_7d_event_count": 358,
   "scorecard": {
     "total_issued": 35,
     "active_count": 3,
@@ -547,7 +547,7 @@
       "est_mag_min": 6.2,
       "est_mag_max": 7.1,
       "telemetry": {
-        "events_7d": 14,
+        "events_7d": 13,
         "events_24h": 1,
         "hotspot_events_7d": 1,
         "hotspot_events_24h": 0,
@@ -4639,6 +4639,23 @@
       "verification_status": "POST_EVENT_SYNC"
     },
     {
+      "official_event_id": "us7000u9sx",
+      "zone_id": null,
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "92 km SE of Vilyuchinsk, Russia",
+      "official_lat": 52.2598,
+      "official_lng": 159.2178,
+      "official_mag": 4.5,
+      "official_depth_km": 74.5,
+      "is_shallow_crustal": false,
+      "jma_meta": null,
+      "official_event_time": 1798832621417,
+      "official_event_kst": "2027-01-02 04:43:41 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u9si",
       "zone_id": "FZ-NZ-KERMADEC",
       "region_group": "GLOBAL",
@@ -5214,23 +5231,6 @@
       "jma_meta": null,
       "official_event_time": 1798534751106,
       "official_event_kst": "2026-12-29 17:59:11 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u96g",
-      "zone_id": "FZ-CO-ANDES",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "6 km NNW of Cepitá, Colombia",
-      "official_lat": 6.8046,
-      "official_lng": -72.9947,
-      "official_mag": 4.6,
-      "official_depth_km": 143,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1798534221234,
-      "official_event_kst": "2026-12-29 17:50:21 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
     }
@@ -6647,12 +6647,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 896,
-    "total_zone_cycles": 21020,
-    "alarmed_zone_cycles": 4386,
-    "tau_alarm_fraction": 0.2087,
+    "cycles_completed": 897,
+    "total_zone_cycles": 21044,
+    "alarmed_zone_cycles": 4389,
+    "tau_alarm_fraction": 0.2086,
     "nu_miss_rate": 0.9032,
-    "binomial_p_value": 0.994125
+    "binomial_p_value": 0.994095
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -6674,9 +6674,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2087,
+      "tau": 0.2086,
       "nu": 0.9032,
-      "p_value": 0.994125,
+      "p_value": 0.994095,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
