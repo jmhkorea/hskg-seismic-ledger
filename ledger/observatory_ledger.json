@@ -3,11 +3,11 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2027-01-01T10:10:00.114Z",
-  "last_cycle_kst": "2027-01-01 19:10:00 KST",
+  "last_cycle_utc": "2027-01-01T10:35:53.333Z",
+  "last_cycle_kst": "2027-01-01 19:35:53 KST",
   "live_noaa_kp": {
     "kp": 2,
-    "time_tag_utc": "2027-01-01T10:07:00"
+    "time_tag_utc": "2027-01-01T10:32:00"
   },
   "usgs_7d_event_count": 387,
   "scorecard": {
@@ -37,7 +37,7 @@
       "auto_issue_threshold": 0.8,
       "shallow_threshold_km": 35,
       "hotspot_label": "144 km S of False Pass, Alaska",
-      "gamma": 0.81,
+      "gamma": 0.79,
       "centroid_lat": 53.6239,
       "centroid_lng": -163.9041,
       "target_min_mag": 5,
@@ -48,23 +48,23 @@
       "est_mag_max": 5.9,
       "telemetry": {
         "events_7d": 189,
-        "events_24h": 27,
+        "events_24h": 26,
         "hotspot_events_7d": 27,
-        "hotspot_events_24h": 5,
+        "hotspot_events_24h": 4,
         "max_mag_7d": 4.5,
         "max_mag_24h": 3.7,
         "hotspot_max_mag": 3.7,
         "min_depth_km": 1.2,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
-        "benioff_strain_24h": 1329.2,
+        "benioff_strain_24h": 1151.4,
         "benioff_strain_7d": 5360.2,
-        "strain_accel_ratio": 1.74,
+        "strain_accel_ratio": 1.5,
         "mean_cluster_spread_km": 85,
         "noaa_kp_index": 2,
         "components": {
           "strain": 0.877,
-          "accel": 0.884,
+          "accel": 0.826,
           "cluster": 0.745,
           "kp": 0.267
         }
@@ -1258,7 +1258,7 @@
       "est_mag_max": 5.9,
       "est_magnitude": "M 5.0–5.9 (Target ≥ M5.0, 0–150km)",
       "initial_gamma": 0.81,
-      "current_gamma": 0.81,
+      "current_gamma": 0.79,
       "lead_window_hours": 72,
       "initial_telemetry": {
         "events_7d": 196,
@@ -1285,23 +1285,23 @@
       },
       "latest_telemetry": {
         "events_7d": 189,
-        "events_24h": 27,
+        "events_24h": 26,
         "hotspot_events_7d": 27,
-        "hotspot_events_24h": 5,
+        "hotspot_events_24h": 4,
         "max_mag_7d": 4.5,
         "max_mag_24h": 3.7,
         "hotspot_max_mag": 3.7,
         "min_depth_km": 1.2,
         "is_shallow_crustal": true,
         "shallow_threshold_km": 35,
-        "benioff_strain_24h": 1329.2,
+        "benioff_strain_24h": 1151.4,
         "benioff_strain_7d": 5360.2,
-        "strain_accel_ratio": 1.74,
+        "strain_accel_ratio": 1.5,
         "mean_cluster_spread_km": 85,
         "noaa_kp_index": 2,
         "components": {
           "strain": 0.877,
-          "accel": 0.884,
+          "accel": 0.826,
           "cluster": 0.745,
           "kp": 0.267
         }
@@ -6647,12 +6647,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 876,
-    "total_zone_cycles": 20540,
-    "alarmed_zone_cycles": 4326,
-    "tau_alarm_fraction": 0.2106,
+    "cycles_completed": 877,
+    "total_zone_cycles": 20564,
+    "alarmed_zone_cycles": 4329,
+    "tau_alarm_fraction": 0.2105,
     "nu_miss_rate": 0.9032,
-    "binomial_p_value": 0.994663
+    "binomial_p_value": 0.994636
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -6674,9 +6674,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2106,
+      "tau": 0.2105,
       "nu": 0.9032,
-      "p_value": 0.994663,
+      "p_value": 0.994636,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
