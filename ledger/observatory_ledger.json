@@ -3,13 +3,13 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2027-01-01T13:35:49.253Z",
-  "last_cycle_kst": "2027-01-01 22:35:49 KST",
+  "last_cycle_utc": "2027-01-01T14:09:53.443Z",
+  "last_cycle_kst": "2027-01-01 23:09:53 KST",
   "live_noaa_kp": {
     "kp": 2,
-    "time_tag_utc": "2027-01-01T13:33:00"
+    "time_tag_utc": "2027-01-01T14:06:00"
   },
-  "usgs_7d_event_count": 384,
+  "usgs_7d_event_count": 381,
   "scorecard": {
     "total_issued": 35,
     "active_count": 3,
@@ -47,8 +47,8 @@
       "est_mag_min": 5,
       "est_mag_max": 5.9,
       "telemetry": {
-        "events_7d": 184,
-        "events_24h": 23,
+        "events_7d": 182,
+        "events_24h": 22,
         "hotspot_events_7d": 27,
         "hotspot_events_24h": 3,
         "max_mag_7d": 4.5,
@@ -248,7 +248,7 @@
       "est_mag_max": 5.9,
       "telemetry": {
         "events_7d": 26,
-        "events_24h": 3,
+        "events_24h": 2,
         "hotspot_events_7d": 13,
         "hotspot_events_24h": 1,
         "max_mag_7d": 3.5,
@@ -1284,8 +1284,8 @@
         }
       },
       "latest_telemetry": {
-        "events_7d": 184,
-        "events_24h": 23,
+        "events_7d": 182,
+        "events_24h": 22,
         "hotspot_events_7d": 27,
         "hotspot_events_24h": 3,
         "max_mag_7d": 4.5,
@@ -6647,12 +6647,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 883,
-    "total_zone_cycles": 20708,
-    "alarmed_zone_cycles": 4347,
-    "tau_alarm_fraction": 0.2099,
+    "cycles_completed": 884,
+    "total_zone_cycles": 20732,
+    "alarmed_zone_cycles": 4350,
+    "tau_alarm_fraction": 0.2098,
     "nu_miss_rate": 0.9032,
-    "binomial_p_value": 0.99447
+    "binomial_p_value": 0.994442
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -6674,9 +6674,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2099,
+      "tau": 0.2098,
       "nu": 0.9032,
-      "p_value": 0.99447,
+      "p_value": 0.994442,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
