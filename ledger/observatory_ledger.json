@@ -3,25 +3,25 @@
   "repository": "https://github.com/jmhkorea/hskg-seismic-ledger",
   "methodology": "V14.1: Real-time USGS 7d 150km hotspot Benioff strain acceleration + NOAA Kp + JMA Bosai cross-validation across 24 non-overlapping tectonic zones (10 All-Japan Precision Zones + Korea + 13 Global/Eurasia, ZERO hardcoded γ). 2-stage timestamps preserve initial WATCH crossing alongside CRITICAL auto-notarization (Global γ>=0.80, Japan γ>=0.78 sustained >=2 cycles). Tiered targets: Global Critical M>=5.0 / Watch M>=4.0 / Japan M>=3.5 (0–150km; deep-focus exception M>=5.5; shallow <=40km) / Korea M>=3.0 (0–50km). Tracks Hits, Expired(72h), Missed, Precision, Recall, Lead Time, Japan Sub-Ledger & Molchan p-value.",
   "created_at_utc": "2026-12-14T04:52:41.919Z",
-  "last_cycle_utc": "2027-01-01T07:10:43.646Z",
-  "last_cycle_kst": "2027-01-01 16:10:43 KST",
+  "last_cycle_utc": "2027-01-01T07:35:42.311Z",
+  "last_cycle_kst": "2027-01-01 16:35:42 KST",
   "live_noaa_kp": {
     "kp": 2.33,
-    "time_tag_utc": "2027-01-01T07:09:00"
+    "time_tag_utc": "2027-01-01T07:32:00"
   },
-  "usgs_7d_event_count": 388,
+  "usgs_7d_event_count": 389,
   "scorecard": {
     "total_issued": 35,
     "active_count": 3,
     "pending_persistence_count": 0,
     "verified_hits_count": 6,
     "expired_count": 26,
-    "missed_count": 55,
+    "missed_count": 56,
     "resolved_forecasts_count": 32,
-    "total_in_zone_targets_count": 61,
+    "total_in_zone_targets_count": 62,
     "precision_pct": 18.8,
     "resolved_hit_rate_pct": 18.8,
-    "recall_pct": 9.8,
+    "recall_pct": 9.7,
     "avg_lead_time_hours": 27.91,
     "median_lead_time_hours": 17.94
   },
@@ -48,7 +48,7 @@
       "est_mag_max": 5.9,
       "telemetry": {
         "events_7d": 195,
-        "events_24h": 33,
+        "events_24h": 34,
         "hotspot_events_7d": 27,
         "hotspot_events_24h": 6,
         "max_mag_7d": 4.5,
@@ -297,12 +297,12 @@
       "est_mag_min": 5.8,
       "est_mag_max": 6.7,
       "telemetry": {
-        "events_7d": 11,
-        "events_24h": 1,
+        "events_7d": 12,
+        "events_24h": 2,
         "hotspot_events_7d": 3,
         "hotspot_events_24h": 0,
         "max_mag_7d": 5.6,
-        "max_mag_24h": 4.8,
+        "max_mag_24h": 5,
         "hotspot_max_mag": 5.6,
         "min_depth_km": 598.8,
         "is_shallow_crustal": false,
@@ -1285,7 +1285,7 @@
       },
       "latest_telemetry": {
         "events_7d": 195,
-        "events_24h": 33,
+        "events_24h": 34,
         "hotspot_events_7d": 27,
         "hotspot_events_24h": 6,
         "max_mag_7d": 4.5,
@@ -4622,6 +4622,23 @@
   ],
   "recent_unmatched_m45_sync": [
     {
+      "official_event_id": "us7000u9qi",
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "official_source": "USGS LIVE",
+      "official_place": "southeast of the Loyalty Islands",
+      "official_lat": -22.9587,
+      "official_lng": 172.7618,
+      "official_mag": 5,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1798786455215,
+      "official_event_kst": "2027-01-01 15:54:15 KST",
+      "lead_time_ms": 0,
+      "verification_status": "POST_EVENT_SYNC"
+    },
+    {
       "official_event_id": "us7000u9qg",
       "zone_id": null,
       "region_group": "GLOBAL",
@@ -5216,23 +5233,6 @@
       "official_event_kst": "2026-12-29 03:45:33 KST",
       "lead_time_ms": 0,
       "verification_status": "POST_EVENT_SYNC"
-    },
-    {
-      "official_event_id": "us7000u91j",
-      "zone_id": "FZ-AS-HIMALAYA",
-      "region_group": "GLOBAL",
-      "official_source": "USGS LIVE",
-      "official_place": "18 km ESE of Jurm, Afghanistan",
-      "official_lat": 36.8105,
-      "official_lng": 71.0275,
-      "official_mag": 4.5,
-      "official_depth_km": 92.2,
-      "is_shallow_crustal": false,
-      "jma_meta": null,
-      "official_event_time": 1798480027498,
-      "official_event_kst": "2026-12-29 02:47:07 KST",
-      "lead_time_ms": 0,
-      "verification_status": "POST_EVENT_SYNC"
     }
   ],
   "target_spec": {
@@ -5258,6 +5258,29 @@
     "persistence_required_cycles": 2
   },
   "missed_events": [
+    {
+      "missed_id": "MISS-us7000u9qi",
+      "status": "MISSED_NO_PRECURSOR",
+      "zone_id": "FZ-NZ-KERMADEC",
+      "region_group": "GLOBAL",
+      "fault_zone": "New Zealand - Tonga & Kermadec Subduction Trench",
+      "fault_zone_jp": "ニュージーランド - トンガ・ケルマデック海溝",
+      "target_min_mag": 5,
+      "target_max_depth_km": 150,
+      "deep_focus_exception": false,
+      "official_event_id": "us7000u9qi",
+      "official_source": "USGS / FDSN (M≥5.0, 0–150km)",
+      "official_place": "southeast of the Loyalty Islands",
+      "official_lat": -22.9587,
+      "official_lng": 172.7618,
+      "official_mag": 5,
+      "official_depth_km": 10,
+      "is_shallow_crustal": true,
+      "jma_meta": null,
+      "official_event_time": 1798786455215,
+      "official_event_kst": "2027-01-01 15:54:15 KST",
+      "recorded_at_utc": "2027-01-01T07:35:42.311Z"
+    },
     {
       "missed_id": "MISS-us7000u9kz",
       "status": "MISSED_NO_PRECURSOR",
@@ -6624,12 +6647,12 @@
   ],
   "pending_persistence": {},
   "molchan_stats": {
-    "cycles_completed": 870,
-    "total_zone_cycles": 20396,
-    "alarmed_zone_cycles": 4308,
-    "tau_alarm_fraction": 0.2112,
-    "nu_miss_rate": 0.9016,
-    "binomial_p_value": 0.993926
+    "cycles_completed": 871,
+    "total_zone_cycles": 20420,
+    "alarmed_zone_cycles": 4311,
+    "tau_alarm_fraction": 0.2111,
+    "nu_miss_rate": 0.9032,
+    "binomial_p_value": 0.994797
   },
   "go_no_go_gates": {
     "min_sample_target": 30,
@@ -6641,7 +6664,7 @@
     },
     "recall_gate": {
       "target": "≥ 60% (Global M≥5.0 / JP M≥3.5 / KR M≥3.0)",
-      "current": 9.8,
+      "current": 9.7,
       "pass": false
     },
     "lead_time_gate": {
@@ -6651,9 +6674,9 @@
     },
     "molchan_gate": {
       "target": "p < 0.01 vs Random",
-      "tau": 0.2112,
-      "nu": 0.9016,
-      "p_value": 0.993926,
+      "tau": 0.2111,
+      "nu": 0.9032,
+      "p_value": 0.994797,
       "pass": false
     },
     "overall_status": "OBSERVATION_ACCUMULATING"
